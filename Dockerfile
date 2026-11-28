@@ -41,10 +41,12 @@ EXPOSE 8080
 # Production đặt SPRING_PROFILES_ACTIVE=prod và các biến JDBC_* -> PostgreSQL.
 VOLUME ["/app/data"]
 
-# Bộ nhớ theo giới hạn của container thay vì con số cố định:
-#  - MaxRAMPercentage=75: heap tối đa 75% RAM container (gói 512 MB -> ~384 MB), phần còn lại cho metaspace, thread
+# Bộ nhớ theo giới hạn của container thay vì con số cố định. JVM dùng RAM cho nhiều thứ ngoài heap
+# (metaspace chứa class, code cache, stack của từng thread), nên heap không được chiếm gần hết RAM:
+#  - MaxRAMPercentage=60: heap tối đa 60% RAM container (gói 512 MB -> ~300 MB), còn ~200 MB cho phần ngoài heap
+#  - Xss512k, ReservedCodeCacheSize=64m: giảm bộ nhớ cho stack mỗi thread và code đã biên dịch
 #  - ExitOnOutOfMemoryError: hết bộ nhớ thì thoát hẳn để nền tảng khởi động lại, thay vì chạy dở dang
 #  - SerialGC: bộ thu gom rác nhẹ nhất, hợp với máy 1 CPU và ít RAM
-ENV JAVA_OPTS="-XX:MaxRAMPercentage=75 -XX:+ExitOnOutOfMemoryError -XX:+UseSerialGC"
+ENV JAVA_OPTS="-XX:MaxRAMPercentage=60 -Xss512k -XX:ReservedCodeCacheSize=64m -XX:+ExitOnOutOfMemoryError -XX:+UseSerialGC"
 # Tắt /h2-console khi chạy dạng server: trang đó cho sửa thẳng database
 ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -cp /app org.springframework.boot.loader.launch.JarLauncher --spring.h2.console.enabled=false"]
