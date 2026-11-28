@@ -50,6 +50,27 @@
             <artifactId>spring-boot-h2console</artifactId>
         </dependency>
 
+        <!-- Production: PostgreSQL. Chỉ dùng khi bật profile "prod" (xem application-prod.properties) -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <!-- Flyway: quản lý cấu trúc database bằng các file SQL có đánh số phiên bản (src/main/resources/db/migration) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-flyway</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+        </dependency>
+        <!-- Actuator: /actuator/health để nền tảng deploy và pipeline biết app đã sẵn sàng -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
         <!-- AngularJS đóng gói dạng WebJar: chạy được cả khi không có mạng -->
         <dependency>
             <groupId>org.webjars.npm</groupId>
