@@ -108,7 +108,7 @@ push main ─▶ Test ─▶ Image ─▶ Deploy ─▶ chờ bản mới chạy
    [`PostgresMigrationTest`](src/test/java/vn/tango/PostgresMigrationTest.java).
 2. **Image:** build Docker image và đẩy lên GitHub Container Registry với nhãn `sha-<commit>` (bất biến) và `latest`.
    Phiên bản được gắn vào image, xem ở `/actuator/info`.
-3. **Deploy** (môi trường `production` trên GitHub, secret `RENDER_DEPLOY_HOOK_URL` chỉ job này đọc được):
+3. **Deploy** (môi trường `production` trên GitHub, secret `RENDER_DEPLOY_HOOK_URL`: link riêng của Render, chỉ deploy được đúng service này):
    - Gọi deploy hook của Render với đúng image `sha-<commit>` vừa test: build một lần, deploy đúng thứ đã test.
    - Chờ `/actuator/info` báo phiên bản mới. Render chạy bản mới cạnh bản cũ, health check qua mới chuyển người dùng sang.
    - Smoke test từ bên ngoài: health `UP`, đủ dữ liệu Kanji, trang chủ tải được, khách ghi dữ liệu phải bị 401.

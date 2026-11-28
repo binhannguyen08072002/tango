@@ -178,7 +178,7 @@ jobs:
           DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
         run: |
           if [ -z "$DEPLOY_HOOK" ]; then
-            echo "::error::Chưa có secret RENDER_DEPLOY_HOOK_URL (Settings > Environments > production > Add secret)."
+            echo "::error::Chưa có secret RENDER_DEPLOY_HOOK_URL (Settings > Secrets and variables > Actions)."
             exit 1
           fi
 
