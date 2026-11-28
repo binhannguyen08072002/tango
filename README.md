@@ -1,7 +1,9 @@
 # Tango 単語 — web học tiếng Anh & tiếng Nhật
 
+**Dùng thử:** https://tango-cno8.onrender.com (gói miễn phí: server ngủ khi không ai dùng, lần mở đầu chờ khoảng 1–2 phút)
+
 Ứng dụng web cá nhân để học **từ vựng, ngữ pháp, Kanji** và luyện **nghe, nói, đọc, viết** cho tiếng Anh và tiếng Nhật.
-Backend **Java 21 + Spring Boot 4.1** (REST API), giao diện **AngularJS 1.8**, dữ liệu **H2**.
+Backend **Java 21 + Spring Boot 4.1** (REST API), giao diện **AngularJS 1.8**, dữ liệu **PostgreSQL** khi chạy production và **H2** khi chạy trên máy.
 Có thuật toán ôn tập ngắt quãng **SM-2** (giống Anki), máy chấm chữ Hán viết tay theo thứ tự nét và bộ dữ liệu JLPT N5.
 
 | Ôn tập (SM-2) | Luyện viết Kanji, máy chấm theo thứ tự nét |
@@ -10,10 +12,10 @@ Có thuật toán ôn tập ngắt quãng **SM-2** (giống Anki), máy chấm c
 
 | | |
 |---|---|
-| **Backend** | Java 21, Spring Boot 4.1 (Web MVC, Data JPA, Validation), H2 |
+| **Backend** | Java 21, Spring Boot 4.1 (Web MVC, Data JPA, Validation, Actuator), PostgreSQL + Flyway, H2 |
 | **Frontend** | AngularJS 1.8 (SPA), Web Speech API (đọc và nhận dạng giọng nói) |
-| **Hạ tầng** | Docker (multi-stage, chạy non-root), GitHub Actions, Nginx + systemd trên Ubuntu |
-| **Quy mô** | khoảng 4.700 dòng Java, 10 nhóm REST API, 10 entity, **43 test** (unit + integration) |
+| **Hạ tầng** | Docker (multi-stage, chạy non-root), GitHub Actions → GHCR, Render + Neon PostgreSQL; có hướng dẫn Nginx + systemd trên Ubuntu |
+| **Quy mô** | khoảng 4.700 dòng Java, 10 nhóm REST API, 10 entity, **45 test** (unit + integration, có test trên PostgreSQL thật) |
 
 ## Kiến trúc
 
@@ -75,7 +77,7 @@ Mở <http://localhost:8080>. Dữ liệu lưu trong volume `tango-data`, xoá c
 
 ```bash
 mvn spring-boot:run     # chạy dev
-mvn test                # chạy 43 test
+mvn test                # chạy 45 test (2 test PostgreSQL tự bỏ qua nếu không đặt TEST_POSTGRES_URL)
 mvn package && java -jar target/tango-1.0.0.jar
 ```
 
@@ -137,8 +139,8 @@ Dự án được viết cùng **Claude Code**. Cách tôi làm việc với AI:
 ## Giới hạn hiện tại và hướng phát triển
 
 - App dành cho **một người dùng**, chưa có đăng nhập. Muốn nhiều người dùng: Spring Security + JWT và gắn dữ liệu theo user.
-- H2 lưu file, hợp cho một máy. Lên server thật thì chuyển sang **PostgreSQL** (chỉ đổi driver và `spring.datasource.*`).
-- Schema đang để Hibernate tự cập nhật (`ddl-auto=update`). Bản production nên quản lý migration bằng **Flyway**.
+- Bản dùng thử chạy chung một database và chưa có đăng nhập, nên ai mở cũng sửa được dữ liệu. Việc tiếp theo là bảo vệ bằng Spring Security.
+- Đang deploy tay bằng cách chọn nhãn image trên Render. Bước tiếp theo: job CD tự deploy image mới, kiểm tra health và tự quay lại bản cũ nếu hỏng.
 
 ## Nguồn dữ liệu
 
