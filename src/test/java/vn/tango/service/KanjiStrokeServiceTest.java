@@ -39,11 +39,15 @@ public class KanjiStrokeServiceTest {
     }
 
     @Test
-    void acceptsExactlyOneKanji() {
+    void acceptsExactlyOneKanjiOrKana() {
         assertThat(KanjiStrokeService.codePointOf("学")).isEqualTo(0x5b66);
+        // Kana dùng cho trang luyện viết Kana: tên file KanjiVG là mã Unicode, vd あ → 03042.svg
+        assertThat(KanjiStrokeService.codePointOf("あ")).isEqualTo(0x3042);
+        assertThat(KanjiStrokeService.codePointOf("ゃ")).isEqualTo(0x3083);
+        assertThat(KanjiStrokeService.codePointOf("ガ")).isEqualTo(0x30ac);
         assertThatThrownBy(() -> KanjiStrokeService.codePointOf("学校")).isInstanceOf(BadRequestException.class);
+        assertThatThrownBy(() -> KanjiStrokeService.codePointOf("きゃ")).isInstanceOf(BadRequestException.class);
         assertThatThrownBy(() -> KanjiStrokeService.codePointOf("a")).isInstanceOf(BadRequestException.class);
-        assertThatThrownBy(() -> KanjiStrokeService.codePointOf("あ")).isInstanceOf(BadRequestException.class);
         assertThatThrownBy(() -> KanjiStrokeService.codePointOf("")).isInstanceOf(BadRequestException.class);
     }
 

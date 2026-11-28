@@ -2,17 +2,18 @@
   <header class="page-head">
     <div>
       <h1>Bảng chữ Kana</h1>
-      <p class="sub">Bấm vào chữ để nghe phát âm. Học xong hàng nào thì luyện ngay hàng đó ở khung bên cạnh.</p>
+      <p class="sub" ng-if="!vm.p">Bấm vào chữ để nghe phát âm. Học xong hàng nào thì luyện ngay hàng đó ở khung bên cạnh.</p>
+      <p class="sub" ng-if="vm.p">Đang luyện nên bảng chữ được ẩn đi, để bạn viết bằng trí nhớ.</p>
     </div>
-    <div class="seg" role="radiogroup" aria-label="Bảng chữ">
+    <div class="seg" role="radiogroup" aria-label="Bảng chữ" ng-if="!vm.p">
       <button type="button" ng-class="{on: vm.script === 'hira'}" ng-click="vm.setScript('hira')">Hiragana <span lang="ja">ひらがな</span></button>
       <button type="button" ng-class="{on: vm.script === 'kata'}" ng-click="vm.setScript('kata')">Katakana <span lang="ja">カタカナ</span></button>
     </div>
   </header>
 
-  <div class="kana-layout">
-    <!-- Bảng chữ -->
-    <div class="card">
+  <div class="kana-layout" ng-class="{focus: vm.p}">
+    <!-- Bảng chữ (ẩn khi đang luyện) -->
+    <div class="card" ng-if="!vm.p">
       <div class="kana-group" ng-repeat="g in vm.groups">
         <h2>{{g.title}}</h2>
         <p class="muted small">{{g.desc}}</p>
@@ -29,9 +30,9 @@
 
     <!-- Luyện tập -->
     <div class="card practice">
-      <h2>Luyện nhận mặt chữ</h2>
+      <h2>Luyện mặt chữ {{vm.script === 'kata' ? 'Katakana' : 'Hiragana'}}</h2>
 
-      <!-- Chọn hàng -->
+      <!-- Chọn hàng, cách luyện, thứ tự -->
       <div ng-if="!vm.p" class="practice" style="position: static; gap: 14px;">
         <p class="muted small">Chọn các hàng muốn luyện:</p>
         <div class="row-chips">
@@ -43,22 +44,108 @@
           <button type="button" class="btn ghost sm" ng-click="vm.selectRows('all')">Chọn tất cả</button>
           <button type="button" class="btn ghost sm" ng-click="vm.selectRows('none')">Bỏ chọn</button>
         </div>
-        <div class="seg" role="radiogroup" aria-label="Cách luyện">
-          <button type="button" ng-class="{on: vm.mode === 'type'}" ng-click="vm.setMode('type')">Nhìn chữ, gõ romaji</button>
-          <button type="button" ng-class="{on: vm.mode === 'choose'}" ng-click="vm.setMode('choose')">Nhìn romaji, chọn chữ</button>
+
+        <div class="field">
+          <label>Cách luyện</label>
+          <div class="seg kana-modes" role="radiogroup" aria-label="Cách luyện">
+            <button type="button" ng-class="{on: vm.mode === 'write'}" ng-click="vm.setMode('write')">Tự viết chữ</button>
+            <button type="button" ng-class="{on: vm.mode === 'type'}" ng-click="vm.setMode('type')">Gõ romaji</button>
+            <button type="button" ng-class="{on: vm.mode === 'choose'}" ng-click="vm.setMode('choose')">Chọn chữ</button>
+          </div>
+          <span class="hint" ng-if="vm.mode === 'write'">Nhìn romaji, tự viết chữ lên bảng. Máy chấm đủ nét, đúng thứ tự và đúng chiều.</span>
+          <span class="hint" ng-if="vm.mode === 'type'">Nhìn chữ, gõ cách đọc bằng romaji.</span>
+          <span class="hint" ng-if="vm.mode === 'choose'">Nhìn romaji, chọn chữ đúng trong 4 chữ.</span>
         </div>
+
+        <div class="field">
+          <label>Thứ tự</label>
+          <div class="seg" role="radiogroup" aria-label="Thứ tự các chữ">
+            <button type="button" ng-class="{on: vm.order === 'seq'}" ng-click="vm.setOrder('seq')">Lần lượt theo bảng</button>
+            <button type="button" ng-class="{on: vm.order === 'random'}" ng-click="vm.setOrder('random')">Ngẫu nhiên</button>
+          </div>
+        </div>
+
         <button type="button" class="btn primary lg block" ng-click="vm.start()" ng-disabled="!vm.pool().length">
           Bắt đầu luyện {{vm.pool().length}} chữ
         </button>
       </div>
 
       <!-- Đang luyện -->
-      <div ng-if="vm.p">
+      <div ng-if="vm.p && !vm.p.done" class="kana-session">
         <div class="practice-stats">
+          <span>Chữ <b>{{vm.p.i + 1}}</b>/{{vm.p.queue.length}}</span>
           <span>Đúng <b>{{vm.p.correct}}</b>/{{vm.p.total}}</span>
-          <span>Chuỗi <b>{{vm.p.streak}}</b></span>
-          <span ng-if="vm.p.best > 2">Kỷ lục <b>{{vm.p.best}}</b></span>
+          <span ng-if="vm.p.streak > 2">Chuỗi <b>{{vm.p.streak}}</b></span>
           <button type="button" class="btn ghost sm" ng-click="vm.stop()">Dừng</button>
+        </div>
+        <div class="kana-progress" aria-hidden="true"><i ng-style="{width: (100 * vm.p.i / vm.p.queue.length) + '%'}"></i></div>
+
+        <!-- Nhìn romaji, tự viết -->
+        <div ng-if="vm.mode === 'write'">
+          <div class="big-romaji">{{vm.p.cur.cell[1]}}</div>
+          <p class="hint center" ng-if="vm.p.cur.chars.length > 1 && !vm.p.cur.answered">
+            Âm ghép: viết lần lượt từng chữ · đang viết chữ thứ {{vm.p.cur.ci + 1}}/{{vm.p.cur.chars.length}}
+          </p>
+          <div class="kana-write">
+            <div class="write-col">
+              <span class="write-label">Chữ bạn viết<span ng-if="vm.pad.count"> · {{vm.pad.count}} nét</span></span>
+              <div class="k-stage"><div class="pad" draw-pad="vm.pad"></div></div>
+              <div class="k-controls" ng-if="!vm.p.cur.answered">
+                <button type="button" class="btn sm" ng-click="vm.pad.undo()" ng-disabled="!vm.pad.count"><span icon="undo"></span> Hoàn tác</button>
+                <button type="button" class="btn sm" ng-click="vm.pad.clear()" ng-disabled="!vm.pad.count"><span icon="trash"></span> Xoá</button>
+              </div>
+              <p class="pad-legend" ng-if="vm.p.cur.result && !vm.p.cur.result.pass">
+                <span><i class="ok"></i>Đúng</span><span><i class="warn"></i>Sai thứ tự, chiều</span><span><i class="bad"></i>Lệch, thừa, thiếu</span>
+              </p>
+            </div>
+            <div class="write-col">
+              <span class="write-label">Chữ mẫu<span ng-if="vm.p.cur.revealed && vm.p.cur.ref"> · {{vm.p.cur.ref.strokes.length}} nét</span></span>
+              <div class="k-stage" ng-click="vm.replay()" ng-class="{'k-hidden': !vm.p.cur.revealed}">
+                <div ng-if="vm.p.cur.revealed" kanji-strokes="vm.p.cur.chars[vm.p.cur.ci]" play="vm.p.cur.play" numbers="true"></div>
+                <span class="k-hidden-mark" ng-if="!vm.p.cur.revealed" aria-hidden="true">?</span>
+              </div>
+              <button type="button" class="btn sm" ng-if="vm.p.cur.revealed" ng-click="vm.replay()"><span icon="refresh"></span> Vẽ lại</button>
+            </div>
+          </div>
+
+          <!-- Chưa chấm -->
+          <div class="write-actions" ng-if="!vm.p.cur.answered && !vm.p.cur.refFailed">
+            <button type="button" class="btn primary" ng-class="{counting: vm.autoPending}" ng-click="vm.check()"
+                    ng-disabled="!vm.pad.count || !vm.p.cur.ref">Chấm <kbd class="key">Enter</kbd></button>
+            <button type="button" class="btn ghost" ng-click="vm.giveUp()">Không nhớ, xem mẫu</button>
+          </div>
+          <p class="hint center" ng-if="!vm.p.cur.answered && !vm.p.cur.refFailed">Viết đủ nét là máy tự chấm.</p>
+
+          <!-- Chưa tải được thứ tự nét (lần đầu mỗi chữ cần mạng): xem mẫu rồi tự chấm -->
+          <p class="hint center" ng-if="vm.p.cur.refFailed && !vm.p.cur.answered">
+            Chưa tải được thứ tự nét của chữ này nên máy chưa chấm được. Xem mẫu rồi tự chấm nhé.
+          </p>
+          <button type="button" class="btn primary block" ng-if="vm.p.cur.refFailed && !vm.p.cur.revealed" ng-click="vm.reveal()">Xem mẫu</button>
+          <div class="rate-row two" ng-if="vm.p.cur.refFailed && vm.p.cur.revealed && !vm.p.cur.answered">
+            <button type="button" class="rate good" ng-click="vm.grade(true)"><b>Viết đúng</b></button>
+            <button type="button" class="rate again" ng-click="vm.grade(false)"><b>Chưa đúng</b></button>
+          </div>
+
+          <!-- Đã chấm -->
+          <div class="feedback" ng-if="vm.p.cur.answered" aria-live="polite"
+               ng-class="(vm.p.cur.retry ? vm.p.cur.retryPass : vm.p.cur.correct) ? 'right' : 'wrong'">
+            <div class="verdict">
+              <span icon="check" ng-if="vm.p.cur.retry ? vm.p.cur.retryPass : vm.p.cur.correct"></span>
+              <span icon="x" ng-if="!(vm.p.cur.retry ? vm.p.cur.retryPass : vm.p.cur.correct)"></span>
+              {{vm.verdict(vm.p.cur)}}
+            </div>
+            <ul class="check-issues" ng-if="vm.p.cur.result.issues.length && !vm.p.cur.accepted">
+              <li ng-repeat="t in vm.p.cur.result.issues">{{t}}</li>
+            </ul>
+            <div class="answer-line"><span class="kana-answer" lang="ja">{{vm.display(vm.p.cur.cell[0])}}</span> đọc là “{{vm.p.cur.cell[1]}}”</div>
+          </div>
+          <div class="write-actions" ng-if="vm.p.cur.answered">
+            <button type="button" class="btn" ng-if="!vm.p.cur.correct || vm.p.cur.retry" ng-click="vm.retry()">
+              <span icon="pen"></span> Viết lại <kbd class="key">R</kbd>
+            </button>
+            <button type="button" class="btn ghost" ng-if="vm.p.cur.result && !vm.p.cur.correct && !vm.p.cur.retry" ng-click="vm.accept()">Mình viết đúng mà</button>
+            <button type="button" class="btn primary" ng-click="vm.next()">Tiếp <kbd class="key">Enter</kbd></button>
+          </div>
         </div>
 
         <!-- Nhìn chữ, gõ romaji -->
@@ -86,13 +173,33 @@
           <button type="button" class="btn block" style="margin-top: 10px;" ng-if="vm.p.cur.answered && !vm.p.cur.correct" ng-click="vm.next()">Tiếp</button>
         </div>
 
-        <div class="feedback wrong" style="margin-top: 12px;" ng-if="vm.p.cur.answered && !vm.p.cur.correct">
+        <div class="feedback wrong" style="margin-top: 12px;" ng-if="vm.mode !== 'write' && vm.p.cur.answered && !vm.p.cur.correct">
           <div class="verdict"><span icon="x"></span> Chưa đúng: <span lang="ja">{{vm.display(vm.p.cur.cell[0])}}</span> đọc là “{{vm.p.cur.cell[1]}}”</div>
         </div>
 
         <div class="mistakes" style="margin-top: 16px;" ng-if="vm.p.mistakeList.length">
-          <span class="small muted">Hay nhầm:</span>
+          <span class="small muted">Hay sai:</span>
           <span class="tag" ng-repeat="m in vm.p.mistakeList"><span lang="ja">{{vm.display(m.kana)}}</span>&nbsp;= {{m.romaji}} ×{{m.count}}</span>
+        </div>
+      </div>
+
+      <!-- Hết lượt -->
+      <div ng-if="vm.p.done" class="kana-done">
+        <div class="big-romaji">{{vm.p.correct}}/{{vm.p.total}}</div>
+        <p class="center muted">
+          <span ng-if="vm.p.wrongCells.length">Xong một lượt. Luyện lại các chữ sai cho tới khi đúng hết nhé.</span>
+          <span ng-if="!vm.p.wrongCells.length">Xong một lượt, đúng hết! Thử thêm hàng mới hoặc luyện {{vm.script === 'kata' ? 'Hiragana' : 'Katakana'}}.</span>
+        </p>
+        <div class="mistakes" ng-if="vm.p.wrongCells.length">
+          <span class="small muted">Chữ sai:</span>
+          <span class="tag" ng-repeat="c in vm.p.wrongCells"><span lang="ja">{{vm.display(c[0])}}</span>&nbsp;{{c[1]}}</span>
+        </div>
+        <div class="write-actions">
+          <button type="button" class="btn primary" ng-if="vm.p.wrongCells.length" ng-click="vm.start(vm.p.wrongCells)">
+            Luyện lại {{vm.p.wrongCells.length}} chữ sai
+          </button>
+          <button type="button" class="btn" ng-class="{primary: !vm.p.wrongCells.length}" ng-click="vm.start(vm.p.pool)">Luyện lại cả lượt</button>
+          <button type="button" class="btn ghost" ng-click="vm.stop()">Chọn hàng khác</button>
         </div>
       </div>
     </div>

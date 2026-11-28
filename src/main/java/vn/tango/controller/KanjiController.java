@@ -46,7 +46,7 @@ public class KanjiController {
         return service.lookup(text.length() > 2000 ? text.substring(0, 2000) : text);
     }
 
-    /** Thứ tự nét viết: GET /api/kanji/strokes?char=学 */
+    /** Thứ tự nét viết của một chữ Hán hoặc Kana: GET /api/kanji/strokes?char=学 (hoặc char=あ) */
     @GetMapping("/strokes")
     public ResponseEntity<StrokeData> strokes(@RequestParam("char") String character) {
         return ResponseEntity.ok()

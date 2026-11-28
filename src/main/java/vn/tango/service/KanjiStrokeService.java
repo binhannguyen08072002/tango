@@ -67,13 +67,18 @@ public class KanjiStrokeService {
         return data;
     }
 
-    /** Kiểm tra đúng một chữ Hán và trả về mã Unicode của nó. */
+    /**
+     * Kiểm tra đúng một chữ Hán hoặc Kana (Hiragana, Katakana) và trả về mã Unicode của nó.
+     * KanjiVG có thứ tự nét cho cả Kana, kể cả chữ có dấu (が, ぱ) và chữ viết nhỏ (ゃ, ッ): trang luyện Kana dùng để chấm chữ tự viết.
+     */
     static int codePointOf(String ch) {
-        if (ch == null || ch.isBlank()) throw new BadRequestException("Hãy nhập một chữ Hán");
-        if (ch.codePointCount(0, ch.length()) != 1) throw new BadRequestException("Chỉ nhập đúng một chữ Hán");
+        if (ch == null || ch.isBlank()) throw new BadRequestException("Hãy nhập một chữ Hán hoặc Kana");
+        if (ch.codePointCount(0, ch.length()) != 1) throw new BadRequestException("Chỉ nhập đúng một chữ");
         int cp = ch.codePointAt(0);
-        if (Character.UnicodeScript.of(cp) != Character.UnicodeScript.HAN) {
-            throw new BadRequestException("“" + ch + "” không phải chữ Hán");
+        Character.UnicodeScript script = Character.UnicodeScript.of(cp);
+        if (script != Character.UnicodeScript.HAN && script != Character.UnicodeScript.HIRAGANA
+                && script != Character.UnicodeScript.KATAKANA) {
+            throw new BadRequestException("“" + ch + "” không phải chữ Hán hay Kana");
         }
         return cp;
     }
