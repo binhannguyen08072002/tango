@@ -1,14 +1,45 @@
 name: CI
 
+# Chạy khi push lên main và khi mở / cập nhật pull request.
 on:
   push:
     branches: [main]
   pull_request:
 
+# Mỗi nhánh chỉ một lần chạy: push liên tiếp thì huỷ lần chạy cũ đang dở, đỡ tốn phút miễn phí.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Quyền tối thiểu cho mọi job; job nào cần thêm thì xin riêng (nguyên tắc least privilege).
+permissions:
+  contents: read
+
 jobs:
   test:
-    name: Test & build jar
+    name: Test (H2 + PostgreSQL)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    # Một container PostgreSQL chạy cạnh job, giống production (Neon dùng PostgreSQL 17).
+    # PostgresMigrationTest dùng nó: Flyway tạo bảng, Hibernate validate, nạp dữ liệu mẫu.
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: tango_test
+          POSTGRES_USER: tango
+          POSTGRES_PASSWORD: tango
+        ports: ['5432:5432']
+        # Chờ PostgreSQL sẵn sàng rồi mới chạy các bước bên dưới
+        options: >-
+          --health-cmd "pg_isready -U tango -d tango_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_POSTGRES_URL: jdbc:postgresql://localhost:5432/tango_test
+      TEST_POSTGRES_USER: tango
+      TEST_POSTGRES_PASSWORD: tango   # chỉ là database tạm của CI, mất khi job xong
+
     steps:
       - uses: actions/checkout@v4
 
@@ -18,21 +49,58 @@ jobs:
           java-version: '21'
           cache: maven
 
-      - name: Chạy test và đóng gói
+      - name: Chạy toàn bộ test và đóng gói
         run: mvn -B verify
 
-      - name: Lưu file jar
+      - name: Lưu báo cáo test khi có lỗi
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: tango-jar
-          path: target/tango-*.jar
+          name: test-reports
+          path: target/surefire-reports/
 
-  docker:
-    name: Build Docker image
-    needs: test
+  image:
+    name: Build & push Docker image
+    needs: test            # test hỏng thì không build image
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write      # để đẩy image lên GitHub Container Registry (ghcr.io)
+
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build image
-        run: docker build -t tango:${{ github.sha }} .
+      - uses: docker/setup-buildx-action@v3
+
+      # Pull request chỉ build để chắc Dockerfile còn chạy được, không đẩy image
+      - name: Đăng nhập ghcr.io
+        if: github.event_name == 'push'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}   # token tự cấp cho mỗi lần chạy, hết hạn khi job xong
+
+      # Nhãn image:
+      #  - sha-<7 ký tự commit>: bất biến, biết chính xác image chứa code nào, dùng để deploy và rollback
+      #  - latest: luôn trỏ tới bản mới nhất trên main
+      - name: Tạo tên và nhãn image
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=sha,prefix=sha-
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build (và push nếu là main)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: ${{ github.event_name == 'push' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          # Cache các layer trên GitHub: lần sau chỉ build lại phần đổi
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

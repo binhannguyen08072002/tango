@@ -94,8 +94,16 @@ Dùng Chrome hoặc Edge để có giọng đọc và nhận dạng giọng nói
 
 [GitHub Actions](.github/workflows/ci.yml) chạy mỗi lần push lên `main` và mỗi pull request:
 
-1. `mvn verify`: chạy toàn bộ test rồi đóng gói jar, lưu jar thành artifact.
-2. Test qua thì build Docker image, để chắc Dockerfile luôn build được.
+1. **Test:** `mvn verify` chạy toàn bộ test trên H2, kèm một container **PostgreSQL 17** cho
+   [`PostgresMigrationTest`](src/test/java/vn/tango/PostgresMigrationTest.java): Flyway tạo bảng, Hibernate `validate`,
+   nạp dữ liệu mẫu, giống hệt production.
+2. **Image:** test qua thì build Docker image (nhiều bước, tách thư viện và code thành các layer riêng) và đẩy lên
+   GitHub Container Registry với nhãn `sha-<commit>` (bất biến, dùng để deploy và rollback) và `latest`.
+   Pull request chỉ build, không đẩy.
+
+Production chạy profile `prod` ([application-prod.properties](src/main/resources/application-prod.properties)):
+PostgreSQL, cấu trúc bảng do [Flyway](src/main/resources/db/migration) quản lý, cấu hình đọc từ biến môi trường,
+health check ở `/actuator/health`.
 
 ## Cấu trúc thư mục
 
