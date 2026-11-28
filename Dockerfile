@@ -48,5 +48,10 @@ VOLUME ["/app/data"]
 #  - ExitOnOutOfMemoryError: hết bộ nhớ thì thoát hẳn để nền tảng khởi động lại, thay vì chạy dở dang
 #  - SerialGC: bộ thu gom rác nhẹ nhất, hợp với máy 1 CPU và ít RAM
 ENV JAVA_OPTS="-XX:MaxRAMPercentage=60 -Xss512k -XX:ReservedCodeCacheSize=64m -XX:+ExitOnOutOfMemoryError -XX:+UseSerialGC"
+
+# Phiên bản (CI truyền vào sha-<commit>), hiện ở /actuator/info. Đặt cuối cùng: giá trị đổi mỗi lần build
+# nên mọi bước sau nó phải chạy lại; ở cuối thì không bước nào phải chạy lại, cache các layer ở trên vẫn dùng được.
+ARG APP_VERSION=dev
+ENV APP_VERSION=${APP_VERSION}
 # Tắt /h2-console khi chạy dạng server: trang đó cho sửa thẳng database
 ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -cp /app org.springframework.boot.loader.launch.JarLauncher --spring.h2.console.enabled=false"]

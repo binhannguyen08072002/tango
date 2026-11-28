@@ -15,10 +15,10 @@
   var GRAMMAR_STEPS = 3;           // số câu ví dụ kiểm tra cho mỗi mẫu ngữ pháp
   var RATING_NAMES = { 1: 'Quên', 2: 'Khó', 3: 'Nhớ' };
 
-  ReviewController.$inject = ['$scope', '$document', '$rootScope', '$timeout', 'Api', 'Tts', 'Ja', 'Txt', 'KanjiData',
-    'Prefs', 'Study', 'AnswerCheck', 'StrokeCheck'];
-  function ReviewController($scope, $document, $rootScope, $timeout, Api, Tts, Ja, Txt, KanjiData,
-                            Prefs, Study, AnswerCheck, StrokeCheck) {
+  ReviewController.$inject = ['$scope', '$document', '$rootScope', '$timeout', '$q', 'Api', 'Tts', 'Ja', 'Txt', 'KanjiData',
+    'Prefs', 'Study', 'AnswerCheck', 'StrokeCheck', 'Auth'];
+  function ReviewController($scope, $document, $rootScope, $timeout, $q, Api, Tts, Ja, Txt, KanjiData,
+                            Prefs, Study, AnswerCheck, StrokeCheck, Auth) {
     var vm = this;
 
     vm.filter = Study.lang();                         // chỉ ôn thẻ của ngôn ngữ đang học
@@ -447,12 +447,20 @@
       return 2;
     };
 
+    var guestNoticeShown = false;
+
     function submitRating() {
       var card = vm.current;
       var item = card.word || card.grammar || card.kanji;
       var rating = vm.ratingOf();
       vm.busy = true;
-      Api.review(card.type, item.id, rating).then(function (updated) {
+      // Khách (bản dùng thử): vẫn ôn hết lượt như thật, chỉ không gửi kết quả lên server
+      var saved = Auth.canEdit() ? Api.review(card.type, item.id, rating) : $q.resolve(card).then(function (c) {
+        if (!guestNoticeShown) $rootScope.toast('Bản dùng thử: kết quả ôn không được lưu.');
+        guestNoticeShown = true;
+        return c;
+      });
+      saved.then(function (updated) {
         remove(card);
         vm.done++;
         if (rating === 1) {
@@ -461,7 +469,7 @@
           vm.queue.splice(Math.min(3, vm.queue.length), 0, updated);
         }
         show();
-        $rootScope.refreshDue();
+        if (Auth.canEdit()) $rootScope.refreshDue();
       }).catch(function (err) {
         $rootScope.toast(Api.message(err), 'error');
       }).finally(function () {

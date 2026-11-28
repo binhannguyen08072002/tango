@@ -6,6 +6,24 @@
     </div>
   </header>
 
+  <div class="card" ng-if="$root.auth.enabled">
+    <h2>Tài khoản</h2>
+    <div class="set-row">
+      <div class="label" ng-if="$root.auth.authenticated">
+        <b>Đang đăng nhập: {{$root.auth.username}}</b>
+        <span>Thay đổi được lưu lại. Thiết bị này nhớ đăng nhập 30 ngày.</span>
+      </div>
+      <div class="label" ng-if="!$root.auth.authenticated">
+        <b>Bạn đang xem bản dùng thử</b>
+        <span>Xem và luyện mọi phần thoải mái. Chỉ chủ app đăng nhập mới lưu được thay đổi.</span>
+      </div>
+      <div class="inline">
+        <button type="button" class="btn" ng-if="$root.auth.authenticated" ng-click="$root.logout()"><span icon="logout"></span> Đăng xuất</button>
+        <button type="button" class="btn primary" ng-if="!$root.auth.authenticated" ng-click="$root.openLogin()"><span icon="lock"></span> Đăng nhập</button>
+      </div>
+    </div>
+  </div>
+
   <div class="card">
     <h2>Học tập</h2>
     <div class="set-row">

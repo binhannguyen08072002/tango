@@ -379,6 +379,16 @@ input[type="range"] { width: 100%; accent-color: var(--btn-primary); }
   animation: rise .18s ease-out;
 }
 .modal.wide { width: min(860px, 100%); }
+.modal.narrow { width: min(420px, 100%); }
+
+/* Lời nhắc bản dùng thử (khách chưa đăng nhập) */
+.demo-bar {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 18px; padding: 8px 8px 8px 14px; border-radius: 12px;
+  background: var(--warn-soft); font-size: 14px; line-height: 1.45;
+}
+.demo-bar .demo-text { flex: 1; min-width: 0; }
+.demo-bar .btn { flex: none; }
 .modal-head {
   position: sticky; top: 0; z-index: 1;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;

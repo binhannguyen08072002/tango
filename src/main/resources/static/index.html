@@ -59,6 +59,13 @@
       </nav>
 
       <div class="sidebar-foot">
+        <button class="btn ghost block" type="button" ng-if="$root.auth.enabled && !$root.auth.authenticated" ng-click="$root.openLogin()">
+          <span icon="lock"></span> Đăng nhập
+        </button>
+        <button class="btn ghost block" type="button" ng-if="$root.auth.enabled && $root.auth.authenticated" ng-click="$root.logout()"
+                title="Đang đăng nhập: {{$root.auth.username}}">
+          <span icon="logout"></span> Đăng xuất
+        </button>
         <button class="btn ghost block" type="button" ng-click="$root.toggleTheme()">
           <span icon="moon" ng-if="!$root.isDark()"></span>
           <span icon="sun" ng-if="$root.isDark()"></span>
@@ -68,9 +75,42 @@
     </aside>
 
     <main class="main">
+      <!-- Bản dùng thử trên mạng: khách xem thoải mái, chỉ chủ app lưu được thay đổi -->
+      <div class="demo-bar" role="note" ng-if="$root.auth.enabled && !$root.auth.authenticated">
+        <span icon="eye"></span>
+        <span class="demo-text">Bản dùng thử: xem và luyện thoải mái, chỉ chủ app mới lưu được thay đổi.</span>
+        <button type="button" class="btn sm" ng-click="$root.openLogin()">Đăng nhập</button>
+      </div>
       <div study-switch class="mob-only"></div>
       <div ng-view></div>
     </main>
+  </div>
+
+  <div class="modal-backdrop" ng-if="$root.login.open" backdrop-close="$root.closeLogin()">
+    <form class="modal narrow" role="dialog" aria-modal="true" aria-labelledby="login-title" novalidate ng-submit="$root.submitLogin()">
+      <div class="modal-head">
+        <h2 id="login-title">Đăng nhập</h2>
+        <button type="button" class="icon-btn" ng-click="$root.closeLogin()" aria-label="Đóng"><span icon="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <p class="hint">Chỉ chủ app có tài khoản. Khách vẫn xem được mọi trang mà không cần đăng nhập.</p>
+        <div class="field">
+          <label for="login-user">Tên đăng nhập</label>
+          <input id="login-user" class="input" ng-model="$root.login.username" autocomplete="username" autocapitalize="off" auto-focus>
+        </div>
+        <div class="field">
+          <label for="login-pass">Mật khẩu</label>
+          <input id="login-pass" class="input" type="password" ng-model="$root.login.password" autocomplete="current-password">
+        </div>
+        <p class="error-box" role="alert" ng-if="$root.login.error">{{$root.login.error}}</p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn ghost" ng-click="$root.closeLogin()">Huỷ</button>
+        <button type="submit" class="btn primary" ng-disabled="$root.login.busy || !$root.login.username || !$root.login.password">
+          {{$root.login.busy ? 'Đang đăng nhập…' : 'Đăng nhập'}}
+        </button>
+      </div>
+    </form>
   </div>
 
   <div class="toasts" aria-live="polite">
@@ -85,6 +125,7 @@
   <script src="js/services/prefs.js"></script>
   <script src="js/services/study.js"></script>
   <script src="js/services/api.js"></script>
+  <script src="js/services/auth.js"></script>
   <script src="js/services/tts.js"></script>
   <script src="js/services/stt.js"></script>
   <script src="js/services/japanese.js"></script>

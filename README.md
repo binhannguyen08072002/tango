@@ -12,10 +12,10 @@ Có thuật toán ôn tập ngắt quãng **SM-2** (giống Anki), máy chấm c
 
 | | |
 |---|---|
-| **Backend** | Java 21, Spring Boot 4.1 (Web MVC, Data JPA, Validation, Actuator), PostgreSQL + Flyway, H2 |
+| **Backend** | Java 21, Spring Boot 4.1 (Web MVC, Data JPA, Validation, Security, Actuator), PostgreSQL + Flyway, H2 |
 | **Frontend** | AngularJS 1.8 (SPA), Web Speech API (đọc và nhận dạng giọng nói) |
 | **Hạ tầng** | Docker (multi-stage, chạy non-root), GitHub Actions → GHCR, Render + Neon PostgreSQL; có hướng dẫn Nginx + systemd trên Ubuntu |
-| **Quy mô** | khoảng 4.700 dòng Java, 10 nhóm REST API, 10 entity, **45 test** (unit + integration, có test trên PostgreSQL thật) |
+| **Quy mô** | khoảng 4.700 dòng Java, 10 nhóm REST API, 10 entity, **60 test** (unit + integration, có test trên PostgreSQL thật và test đăng nhập) |
 
 ## Kiến trúc
 
@@ -77,7 +77,7 @@ Mở <http://localhost:8080>. Dữ liệu lưu trong volume `tango-data`, xoá c
 
 ```bash
 mvn spring-boot:run     # chạy dev
-mvn test                # chạy 45 test (2 test PostgreSQL tự bỏ qua nếu không đặt TEST_POSTGRES_URL)
+mvn test                # chạy toàn bộ test (2 test PostgreSQL tự bỏ qua nếu không đặt TEST_POSTGRES_URL)
 mvn package && java -jar target/tango-1.0.0.jar
 ```
 
@@ -87,25 +87,56 @@ Dùng Chrome hoặc Edge để có giọng đọc và nhận dạng giọng nói
 
 | Test | Kiểm tra gì |
 |---|---|
-| [`TangoApplicationTests`](src/test/java/vn/tango/TangoApplicationTests.java) (18) | Integration test với MockMvc và H2 in-memory: luồng ôn thẻ và đếm tiến độ, nhập từ bỏ qua dòng trùng, validate trả thông báo dễ đọc, JSON trả ngày theo ISO, thống kê theo ngôn ngữ, Kanji khi mất mạng |
+| [`TangoApplicationTests`](src/test/java/vn/tango/TangoApplicationTests.java) (19) | Integration test với MockMvc và H2 in-memory: luồng ôn thẻ và đếm tiến độ, nhập từ bỏ qua dòng trùng, validate trả thông báo dễ đọc, JSON trả ngày theo ISO, thống kê theo ngôn ngữ, Kanji khi mất mạng |
 | [`SrsSchedulerTest`](src/test/java/vn/tango/service/SrsSchedulerTest.java) (8) | Thuật toán SM-2 |
 | [`DataSeederTest`](src/test/java/vn/tango/config/DataSeederTest.java), [`DataSeederUpgradeTest`](src/test/java/vn/tango/config/DataSeederUpgradeTest.java) (5) | Đọc file dữ liệu mẫu, nâng cấp giữ nguyên phần người dùng đã sửa |
 | [`KanjiStrokeServiceTest`](src/test/java/vn/tango/service/KanjiStrokeServiceTest.java), [`TextUtilsTest`](src/test/java/vn/tango/service/TextUtilsTest.java), [`DesktopAppTest`](src/test/java/vn/tango/desktop/DesktopAppTest.java) (12) | Đọc SVG nét chữ, tìm kiếm không dấu, tham số bản desktop |
+| [`SecurityTest`](src/test/java/vn/tango/security/SecurityTest.java) (7), [`BrowserFlowTest`](src/test/java/vn/tango/security/BrowserFlowTest.java) (1), [`AuthUnitTest`](src/test/java/vn/tango/security/AuthUnitTest.java) (6) | Khách chỉ xem, chủ app đăng nhập mới ghi được, thiếu CSRF token bị chặn, cookie ghi nhớ đăng nhập, khoá khi đăng nhập sai nhiều lần. `BrowserFlowTest` chạy server thật và đi đúng đường của trình duyệt: nhận cookie, gửi header, token đổi sau khi đăng nhập |
+| [`PostgresMigrationTest`](src/test/java/vn/tango/PostgresMigrationTest.java) (2) | Chạy trên PostgreSQL thật (CI): Flyway tạo bảng, Hibernate kiểm tra khớp entity, nạp dữ liệu mẫu |
 
 ## CI/CD
 
-[GitHub Actions](.github/workflows/ci.yml) chạy mỗi lần push lên `main` và mỗi pull request:
+[GitHub Actions](.github/workflows/ci.yml) chạy mỗi lần push lên `main` (pull request chỉ chạy bước 1 và build thử bước 2):
 
-1. **Test:** `mvn verify` chạy toàn bộ test trên H2, kèm một container **PostgreSQL 17** cho
-   [`PostgresMigrationTest`](src/test/java/vn/tango/PostgresMigrationTest.java): Flyway tạo bảng, Hibernate `validate`,
-   nạp dữ liệu mẫu, giống hệt production.
-2. **Image:** test qua thì build Docker image (nhiều bước, tách thư viện và code thành các layer riêng) và đẩy lên
-   GitHub Container Registry với nhãn `sha-<commit>` (bất biến, dùng để deploy và rollback) và `latest`.
-   Pull request chỉ build, không đẩy.
+```
+push main ─▶ Test ─▶ Image ─▶ Deploy ─▶ chờ bản mới chạy ─▶ smoke test ─┬─ qua: gắn nhãn production
+             H2 +    sha-<commit>  deploy hook                          └─ hỏng: quay lại bản production trước
+             PostgreSQL 18   trên GHCR    của Render
+```
+
+1. **Test:** `mvn verify` chạy toàn bộ test trên H2, kèm một container **PostgreSQL 18** (cùng phiên bản với Neon) cho
+   [`PostgresMigrationTest`](src/test/java/vn/tango/PostgresMigrationTest.java).
+2. **Image:** build Docker image và đẩy lên GitHub Container Registry với nhãn `sha-<commit>` (bất biến) và `latest`.
+   Phiên bản được gắn vào image, xem ở `/actuator/info`.
+3. **Deploy** (môi trường `production` trên GitHub, secret `RENDER_DEPLOY_HOOK_URL` chỉ job này đọc được):
+   - Gọi deploy hook của Render với đúng image `sha-<commit>` vừa test: build một lần, deploy đúng thứ đã test.
+   - Chờ `/actuator/info` báo phiên bản mới. Render chạy bản mới cạnh bản cũ, health check qua mới chuyển người dùng sang.
+   - Smoke test từ bên ngoài: health `UP`, đủ dữ liệu Kanji, trang chủ tải được, khách ghi dữ liệu phải bị 401.
+   - Qua hết thì gắn nhãn `production` cho image. Cài đặt image của Render trỏ vào nhãn này, nên mỗi khi Render tự deploy
+     lại (đổi biến môi trường, bấm Manual Deploy) nó luôn lấy bản tốt gần nhất.
+   - Hỏng thì gọi lại deploy hook không kèm image: Render chạy nhãn `production`, tức bản tốt trước đó. Job báo đỏ.
 
 Production chạy profile `prod` ([application-prod.properties](src/main/resources/application-prod.properties)):
 PostgreSQL, cấu trúc bảng do [Flyway](src/main/resources/db/migration) quản lý, cấu hình đọc từ biến môi trường,
 health check ở `/actuator/health`.
+
+| Biến môi trường trên Render | Ý nghĩa |
+|---|---|
+| `SPRING_PROFILES_ACTIVE` | `prod` |
+| `JDBC_DATABASE_URL`, `JDBC_DATABASE_USERNAME`, `JDBC_DATABASE_PASSWORD` | kết nối PostgreSQL (Neon) |
+| `TANGO_OWNER_USERNAME` | tên đăng nhập của chủ app |
+| `TANGO_OWNER_PASSWORD_HASH` | mật khẩu **đã băm**, tạo bằng `java -jar target/tango-1.0.0.jar hash-password` |
+
+## Bảo mật (bản production)
+
+- **Khách xem, chủ app sửa:** mọi request `GET` mở cho tất cả; `POST`, `PUT`, `DELETE` cần đăng nhập
+  ([`SecurityConfig`](src/main/java/vn/tango/security/SecurityConfig.java)). Chạy trên máy thì tắt đăng nhập như trước.
+- **Session cookie thay vì JWT:** giao diện và API cùng một địa chỉ, cookie `HttpOnly` nên JavaScript không đọc được.
+  Cookie ghi nhớ đăng nhập 30 ngày, được ký bằng khoá bí mật, nên server khởi động lại vẫn không phải đăng nhập lại.
+- **CSRF:** server đặt cookie `XSRF-TOKEN`, AngularJS tự gửi lại trong header `X-XSRF-TOKEN`. Trang web lạ không đọc được
+  cookie đó nên không giả được request.
+- **Mật khẩu:** chỉ lưu chuỗi băm BCrypt trong biến môi trường. Thiếu biến hoặc dán nhầm mật khẩu gốc thì app không khởi động.
+- **Chống dò mật khẩu:** sai 5 lần trong 15 phút thì khoá IP đó; tổng 30 lần thì khoá mọi IP (HTTP 429).
 
 ## Cấu trúc thư mục
 
@@ -118,6 +149,7 @@ src/main/java/vn/tango/
 ├── dto/          dữ liệu vào / ra của API (record)
 ├── exception/    lỗi trả về dạng JSON
 ├── config/       DataSeeder: nạp và nâng cấp dữ liệu mẫu
+├── security/     đăng nhập, CSRF, chống dò mật khẩu, công cụ băm mật khẩu
 └── desktop/      chạy như ứng dụng Windows (khay hệ thống)
 src/main/resources/
 ├── seed/         dữ liệu mẫu dạng text: từ vựng, ngữ pháp, bài đọc, Kanji N5
@@ -138,9 +170,9 @@ Dự án được viết cùng **Claude Code**. Cách tôi làm việc với AI:
 
 ## Giới hạn hiện tại và hướng phát triển
 
-- App dành cho **một người dùng**, chưa có đăng nhập. Muốn nhiều người dùng: Spring Security + JWT và gắn dữ liệu theo user.
-- Bản dùng thử chạy chung một database và chưa có đăng nhập, nên ai mở cũng sửa được dữ liệu. Việc tiếp theo là bảo vệ bằng Spring Security.
-- Đang deploy tay bằng cách chọn nhãn image trên Render. Bước tiếp theo: job CD tự deploy image mới, kiểm tra health và tự quay lại bản cũ nếu hỏng.
+- App dành cho **một người dùng** (chủ app). Muốn nhiều người dùng: bảng user, gắn dữ liệu theo user, đăng ký tài khoản.
+- Bộ đếm đăng nhập sai và session nằm trong bộ nhớ, hợp với một máy chủ. Chạy nhiều máy thì chuyển sang Redis hoặc database.
+- Gói miễn phí của Render ngủ sau 15 phút không dùng, lần mở đầu chờ 1–2 phút.
 
 ## Nguồn dữ liệu
 

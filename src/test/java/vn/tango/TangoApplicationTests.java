@@ -274,6 +274,15 @@ class TangoApplicationTests {
                 .andExpect(status().isBadRequest());
     }
 
+    /** Chạy trên máy: không có đăng nhập, ghi dữ liệu không cần CSRF token, giao diện coi người dùng là chủ app. */
+    @Test
+    void localModeNeedsNoLogin() throws Exception {
+        mvc.perform(get("/api/auth/me"))
+                .andExpect(jsonPath("$.authEnabled").value(false))
+                .andExpect(jsonPath("$.authenticated").value(true));
+        mvc.perform(get("/actuator/info")).andExpect(jsonPath("$.app.version").value("dev"));
+    }
+
     @Test
     void grammarReviewRouteRejectsUnknownType() throws Exception {
         mvc.perform(post("/api/review/sentence/1")

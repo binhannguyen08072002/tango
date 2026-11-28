@@ -1,19 +1,28 @@
-name: CI
+name: CI/CD
 
-# Chạy khi push lên main và khi mở / cập nhật pull request.
+# Chạy khi push lên main, khi mở / cập nhật pull request, và khi bấm "Run workflow" trên GitHub.
 on:
   push:
     branches: [main]
+    # Chỉ sửa tài liệu thì không cần test, build, deploy lại
+    paths-ignore: ['**/*.md', 'docs/**']
   pull_request:
+    paths-ignore: ['**/*.md', 'docs/**']
+  workflow_dispatch:
 
-# Mỗi nhánh chỉ một lần chạy: push liên tiếp thì huỷ lần chạy cũ đang dở, đỡ tốn phút miễn phí.
+# Mỗi nhánh một lần chạy tại một thời điểm.
+#  - Pull request: push mới thì huỷ lần chạy cũ đang dở, đỡ tốn phút miễn phí.
+#  - main: KHÔNG huỷ mà xếp hàng. Huỷ giữa lúc deploy có thể bỏ dở bước kiểm tra và bước quay lại bản cũ.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # Quyền tối thiểu cho mọi job; job nào cần thêm thì xin riêng (nguyên tắc least privilege).
 permissions:
   contents: read
+
+env:
+  APP_URL: https://tango-cno8.onrender.com
 
 jobs:
   test:
@@ -21,11 +30,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
-    # Một container PostgreSQL chạy cạnh job, giống production (Neon dùng PostgreSQL 17).
+    # Một container PostgreSQL chạy cạnh job, cùng phiên bản với production (Neon dùng PostgreSQL 18).
     # PostgresMigrationTest dùng nó: Flyway tạo bảng, Hibernate validate, nạp dữ liệu mẫu.
     services:
       postgres:
-        image: postgres:17
+        image: postgres:18
         env:
           POSTGRES_DB: tango_test
           POSTGRES_USER: tango
@@ -41,7 +50,7 @@ jobs:
       TEST_POSTGRES_PASSWORD: tango   # chỉ là database tạm của CI, mất khi job xong
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: actions/setup-java@v5
         with:
@@ -86,15 +95,22 @@ jobs:
     permissions:
       contents: read
       packages: write      # để đẩy image lên GitHub Container Registry (ghcr.io)
+    outputs:
+      version: ${{ steps.version.outputs.version }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+
+      # sha-<7 ký tự đầu của commit>: tên phiên bản dùng chung cho nhãn image, /actuator/info và bước deploy
+      - name: Tên phiên bản
+        id: version
+        run: echo "version=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
 
       - uses: docker/setup-buildx-action@v3
 
       # Pull request chỉ build để chắc Dockerfile còn chạy được, không đẩy image
       - name: Đăng nhập ghcr.io
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
         uses: docker/login-action@v3
         with:
           registry: ghcr.io
@@ -102,8 +118,9 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}   # token tự cấp cho mỗi lần chạy, hết hạn khi job xong
 
       # Nhãn image:
-      #  - sha-<7 ký tự commit>: bất biến, biết chính xác image chứa code nào, dùng để deploy và rollback
-      #  - latest: luôn trỏ tới bản mới nhất trên main
+      #  - sha-<commit>: bất biến, biết chính xác image chứa code nào, dùng để deploy và rollback
+      #  - latest: luôn trỏ tới bản mới nhất build từ main
+      #  - production: KHÔNG gắn ở đây; job deploy gắn sau khi bản mới chạy thật và qua kiểm tra
       - name: Tạo tên và nhãn image
         id: meta
         uses: docker/metadata-action@v5
@@ -117,9 +134,167 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          push: ${{ github.event_name == 'push' }}
+          push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          build-args: APP_VERSION=${{ steps.version.outputs.version }}
           # Cache các layer trên GitHub: lần sau chỉ build lại phần đổi
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  # ------------------------------------------------------------------------------------------------
+  # Deploy: chỉ chạy trên main, sau khi test qua và image đã nằm trên ghcr.io.
+  #  1. Gọi deploy hook của Render với đúng image sha-<commit> vừa build (build một lần, deploy đúng thứ đã test).
+  #  2. Chờ tới khi /actuator/info báo đúng phiên bản mới (Render chỉ chuyển sang bản mới khi health check qua).
+  #  3. Smoke test từ bên ngoài như người dùng thật: health, dữ liệu, trang chủ, khách không ghi được dữ liệu.
+  #  4. Qua hết: gắn nhãn production cho image này (bản tốt gần nhất).
+  #     Hỏng: gọi lại deploy hook không kèm image -> Render chạy image trong cài đặt (nhãn production) = bản tốt trước đó.
+  # ------------------------------------------------------------------------------------------------
+  deploy:
+    name: Deploy lên Render
+    needs: image
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    # Môi trường "production" trên GitHub: secret deploy hook chỉ job nào khai báo môi trường này mới đọc được,
+    # và tab Deployments của repo ghi lại lần deploy nào, commit nào, lúc nào.
+    environment:
+      name: production
+      url: ${{ env.APP_URL }}
+    permissions:
+      contents: read
+      packages: write      # gắn nhãn production cho image đã qua kiểm tra
+    # Không bao giờ chạy hai lần deploy song song, cũng không huỷ lần đang chạy
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    env:
+      IMAGE: ghcr.io/${{ github.repository }}
+      VERSION: ${{ needs.image.outputs.version }}
+
+    steps:
+      - name: Kiểm tra đã có deploy hook
+        env:
+          DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "::error::Chưa có secret RENDER_DEPLOY_HOOK_URL (Settings > Environments > production > Add secret)."
+            exit 1
+          fi
+
+      - name: Phiên bản đang chạy
+        id: before
+        run: |
+          # Gói miễn phí có thể đang ngủ: lần gọi đầu chờ lâu
+          v=$(curl -fsS --max-time 180 "$APP_URL/actuator/info" | jq -r '.app.version // "không rõ"') || v="không rõ"
+          echo "Đang chạy: $v. Sắp deploy: $VERSION"
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+      - name: Yêu cầu Render chạy image mới
+        id: trigger
+        env:
+          DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          # imgURL phải mã hoá kiểu URL (dấu / và : trong tên image)
+          img=$(jq -rn --arg v "$IMAGE:$VERSION" '$v | @uri')
+          code=$(curl -sS -o response.json -w '%{http_code}' -X POST "$DEPLOY_HOOK&imgURL=$img")
+          echo "Render trả lời HTTP $code: $(cat response.json)"
+          # 200: đã nhận, có mã deploy. 202: đang có lần deploy khác, Render xếp hàng lần này.
+          [ "$code" = "200" ] || [ "$code" = "202" ]
+
+      - name: Chờ bản mới chạy
+        id: wait
+        timeout-minutes: 18
+        run: |
+          # Render khởi động bản mới cạnh bản cũ, health check qua mới chuyển người dùng sang.
+          # Quá 15 phút không qua thì Render tự huỷ và giữ bản cũ.
+          for i in $(seq 1 60); do
+            v=$(curl -fsS --max-time 20 "$APP_URL/actuator/info" | jq -r '.app.version') || v=""
+            if [ "$v" = "$VERSION" ]; then
+              echo "Bản $VERSION đã chạy (sau khoảng $((i * 15)) giây)"
+              exit 0
+            fi
+            echo "Lần $i: đang chạy ${v:-(chưa trả lời)}, chờ $VERSION..."
+            sleep 15
+          done
+          echo "::error::Sau 15 phút bản mới vẫn chưa chạy. Xem log deploy trên Render."
+          exit 1
+
+      - name: Kiểm tra nhanh (smoke test)
+        id: smoke
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+
+          curl -fsS --max-time 30 "$APP_URL/actuator/health/readiness" | jq -e '.status == "UP"' > /dev/null \
+            || fail "Health chưa UP"
+
+          n=$(curl -fsS --max-time 30 "$APP_URL/api/kanji" | jq 'length') || fail "Không gọi được /api/kanji"
+          [ "$n" -ge 100 ] || fail "Chỉ có $n chữ Kanji, dữ liệu có vấn đề"
+
+          curl -fsS --max-time 30 "$APP_URL/" | grep -q "Tango" || fail "Trang chủ không đúng"
+
+          # Khách đã có CSRF token hợp lệ mà ghi dữ liệu vẫn phải bị 401: phần đăng nhập đang bảo vệ đúng
+          curl -fsS --max-time 30 -c cookies.txt -o /dev/null "$APP_URL/api/auth/me"
+          token=$(awk '$6 == "XSRF-TOKEN" { print $7 }' cookies.txt)
+          [ -n "$token" ] || fail "Không nhận được cookie XSRF-TOKEN"
+          code=$(curl -sS --max-time 30 -b cookies.txt -H "X-XSRF-TOKEN: $token" -H 'Content-Type: application/json' \
+                   -d '{}' -o /dev/null -w '%{http_code}' "$APP_URL/api/words")
+          [ "$code" = "401" ] || fail "Khách ghi dữ liệu nhận HTTP $code, lẽ ra phải là 401"
+
+          echo "Ổn cả: health UP, $n chữ Kanji, trang chủ tải được, khách không ghi được dữ liệu"
+
+      - name: Đăng nhập ghcr.io
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Nhãn production = bản tốt gần nhất. Cài đặt image của Render trỏ vào nhãn này, nên khi Render tự deploy lại
+      # (đổi biến môi trường, bấm Manual Deploy) hay khi pipeline quay lại bản cũ, nó luôn lấy bản đã qua kiểm tra.
+      - name: Đánh dấu bản production
+        run: docker buildx imagetools create --tag "$IMAGE:production" "$IMAGE:$VERSION"
+
+      - name: Quay lại bản trước
+        id: rollback
+        # Chỉ khi bản mới không lên được hoặc lên mà hỏng (lỗi ở bước gắn nhãn thì bản mới vẫn tốt, không quay lại)
+        if: failure() && (steps.wait.outcome == 'failure' || steps.smoke.outcome == 'failure')
+        timeout-minutes: 18
+        env:
+          DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          echo "Bản $VERSION không đạt, deploy lại image trong cài đặt của Render (bản tốt gần nhất)"
+          curl -fsS -o /dev/null -X POST "$DEPLOY_HOOK"
+          for i in $(seq 1 60); do
+            v=$(curl -fsS --max-time 20 "$APP_URL/actuator/info" | jq -r '.app.version') || v=""
+            if [ "$v" != "$VERSION" ] && curl -fsS --max-time 20 "$APP_URL/actuator/health" > /dev/null; then
+              echo "Đã quay lại: đang chạy ${v:-bản cũ}"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::Quay lại bản cũ chưa xong sau 15 phút, cần vào Render xử lý tay"
+          exit 1
+
+      - name: Tóm tắt deploy
+        if: always()
+        env:
+          BEFORE: ${{ steps.before.outputs.version }}
+          JOB_STATUS: ${{ job.status }}
+          TRIGGERED: ${{ steps.trigger.outcome }}
+          ROLLBACK: ${{ steps.rollback.outcome }}
+        run: |
+          if [ "$JOB_STATUS" = "success" ]; then result="Đang chạy bản mới"
+          elif [ "$ROLLBACK" = "success" ]; then result="Bản mới không đạt, đã quay lại bản trước"
+          elif [ "$TRIGGERED" = "success" ]; then result="Không đạt, xem lỗi ở các bước trên"
+          else result="Chưa deploy, xem lỗi ở các bước trên"
+          fi
+          {
+            echo "### Deploy lên Render"
+            echo "| | |"
+            echo "|---|---|"
+            echo "| Trước khi deploy | \`${BEFORE:-không rõ}\` |"
+            echo "| Bản mới | \`$VERSION\` |"
+            echo "| Kết quả | $result |"
+            echo "| Địa chỉ | $APP_URL |"
+          } >> "$GITHUB_STEP_SUMMARY"

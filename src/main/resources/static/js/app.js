@@ -79,8 +79,8 @@
   }
 
   // ------------------------------------------------------------------ Khởi động
-  start.$inject = ['$rootScope', '$location', '$route', '$timeout', 'Api', 'Tts', 'Prefs', 'Study'];
-  function start($rootScope, $location, $route, $timeout, Api, Tts, Prefs, Study) {
+  start.$inject = ['$rootScope', '$location', '$route', '$timeout', 'Api', 'Tts', 'Prefs', 'Study', 'Auth'];
+  function start($rootScope, $location, $route, $timeout, Api, Tts, Prefs, Study, Auth) {
     // Thông báo nhỏ ở góc màn hình
     $rootScope.toasts = [];
     $rootScope.toast = function (text, type) {
@@ -91,6 +91,38 @@
         if (i >= 0) $rootScope.toasts.splice(i, 1);
       }, 3500);
     };
+
+    // Đăng nhập (chỉ production bật): khách xem, chủ app sửa
+    $rootScope.auth = Auth.state;
+    $rootScope.canEdit = Auth.canEdit;
+    $rootScope.login = { open: false };
+    $rootScope.openLogin = function () {
+      $rootScope.login = { open: true, username: '', password: '', error: '', busy: false };
+    };
+    $rootScope.closeLogin = function () { $rootScope.login.open = false; };
+    $rootScope.submitLogin = function () {
+      var f = $rootScope.login;
+      if (!f.username || !f.password || f.busy) return;
+      f.busy = true;
+      f.error = '';
+      Auth.login(f.username, f.password).then(function () {
+        f.open = false;
+        $rootScope.toast('Đã đăng nhập. Mọi thay đổi sẽ được lưu.', 'success');
+        $route.reload();
+      }).catch(function (err) {
+        f.password = '';
+        f.error = Api.message(err);
+      }).finally(function () {
+        f.busy = false;
+      });
+    };
+    $rootScope.logout = function () {
+      Auth.logout().then(function () {
+        $rootScope.toast('Đã đăng xuất');
+        $route.reload();
+      });
+    };
+    Auth.load().catch(angular.noop);
 
     // Ngôn ngữ đang học: cả ứng dụng chỉ hiện nội dung của ngôn ngữ này
     $rootScope.studyLang = Study.lang();
