@@ -25,6 +25,15 @@ class AuthUnitTest {
     }
 
     @Test
+    void bareBcryptHashWithoutPrefixIsAccepted() {
+        String full = PasswordHashTool.hash("mot-mat-khau-dai".toCharArray());
+        String bare = full.substring("{bcrypt}".length());          // copy thiếu phần {bcrypt}
+        AuthProperties p = new AuthProperties(true, "owner", bare + "\n");
+        assertThat(p.passwordHash()).isEqualTo(full);
+        assertThat(PasswordEncoderFactories.createDelegatingPasswordEncoder().matches("mot-mat-khau-dai", p.passwordHash())).isTrue();
+    }
+
+    @Test
     void hashToolProducesBcryptThatMatches() {
         String hash = PasswordHashTool.hash("mot-mat-khau-dai".toCharArray());
         assertThat(hash).startsWith("{bcrypt}$2");

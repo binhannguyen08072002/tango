@@ -15,7 +15,7 @@ Có thuật toán ôn tập ngắt quãng **SM-2** (giống Anki), máy chấm c
 | **Backend** | Java 21, Spring Boot 4.1 (Web MVC, Data JPA, Validation, Security, Actuator), PostgreSQL + Flyway, H2 |
 | **Frontend** | AngularJS 1.8 (SPA), Web Speech API (đọc và nhận dạng giọng nói) |
 | **Hạ tầng** | Docker (multi-stage, chạy non-root), GitHub Actions → GHCR, Render + Neon PostgreSQL; có hướng dẫn Nginx + systemd trên Ubuntu |
-| **Quy mô** | khoảng 4.700 dòng Java, 10 nhóm REST API, 10 entity, **60 test** (unit + integration, có test trên PostgreSQL thật và test đăng nhập) |
+| **Quy mô** | khoảng 4.700 dòng Java, 10 nhóm REST API, 10 entity, **61 test** (unit + integration, có test trên PostgreSQL thật và test đăng nhập) |
 
 ## Kiến trúc
 
@@ -91,7 +91,7 @@ Dùng Chrome hoặc Edge để có giọng đọc và nhận dạng giọng nói
 | [`SrsSchedulerTest`](src/test/java/vn/tango/service/SrsSchedulerTest.java) (8) | Thuật toán SM-2 |
 | [`DataSeederTest`](src/test/java/vn/tango/config/DataSeederTest.java), [`DataSeederUpgradeTest`](src/test/java/vn/tango/config/DataSeederUpgradeTest.java) (5) | Đọc file dữ liệu mẫu, nâng cấp giữ nguyên phần người dùng đã sửa |
 | [`KanjiStrokeServiceTest`](src/test/java/vn/tango/service/KanjiStrokeServiceTest.java), [`TextUtilsTest`](src/test/java/vn/tango/service/TextUtilsTest.java), [`DesktopAppTest`](src/test/java/vn/tango/desktop/DesktopAppTest.java) (12) | Đọc SVG nét chữ, tìm kiếm không dấu, tham số bản desktop |
-| [`SecurityTest`](src/test/java/vn/tango/security/SecurityTest.java) (7), [`BrowserFlowTest`](src/test/java/vn/tango/security/BrowserFlowTest.java) (1), [`AuthUnitTest`](src/test/java/vn/tango/security/AuthUnitTest.java) (6) | Khách chỉ xem, chủ app đăng nhập mới ghi được, thiếu CSRF token bị chặn, cookie ghi nhớ đăng nhập, khoá khi đăng nhập sai nhiều lần. `BrowserFlowTest` chạy server thật và đi đúng đường của trình duyệt: nhận cookie, gửi header, token đổi sau khi đăng nhập |
+| [`SecurityTest`](src/test/java/vn/tango/security/SecurityTest.java) (7), [`BrowserFlowTest`](src/test/java/vn/tango/security/BrowserFlowTest.java) (1), [`AuthUnitTest`](src/test/java/vn/tango/security/AuthUnitTest.java) (7) | Khách chỉ xem, chủ app đăng nhập mới ghi được, thiếu CSRF token bị chặn, cookie ghi nhớ đăng nhập, khoá khi đăng nhập sai nhiều lần. `BrowserFlowTest` chạy server thật và đi đúng đường của trình duyệt: nhận cookie, gửi header, token đổi sau khi đăng nhập |
 | [`PostgresMigrationTest`](src/test/java/vn/tango/PostgresMigrationTest.java) (2) | Chạy trên PostgreSQL thật (CI): Flyway tạo bảng, Hibernate kiểm tra khớp entity, nạp dữ liệu mẫu |
 
 ## CI/CD

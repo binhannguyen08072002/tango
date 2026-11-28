@@ -23,6 +23,12 @@ import org.springframework.util.StringUtils;
 public record AuthProperties(boolean enabled, String username, String passwordHash) {
 
     public AuthProperties {
+        if (passwordHash != null) {
+            passwordHash = passwordHash.strip();       // dán từ terminal hay dính dấu xuống dòng
+            // Chuỗi BCrypt thô ($2a$10$...) thiếu tiền tố {bcrypt}: hay gặp khi copy, vì bấm đúp không chọn dấu ngoặc nhọn.
+            // Vẫn là chuỗi băm hợp lệ nên tự thêm tiền tố, không bắt người dùng làm lại.
+            if (passwordHash.matches("\\$2[aby]?\\$\\d{2}\\$[./A-Za-z0-9]{53}")) passwordHash = "{bcrypt}" + passwordHash;
+        }
         // Kiểm tra ngay lúc khởi động: cấu hình sai thì app không chạy, thay vì chạy mà không ai đăng nhập được
         if (enabled) {
             if (!StringUtils.hasText(username)) {
