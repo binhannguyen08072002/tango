@@ -1,0 +1,120 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <h1>Cài đặt</h1>
+      <p class="sub">Điều chỉnh nhịp học, giọng đọc và giao diện cho hợp với bạn.</p>
+    </div>
+  </header>
+
+  <div class="card">
+    <h2>Học tập</h2>
+    <div class="set-row">
+      <div class="label">
+        <b>Số từ mới mỗi ngày</b>
+        <span>Tính riêng cho từng ngôn ngữ. Mới bắt đầu nên để 10–20 từ để không bị quá tải khi ôn lại.</span>
+      </div>
+      <input class="input" type="number" min="0" max="500" ng-model="vm.study.newPerDay" aria-label="Số từ mới mỗi ngày">
+    </div>
+    <div class="set-row">
+      <div class="label">
+        <b>Số mẫu ngữ pháp mới mỗi ngày</b>
+        <span>Mẫu ngữ pháp mới được đưa vào trang Ôn tập mỗi ngày (tính riêng từng ngôn ngữ). 2–3 mẫu là vừa.</span>
+      </div>
+      <input class="input" type="number" min="0" max="50" ng-model="vm.study.newGrammarPerDay" aria-label="Số mẫu ngữ pháp mới mỗi ngày">
+    </div>
+    <div class="set-row">
+      <div class="label">
+        <b>Số chữ Kanji mới mỗi ngày</b>
+        <span>Chữ Hán mới được đưa vào trang Ôn tập mỗi ngày. 3–5 chữ là vừa để kịp xem thứ tự nét và tập viết.</span>
+      </div>
+      <input class="input" type="number" min="0" max="50" ng-model="vm.study.newKanjiPerDay" aria-label="Số chữ Kanji mới mỗi ngày">
+    </div>
+    <div class="set-row">
+      <div class="label">
+        <b>Mục tiêu mỗi ngày</b>
+        <span>Số lượt học muốn đạt (1 thẻ ôn, 1 câu kiểm tra hoặc 1 câu luyện kỹ năng = 1 lượt).</span>
+      </div>
+      <input class="input" type="number" min="1" max="2000" ng-model="vm.study.dailyGoal" aria-label="Mục tiêu mỗi ngày">
+    </div>
+    <div class="set-actions">
+      <button type="button" class="btn primary" ng-click="vm.saveStudy()" ng-disabled="!vm.study || vm.saving">Lưu</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Phát âm</h2>
+    <p class="error-box" ng-if="!vm.ttsOk">Trình duyệt này không hỗ trợ đọc văn bản. Hãy dùng Chrome hoặc Edge.</p>
+    <div class="set-row" ng-if="vm.ttsOk">
+      <div class="label">
+        <b>Giọng tiếng Anh</b>
+        <span>{{vm.voiceList.EN.length}} giọng có sẵn · đang dùng: {{vm.currentVoice('EN') || 'không có'}}</span>
+      </div>
+      <div class="inline">
+        <select class="select" ng-model="vm.tts.voiceEN" ng-change="vm.saveVoice('EN')" aria-label="Giọng tiếng Anh"
+                ng-options="v.voiceURI as (v.name + ' (' + v.lang + ')') for v in vm.voiceList.EN">
+          <option value="">Tự chọn giọng tốt nhất</option>
+        </select>
+        <button type="button" class="icon-btn" ng-click="vm.test('EN')" tip="Nghe thử" aria-label="Nghe thử giọng tiếng Anh"><span icon="sound"></span></button>
+      </div>
+    </div>
+    <div class="set-row" ng-if="vm.ttsOk">
+      <div class="label">
+        <b>Giọng tiếng Nhật</b>
+        <span ng-if="vm.voiceList.JA.length">{{vm.voiceList.JA.length}} giọng có sẵn · đang dùng: {{vm.currentVoice('JA')}}</span>
+        <span ng-if="!vm.voiceList.JA.length" class="bad-text">Chưa có giọng tiếng Nhật. Dùng Microsoft Edge (có sẵn giọng online), hoặc vào Windows Settings → Time &amp; language → Speech → Add voices → Japanese.</span>
+      </div>
+      <div class="inline">
+        <select class="select" ng-model="vm.tts.voiceJA" ng-change="vm.saveVoice('JA')" aria-label="Giọng tiếng Nhật"
+                ng-options="v.voiceURI as (v.name + ' (' + v.lang + ')') for v in vm.voiceList.JA">
+          <option value="">Tự chọn giọng tốt nhất</option>
+        </select>
+        <button type="button" class="icon-btn" ng-click="vm.test('JA')" tip="Nghe thử" aria-label="Nghe thử giọng tiếng Nhật"><span icon="sound"></span></button>
+      </div>
+    </div>
+    <div class="set-row" ng-if="vm.ttsOk">
+      <div class="label">
+        <b>Tốc độ đọc: {{vm.tts.rate | number:2}}x</b>
+        <span>Chậm lại một chút giúp nghe rõ từng âm.</span>
+      </div>
+      <input type="range" min="0.5" max="1.3" step="0.05" ng-model="vm.tts.rate" ng-change="vm.saveRate()" aria-label="Tốc độ đọc">
+    </div>
+    <div class="set-row" ng-if="vm.ttsOk">
+      <div class="label">
+        <b>Tự đọc từ vựng</b>
+        <span>Đọc to từ khi hiện thẻ ôn tập và sau mỗi câu kiểm tra.</span>
+      </div>
+      <label class="check"><input type="checkbox" ng-model="vm.tts.autoplay" ng-change="vm.saveAutoplay()"> Bật</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Giao diện</h2>
+    <div class="set-row">
+      <div class="label"><b>Chế độ màu</b><span>Giao diện tối dễ chịu hơn khi học buổi tối.</span></div>
+      <div><div class="seg" role="radiogroup" aria-label="Chế độ màu">
+        <button type="button" ng-class="{on: !vm.theme}" ng-click="vm.setTheme('')">Theo máy</button>
+        <button type="button" ng-class="{on: vm.theme === 'light'}" ng-click="vm.setTheme('light')">Sáng</button>
+        <button type="button" ng-class="{on: vm.theme === 'dark'}" ng-click="vm.setTheme('dark')">Tối</button>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Dữ liệu</h2>
+    <div class="set-row">
+      <div class="label">
+        <b>Xuất toàn bộ sổ từ vựng</b>
+        <span>File CSV mở được bằng Excel, và nhập lại được bằng chức năng “Nhập nhiều từ”.</span>
+      </div>
+      <div><a class="btn" href="api/words/export" download><span icon="download"></span> Tải file CSV</a></div>
+    </div>
+    <div class="set-row">
+      <div class="label">
+        <b>Cơ sở dữ liệu H2</b>
+        <span>Dữ liệu nằm trong thư mục <code>data/</code> của dự án. Sao lưu: tắt ứng dụng rồi copy thư mục này.
+          Đăng nhập H2 Console bằng JDBC URL <code>jdbc:h2:file:./data/tango</code>, user <code>sa</code>, mật khẩu để trống.</span>
+      </div>
+      <div><a class="btn" href="h2-console" target="_blank" rel="noopener"><span icon="database"></span> Mở H2 Console</a></div>
+    </div>
+  </div>
+</section>

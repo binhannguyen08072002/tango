@@ -1,0 +1,34 @@
+# Từ vựng tiếng Nhật mẫu (JLPT N5), chỉ được thêm vào lần chạy đầu tiên.
+# Mỗi dòng: từ | cách đọc (hiragana) | nghĩa | câu ví dụ | nghĩa câu ví dụ | nhãn
+# Từ viết hoàn toàn bằng kana thì có thể để trống cách đọc.
+水 | みず | nước | 水を飲みます。 | Tôi uống nước. | N5, ăn uống
+コーヒー |  | cà phê | 朝、コーヒーを飲みます。 | Buổi sáng tôi uống cà phê. | N5, ăn uống
+食べる | たべる | ăn | 毎朝パンを食べます。 | Mỗi sáng tôi ăn bánh mì. | N5, động từ
+飲む | のむ | uống | コーヒーを飲みますか。 | Bạn có uống cà phê không? | N5, động từ
+行く | いく | đi | 明日、東京へ行きます。 | Ngày mai tôi sẽ đi Tokyo. | N5, động từ
+来る | くる | đến | 友達が家に来ました。 | Bạn tôi đã đến nhà. | N5, động từ
+見る | みる | xem, nhìn | 毎晩テレビを見ます。 | Tối nào tôi cũng xem TV. | N5, động từ
+分かる | わかる | hiểu | 日本語が少し分かります。 | Tôi hiểu một chút tiếng Nhật. | N5, động từ
+学校 | がっこう | trường học | 学校は八時からです。 | Trường học bắt đầu từ 8 giờ. | N5, địa điểm
+駅 | えき | nhà ga | 駅はどこですか。 | Nhà ga ở đâu vậy? | N5, địa điểm
+電車 | でんしゃ | tàu điện | 電車で会社へ行きます。 | Tôi đi làm bằng tàu điện. | N5, giao thông
+先生 | せんせい | giáo viên, thầy/cô | 田中先生はやさしいです。 | Thầy Tanaka rất hiền. | N5, con người
+友達 | ともだち | bạn bè | 友達と映画を見ました。 | Tôi đã xem phim cùng bạn. | N5, con người
+家族 | かぞく | gia đình | 家族は四人です。 | Gia đình tôi có bốn người. | N5, con người
+本 | ほん | sách | この本はおもしろいです。 | Cuốn sách này thú vị. | N5, đồ vật
+大きい | おおきい | to, lớn | 大きい犬がいます。 | Có một con chó to. | N5, tính từ
+小さい | ちいさい | nhỏ, bé | 小さい猫が好きです。 | Tôi thích những chú mèo nhỏ. | N5, tính từ
+高い | たかい | cao; đắt | このかばんは高いです。 | Cái cặp này đắt. | N5, tính từ
+安い | やすい | rẻ | この店は安いです。 | Cửa hàng này rẻ. | N5, tính từ
+好き | すき | thích | 日本料理が好きです。 | Tôi thích món ăn Nhật. | N5, tính từ
+今日 | きょう | hôm nay | 今日は暑いですね。 | Hôm nay nóng nhỉ. | N5, thời gian
+明日 | あした | ngày mai | 明日は休みです。 | Ngày mai là ngày nghỉ. | N5, thời gian
+昨日 | きのう | hôm qua | 昨日、雨が降りました。 | Hôm qua trời mưa. | N5, thời gian
+時間 | じかん | thời gian; tiếng đồng hồ | 時間がありません。 | Tôi không có thời gian. | N5, thời gian
+天気 | てんき | thời tiết | 今日はいい天気ですね。 | Hôm nay trời đẹp nhỉ. | N5, đời sống
+勉強 | べんきょう | việc học | 毎日日本語を勉強します。 | Ngày nào tôi cũng học tiếng Nhật. | N5, đời sống
+仕事 | しごと | công việc | 仕事はいそがしいです。 | Công việc bận rộn. | N5, đời sống
+猫 | ねこ | con mèo | 猫が寝ています。 | Con mèo đang ngủ. | N5, động vật
+犬 | いぬ | con chó | 犬と散歩します。 | Tôi đi dạo cùng con chó. | N5, động vật
+ありがとう |  | cảm ơn | 手伝ってくれて、ありがとう。 | Cảm ơn vì đã giúp mình. | N5, giao tiếp
+すみません |  | xin lỗi; xin phép (khi gọi ai đó) | すみません、トイレはどこですか。 | Xin lỗi, nhà vệ sinh ở đâu ạ? | N5, giao tiếp

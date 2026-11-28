@@ -1,0 +1,106 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <h1>Luyện đọc</h1>
+      <p class="sub">Đọc bài ngắn {{vm.lang === 'JA' ? 'có furigana và bản dịch' : 'kèm bản dịch'}}, nghe máy đọc cả bài, trả lời câu hỏi đọc hiểu. Bôi đen một từ trong bài để thêm vào sổ từ vựng.</p>
+    </div>
+    <div class="head-actions">
+      <button type="button" class="btn primary" ng-click="vm.openNew()"><span icon="plus"></span> Thêm bài đọc</button>
+    </div>
+  </header>
+
+  <div class="loading" ng-if="!vm.items"><span class="spinner"></span></div>
+
+  <div class="passage-grid" ng-if="vm.items.length">
+    <article class="card passage-card" ng-repeat="p in vm.items track by p.id">
+      <div class="passage-meta">
+        <span class="tag" ng-if="p.level">{{p.level}}</span>
+        <span>{{p.size}} {{p.unit}} · ≈ {{p.minutes}} phút</span>
+      </div>
+      <h2 ng-class="{ja: p.language === 'JA'}"><a ng-href="#/reading/{{p.id}}" ruby-text="p.title" furigana="vm.furigana"></a></h2>
+      <p class="passage-preview" ng-class="{ja: p.language === 'JA'}">{{p.preview}}</p>
+      <div class="passage-meta">
+        <span ng-if="p.questions.length">{{p.questions.length}} câu hỏi</span>
+        <span ng-if="p.timesRead">· đã đọc {{p.timesRead}} lần</span>
+        <span ng-if="p.bestScore !== null" class="good-text">· cao nhất {{p.bestScore}}%</span>
+        <span ng-if="!p.timesRead" class="faint">· chưa đọc</span>
+      </div>
+      <div class="row-btns">
+        <a class="btn primary sm" ng-href="#/reading/{{p.id}}"><span icon="reading"></span> Đọc</a>
+        <button type="button" class="btn sm" ng-click="vm.openEdit(p)"><span icon="edit"></span> Sửa</button>
+        <button type="button" class="icon-btn sm danger" ng-click="vm.remove(p)" tip="Xoá" aria-label="Xoá"><span icon="trash"></span></button>
+      </div>
+    </article>
+  </div>
+
+  <div class="card empty" ng-if="vm.items && !vm.items.length">
+    <div class="big" aria-hidden="true">📖</div>
+    <h2>Chưa có bài đọc nào</h2>
+    <p>Dán một đoạn văn bạn muốn đọc (bài báo, truyện ngắn, bài trong giáo trình…), kèm bản dịch và vài câu hỏi.</p>
+    <button type="button" class="btn primary" ng-click="vm.openNew()"><span icon="plus"></span> Thêm bài đọc</button>
+  </div>
+
+  <!-- ===================== Hộp thoại thêm / sửa ===================== -->
+  <div class="modal-backdrop" ng-if="vm.showForm" backdrop-close="vm.showForm = false">
+    <form class="modal wide" role="dialog" aria-modal="true" aria-labelledby="r-form-title" novalidate ng-submit="vm.save()">
+      <div class="modal-head">
+        <h2 id="r-form-title">{{vm.editing ? 'Sửa bài đọc' : 'Thêm bài đọc ' + (vm.form.language | langName:true)}}</h2>
+        <button type="button" class="icon-btn" ng-click="vm.showForm = false" aria-label="Đóng"><span icon="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="grid-2">
+          <div class="field" ng-class="{err: vm.errors.title}">
+            <label for="r-title">Tiêu đề *</label>
+            <input id="r-title" class="input" ng-model="vm.form.title" maxlength="200" auto-focus autocomplete="off">
+            <span class="err-msg" ng-if="vm.errors.title">{{vm.errors.title}}</span>
+          </div>
+          <div class="field">
+            <label for="r-level">Trình độ</label>
+            <input id="r-level" class="input" ng-model="vm.form.level" maxlength="20" autocomplete="off"
+                   placeholder="{{vm.form.language === 'JA' ? 'VD: N5' : 'VD: A2'}}">
+          </div>
+        </div>
+        <div class="field" ng-class="{err: vm.errors.content}">
+          <label for="r-content">Nội dung * <span class="faint">(mỗi đoạn văn một dòng)</span></label>
+          <textarea id="r-content" class="textarea" rows="7" ng-model="vm.form.content" maxlength="20000"
+                    ng-class="{ja: vm.form.language === 'JA'}"></textarea>
+          <span class="hint" ng-if="vm.form.language === 'JA'">Thêm furigana bằng cách viết <code>漢字{かんじ}</code>, ví dụ <code>毎朝{まいあさ}</code>.</span>
+          <span class="err-msg" ng-if="vm.errors.content">{{vm.errors.content}}</span>
+        </div>
+        <div class="field">
+          <label for="r-trans">Bản dịch tiếng Việt <span class="faint">(dịch khớp từng câu thì luyện nghe, luyện viết dùng lại được)</span></label>
+          <textarea id="r-trans" class="textarea" rows="5" ng-model="vm.form.translation" maxlength="20000"></textarea>
+        </div>
+
+        <div class="field">
+          <label>Câu hỏi đọc hiểu</label>
+          <div class="q-edit" ng-repeat="q in vm.form.questions">
+            <div class="q-edit-head">
+              <b>Câu {{$index + 1}}</b>
+              <button type="button" class="icon-btn sm danger" ng-click="vm.removeQuestion($index)" aria-label="Xoá câu hỏi"><span icon="trash"></span></button>
+            </div>
+            <input class="input" ng-model="q.question" maxlength="500" placeholder="Nội dung câu hỏi" aria-label="Câu hỏi">
+            <div class="q-edit-options">
+              <label class="q-edit-option" ng-repeat="o in q.options track by $index">
+                <input type="radio" name="answer{{$parent.$index}}" ng-model="q.answer" ng-value="$index" aria-label="Đáp án đúng">
+                <input class="input" ng-model="q.options[$index]" maxlength="300" placeholder="Lựa chọn {{$index + 1}}">
+              </label>
+            </div>
+            <input class="input" ng-model="q.explanation" maxlength="1000" placeholder="Giải thích (không bắt buộc)" aria-label="Giải thích">
+          </div>
+          <span class="hint">Chọn nút tròn bên cạnh đáp án đúng.</span>
+          <span class="err-msg" ng-if="vm.errors.questions">{{vm.errors.questions}}</span>
+          <div><button type="button" class="btn sm" ng-click="vm.addQuestion()"><span icon="plus"></span> Thêm câu hỏi</button></div>
+        </div>
+        <div class="field">
+          <label for="r-tags">Nhãn</label>
+          <input id="r-tags" class="input" ng-model="vm.form.tags" maxlength="300" autocomplete="off" placeholder="VD: du lịch, đời sống">
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn ghost" ng-click="vm.showForm = false">Huỷ</button>
+        <button type="submit" class="btn primary" ng-disabled="vm.saving">{{vm.editing ? 'Lưu bài đọc' : 'Thêm bài đọc'}}</button>
+      </div>
+    </form>
+  </div>
+</section>

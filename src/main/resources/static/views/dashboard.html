@@ -1,0 +1,128 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">{{vm.todayLabel}}</p>
+      <h1>{{vm.greeting}}</h1>
+    </div>
+    <div class="streak" ng-if="vm.s" ng-class="{cold: !vm.s.studiedToday}"
+         tip="{{vm.s.studiedToday ? 'Hôm nay bạn đã học rồi, giỏi lắm!' : 'Học một chút hôm nay để giữ chuỗi ngày học nhé'}}">
+      <span class="flame" aria-hidden="true">🔥</span>
+      <span><b>{{vm.s.streak}}</b> ngày liên tiếp</span>
+    </div>
+  </header>
+
+  <div class="loading" ng-if="vm.loading"><span class="spinner"></span></div>
+  <div class="error-box" ng-if="vm.error">{{vm.error}}</div>
+
+  <div class="dash-top" ng-if="vm.s">
+    <!-- Mục tiêu hôm nay (tính chung cả hai ngôn ngữ) -->
+    <div class="card goal-card">
+      <div class="ring" ng-class="{done: vm.goal.reached}" role="img"
+           aria-label="Đã học {{vm.goal.done}} trên {{vm.goal.target}} lượt hôm nay">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="track" cx="60" cy="60" r="52" fill="none" stroke-width="10"></circle>
+          <circle class="bar" cx="60" cy="60" r="52" fill="none" stroke-width="10" stroke-linecap="round"
+                  ng-attr-stroke-dasharray="{{vm.goal.ring}}" ng-attr-stroke-dashoffset="{{vm.goal.offset}}"></circle>
+        </svg>
+        <div class="ring-label"><div><b>{{vm.goal.done}}</b><span>/ {{vm.goal.target}} lượt</span></div></div>
+      </div>
+      <div class="goal-text">
+        <h2>Mục tiêu hôm nay</h2>
+        <p class="muted" ng-if="!vm.goal.reached">Còn <b>{{vm.goal.left}}</b> lượt nữa. Mỗi thẻ ôn, câu kiểm tra hay câu luyện kỹ năng tính là 1 lượt.</p>
+        <p class="good-text" ng-if="vm.goal.reached"><span icon="check"></span>Đã đạt mục tiêu, tuyệt vời!</p>
+        <p class="small faint">Ôn {{vm.s.reviewsToday}} thẻ · kiểm tra {{vm.s.quizQuestionsToday}} câu · luyện kỹ năng {{vm.s.practiceToday}} lượt</p>
+        <p class="small faint">Mục tiêu, chuỗi ngày học và biểu đồ hoạt động tính chung cả tiếng Anh lẫn tiếng Nhật.</p>
+      </div>
+    </div>
+
+    <!-- Thẻ cần học của ngôn ngữ đang học -->
+    <a class="card due-card" ng-class="vm.lang | lowercase" href="#/review">
+      <div><span class="lang-chip" ng-class="vm.lang | lowercase">{{vm.lang | langName}}</span></div>
+      <div><span class="due-num">{{vm.dueTotal(vm.L)}}</span> <span class="muted">thẻ cần học</span></div>
+      <div class="muted small">{{vm.L.dueReviews}} từ cần ôn · {{vm.L.newAvailable}} từ mới · {{vm.L.grammarDue + vm.L.grammarNewAvailable}} ngữ pháp<span ng-if="vm.lang === 'JA'"> · {{vm.L.kanjiDue + vm.L.kanjiNewAvailable}} kanji</span></div>
+      <span class="go" ng-if="vm.dueTotal(vm.L) > 0">Học ngay <span icon="arrow"></span></span>
+      <span class="go done" ng-if="vm.dueTotal(vm.L) === 0"><span icon="check"></span> Xong phần hôm nay</span>
+    </a>
+
+    <!-- Tiến độ của ngôn ngữ đang học -->
+    <div class="card progress-card">
+      <div class="card-head">
+        <h2>Từ vựng {{vm.lang | langName:true}}</h2>
+        <a class="small" href="#/words">{{vm.L.total}} từ trong sổ</a>
+      </div>
+      <div ng-if="vm.L.total > 0">
+        <div class="stack" role="img"
+             aria-label="Đã thuộc {{vm.L.mastered}}, đang học {{vm.L.learning}}, chưa học {{vm.L.newWords}}">
+          <span class="s-mastered" ng-if="vm.L.mastered" ng-style="{'flex-grow': vm.L.mastered}" tip="Đã thuộc: {{vm.L.mastered}} từ"></span>
+          <span class="s-learning" ng-if="vm.L.learning" ng-style="{'flex-grow': vm.L.learning}" tip="Đang học: {{vm.L.learning}} từ"></span>
+          <span class="s-new" ng-if="vm.L.newWords" ng-style="{'flex-grow': vm.L.newWords}" tip="Chưa học: {{vm.L.newWords}} từ"></span>
+        </div>
+        <ul class="legend">
+          <li><i class="sw s-mastered"></i>Đã thuộc <b>{{vm.L.mastered}}</b></li>
+          <li><i class="sw s-learning"></i>Đang học <b>{{vm.L.learning}}</b></li>
+          <li><i class="sw s-new"></i>Chưa học <b>{{vm.L.newWords}}</b></li>
+        </ul>
+      </div>
+      <p class="muted" ng-if="vm.L.total === 0">Chưa có từ nào. <a href="#/words">Thêm từ đầu tiên</a></p>
+      <p class="small muted" style="margin-top: 12px;">
+        Ngữ pháp: <b>{{vm.L.grammarTotal}}</b> mẫu · đã thuộc {{vm.L.grammarMastered}}
+        · <a href="#/grammar">mở sổ tay</a>
+      </p>
+      <p class="small muted" style="margin-top: 4px;" ng-if="vm.lang === 'JA'">
+        Kanji: <b>{{vm.L.kanjiTotal}}</b> chữ · đã thuộc {{vm.L.kanjiMastered}}
+        · <a href="#/kanji">mở sổ Kanji</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Cân bằng 4 kỹ năng (chỉ tính ngôn ngữ đang học) -->
+  <div class="card" ng-if="vm.s">
+    <div class="card-head">
+      <h2>Luyện 4 kỹ năng {{vm.lang | langName:true}} · 7 ngày qua</h2>
+      <a class="small" href="#/skills">Tất cả bài luyện <span icon="arrow"></span></a>
+    </div>
+    <ul class="skill-rows" role="list">
+      <li ng-repeat="k in vm.skills">
+        <a ng-href="{{k.href}}" tip="{{k.name}}: {{k.week}} lượt trong 7 ngày, hôm nay {{k.today}}">
+          <span class="skill-name">{{k.name}}</span>
+          <span class="skill-track"><span class="skill-bar" ng-class="{zero: !k.week}" ng-style="{width: (k.week ? k.width : 100) + '%'}"></span></span>
+          <span class="skill-val"><b>{{k.week}}</b> lượt<span class="faint" ng-if="k.today"> · hôm nay {{k.today}}</span></span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Hoạt động -->
+  <div class="card" ng-if="vm.s">
+    <div class="card-head">
+      <h2>Hoạt động 21 tuần qua</h2>
+      <div class="heat-legend small faint" aria-hidden="true">
+        Ít <i class="cell"></i><i class="cell l1"></i><i class="cell l2"></i><i class="cell l3"></i><i class="cell l4"></i> Nhiều
+      </div>
+    </div>
+    <div class="activity">
+      <div class="heat" role="img"
+           aria-label="Biểu đồ số lượt học mỗi ngày: {{vm.heat.activeDays}} ngày có học, tổng {{vm.heat.total}} lượt">
+        <span ng-repeat="it in vm.heat.items track by $index" class="{{it.cls}}" tip="{{it.tip}}">{{it.text}}</span>
+      </div>
+      <dl class="mini-stats">
+        <div><dt>Số ngày có học</dt><dd>{{vm.heat.activeDays}}</dd></div>
+        <div><dt>Tổng số lượt học</dt><dd>{{vm.heat.total | number}}</dd></div>
+        <div><dt>Chuỗi dài nhất</dt><dd>{{vm.s.bestStreak}} ngày</dd></div>
+        <div><dt>Kiểm tra hôm nay đúng</dt><dd>{{vm.quizToday}}</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- Gợi ý -->
+  <div class="card tips" ng-if="vm.tips.length">
+    <h2>Gợi ý cho bạn</h2>
+    <ul>
+      <li ng-repeat="t in vm.tips">
+        <span class="tip-ic" aria-hidden="true">{{t.icon}}</span>
+        <div><b>{{t.title}}</b><p class="muted small">{{t.text}}</p></div>
+        <a class="btn sm" ng-href="{{t.href}}">{{t.action}}</a>
+      </li>
+    </ul>
+  </div>
+</section>

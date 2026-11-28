@@ -1,0 +1,103 @@
+# Ngữ pháp tiếng Anh mẫu, chỉ được thêm vào lần chạy đầu tiên.
+# Mỗi mẫu bắt đầu bằng dòng "## Tên mẫu". Ví dụ viết dạng: câu | nghĩa.
+# Trong câu: [đáp án đúng/phương án sai/phương án sai] dùng cho bài tập điền chỗ trống.
+
+## Present Simple
+level: A1
+meaning: Thì hiện tại đơn: thói quen, sự thật hiển nhiên, lịch trình cố định
+structure: S + V(s/es) · Phủ định: S + don't/doesn't + V · Hỏi: Do/Does + S + V?
+explanation: Dùng cho việc lặp lại thường xuyên (every day, usually, often), sự thật luôn đúng và lịch trình cố định. Chủ ngữ ngôi thứ ba số ít (he, she, it) thì động từ thêm -s hoặc -es.
+example: She [drinks/drink/drinking] coffee every morning. | Sáng nào cô ấy cũng uống cà phê.
+example: Water [boils/is boil/boiled] at 100 degrees Celsius. | Nước sôi ở 100 độ C.
+example: The train [leaves/leave/leaving] at 7 o'clock. | Tàu khởi hành lúc 7 giờ.
+tags: tense
+
+## Present Continuous
+level: A1
+meaning: Thì hiện tại tiếp diễn: việc đang diễn ra lúc nói, kế hoạch sắp tới
+structure: S + am/is/are + V-ing
+explanation: Thường đi với now, right now, at the moment. Cũng dùng cho kế hoạch đã sắp xếp trong tương lai gần. Không dùng với động từ chỉ trạng thái như know, like, want.
+example: I [am reading/read/reads] a book right now. | Bây giờ tôi đang đọc sách.
+example: They [are playing/is playing/play] football in the park. | Họ đang đá bóng trong công viên.
+example: We [are meeting/meets/are meet] our teacher tomorrow. | Ngày mai chúng tôi sẽ gặp thầy giáo.
+tags: tense
+
+## Past Simple
+level: A2
+meaning: Thì quá khứ đơn: việc đã xảy ra và kết thúc trong quá khứ
+structure: S + V2/V-ed · Phủ định: S + didn't + V · Hỏi: Did + S + V?
+explanation: Thường đi với yesterday, last week, ago, in 2020. Động từ có quy tắc thêm -ed; động từ bất quy tắc phải học thuộc (go → went, see → saw). Sau didn't luôn dùng động từ nguyên mẫu.
+example: I [visited/visit/have visit] my grandparents last weekend. | Cuối tuần trước tôi đã về thăm ông bà.
+example: She [didn't go/didn't went/not went] to school yesterday. | Hôm qua cô ấy không đi học.
+example: We [went/go/gone] to the beach two years ago. | Hai năm trước chúng tôi đã đi biển.
+tags: tense
+
+## Present Perfect
+level: B1
+meaning: Thì hiện tại hoàn thành: việc đã xảy ra nhưng còn liên quan tới hiện tại, trải nghiệm
+structure: S + have/has + V3 (quá khứ phân từ)
+explanation: Dùng với ever, never, already, yet, just, since, for. Không dùng với mốc thời gian cụ thể đã qua (yesterday, last year); khi đó dùng quá khứ đơn.
+example: I [have lived/live/am living] here since 2015. | Tôi đã sống ở đây từ năm 2015.
+example: She [has never been/never was/has never go] to Japan. | Cô ấy chưa từng đến Nhật Bản.
+example: We [have just finished/just finish/has just finished] our homework. | Chúng tôi vừa làm xong bài tập.
+tags: tense
+
+## will & be going to
+level: A2
+meaning: Nói về tương lai: quyết định ngay lúc nói (will) và dự định có sẵn (be going to)
+structure: S + will + V · S + am/is/are + going to + V
+explanation: will dùng cho quyết định tức thì, lời hứa, dự đoán chung. be going to dùng cho kế hoạch đã định trước hoặc dự đoán có dấu hiệu rõ ràng ngay trước mắt.
+example: It's cold. I [will close/closing/am close] the window. | Lạnh quá, để tôi đóng cửa sổ.
+example: I [am going to study/will studying/going to study] abroad next year. | Năm sau tôi định đi du học.
+example: Look at those clouds! It [is going to rain/rains/rained]. | Nhìn đám mây kìa! Trời sắp mưa rồi.
+tags: tense, future
+
+## Comparatives & Superlatives
+level: A2
+meaning: So sánh hơn và so sánh nhất
+structure: adj-er + than · more + adj + than · the + adj-est · the most + adj
+explanation: Tính từ ngắn (1 âm tiết) thêm -er / -est; tính từ dài dùng more / the most. Bất quy tắc: good → better → the best, bad → worse → the worst.
+example: My brother is [taller than/more tall than/tallest] me. | Anh trai tôi cao hơn tôi.
+example: This book is [more interesting than/interestinger than/most interesting] that one. | Cuốn sách này thú vị hơn cuốn kia.
+example: She is [the best/the goodest/better] student in our class. | Cô ấy là học sinh giỏi nhất lớp tôi.
+tags: adjective
+
+## First Conditional
+level: B1
+meaning: Câu điều kiện loại 1: điều kiện có thể xảy ra ở hiện tại hoặc tương lai
+structure: If + S + V (hiện tại đơn), S + will + V
+explanation: Mệnh đề if dùng thì hiện tại đơn, không dùng will. Có thể đổi chỗ hai mệnh đề; khi mệnh đề if đứng sau thì không cần dấu phẩy.
+example: If it rains tomorrow, we [will stay/stayed/would stayed] at home. | Nếu mai trời mưa, chúng tôi sẽ ở nhà.
+example: If you [study/will study/studied] hard, you will pass the exam. | Nếu bạn học chăm chỉ, bạn sẽ thi đỗ.
+example: I will call you if I [have/will have/had had] time. | Tôi sẽ gọi cho bạn nếu tôi có thời gian.
+tags: conditional
+
+## should & must
+level: A2
+meaning: should = nên (lời khuyên); must = phải (bắt buộc)
+structure: S + should / must + V (nguyên mẫu)
+explanation: Sau động từ khuyết thiếu luôn là động từ nguyên mẫu không có to. mustn't nghĩa là bị cấm, còn don't have to nghĩa là không cần.
+example: You [should drink/should to drink/should drinking] more water. | Bạn nên uống nhiều nước hơn.
+example: Students [must wear/must to wear/musts wear] a uniform. | Học sinh phải mặc đồng phục.
+example: You [mustn't smoke/don't must smoke/mustn't to smoke] here. | Bạn không được hút thuốc ở đây.
+tags: modal verb
+
+## Passive Voice
+level: B1
+meaning: Câu bị động: nhấn mạnh hành động hoặc vật chịu tác động thay vì người làm
+structure: S + be + V3 (+ by …)
+explanation: Chia động từ be theo thì của câu: is made, was built, has been sold, will be finished. Chỉ thêm by + người làm khi thông tin đó quan trọng.
+example: English [is spoken/speaks/is speaking] all over the world. | Tiếng Anh được nói ở khắp nơi trên thế giới.
+example: This bridge [was built/built/was build] in 1990. | Cây cầu này được xây vào năm 1990.
+example: The results [will be announced/will announce/are announcing] next week. | Kết quả sẽ được công bố vào tuần sau.
+tags: passive
+
+## Relative Clauses (who / which / that)
+level: B1
+meaning: Mệnh đề quan hệ: bổ sung thông tin cho danh từ đứng trước
+structure: Người + who/that … · Vật + which/that …
+explanation: who dùng cho người, which dùng cho vật, that dùng được cho cả hai trong mệnh đề xác định. Khi đại từ quan hệ làm tân ngữ có thể lược bỏ: the book (that) I bought.
+example: The woman [who/which/whose] lives next door is a doctor. | Người phụ nữ sống cạnh nhà tôi là bác sĩ.
+example: I lost the book [which/who/where] you gave me. | Tôi làm mất cuốn sách bạn tặng.
+example: This is the cafe [that/who/when] serves the best coffee in town. | Đây là quán có cà phê ngon nhất thành phố.
+tags: clause

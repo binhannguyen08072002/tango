@@ -1,0 +1,27 @@
+# Từ vựng tiếng Anh mẫu, chỉ được thêm vào lần chạy đầu tiên.
+# Mỗi dòng: từ | phiên âm | nghĩa | câu ví dụ | nghĩa câu ví dụ | nhãn
+achieve | /əˈtʃiːv/ | đạt được | She worked hard to achieve her goals. | Cô ấy làm việc chăm chỉ để đạt được mục tiêu. | verb, common
+improve | /ɪmˈpruːv/ | cải thiện | I want to improve my English. | Tôi muốn cải thiện tiếng Anh của mình. | verb, common
+decide | /dɪˈsaɪd/ | quyết định | I can't decide what to eat. | Tôi không quyết định được nên ăn gì. | verb, common
+recommend | /ˌrek.əˈmend/ | giới thiệu, gợi ý | Can you recommend a good book? | Bạn giới thiệu cho mình một cuốn sách hay được không? | verb, common
+borrow | /ˈbɑːr.oʊ/ | mượn | Can I borrow your pen? | Mình mượn bút của bạn được không? | verb, daily life
+schedule | /ˈskedʒ.uːl/ | lịch trình, thời gian biểu | Let me check my schedule. | Để tôi xem lịch trình của mình. | noun, work
+available | /əˈveɪ.lə.bəl/ | có sẵn; rảnh | Are you available tomorrow afternoon? | Chiều mai bạn có rảnh không? | adjective, work
+opportunity | /ˌɑː.pɚˈtuː.nə.t̬i/ | cơ hội | This job is a great opportunity for me. | Công việc này là một cơ hội tuyệt vời với tôi. | noun, work
+experience | /ɪkˈspɪr.i.əns/ | kinh nghiệm; trải nghiệm | Do you have any work experience? | Bạn có kinh nghiệm làm việc không? | noun, work
+deadline | /ˈded.laɪn/ | hạn chót | The deadline is next Friday. | Hạn chót là thứ Sáu tuần sau. | noun, work
+appointment | /əˈpɔɪnt.mənt/ | cuộc hẹn | I have a doctor's appointment at 3 p.m. | Tôi có hẹn khám bác sĩ lúc 3 giờ chiều. | noun, daily life
+comfortable | /ˈkʌm.fɚ.t̬ə.bəl/ | thoải mái | This chair is really comfortable. | Cái ghế này thật thoải mái. | adjective, daily life
+delicious | /dɪˈlɪʃ.əs/ | ngon | This soup is delicious! | Món súp này ngon quá! | adjective, food
+necessary | /ˈnes.ə.ser.i/ | cần thiết | Is it necessary to book in advance? | Có cần đặt trước không? | adjective, common
+confident | /ˈkɑːn.fə.dənt/ | tự tin | Practice makes you more confident. | Luyện tập giúp bạn tự tin hơn. | adjective, common
+grateful | /ˈɡreɪt.fəl/ | biết ơn | I'm grateful for your help. | Tôi rất biết ơn sự giúp đỡ của bạn. | adjective, common
+environment | /ɪnˈvaɪ.rən.mənt/ | môi trường | We must protect the environment. | Chúng ta phải bảo vệ môi trường. | noun, society
+knowledge | /ˈnɑː.lɪdʒ/ | kiến thức | Reading books expands your knowledge. | Đọc sách giúp mở rộng kiến thức. | noun, study
+purpose | /ˈpɝː.pəs/ | mục đích | What is the purpose of your visit? | Mục đích chuyến đi của bạn là gì? | noun, travel
+luggage | /ˈlʌɡ.ɪdʒ/ | hành lý | How many pieces of luggage do you have? | Bạn có bao nhiêu kiện hành lý? | noun, travel
+habit | /ˈhæb.ɪt/ | thói quen | Reading every day is a good habit. | Đọc sách mỗi ngày là một thói quen tốt. | noun, daily life
+weather | /ˈweð.ɚ/ | thời tiết | The weather is lovely today. | Hôm nay thời tiết thật đẹp. | noun, daily life
+figure out | /ˈfɪɡ.jɚ aʊt/ | tìm ra, hiểu ra | I can't figure out how to solve this problem. | Tôi không nghĩ ra cách giải bài này. | phrasal verb
+look forward to | /lʊk ˈfɔːr.wɚd tuː/ | mong chờ, mong đợi | I look forward to hearing from you. | Tôi mong sớm nhận được hồi âm của bạn. | phrasal verb, email
+take care of | /teɪk ker əv/ | chăm sóc; lo liệu | She takes care of her little brother. | Cô ấy chăm sóc em trai. | phrasal verb, daily life

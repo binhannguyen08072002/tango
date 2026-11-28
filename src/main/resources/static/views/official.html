@@ -1,0 +1,200 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <h1>Đề JLPT chính thức</h1>
+      <p class="sub">Đề N5 trong bộ đề chính thức do JLPT phát hành, gồm các câu đã ra trong kỳ thi thật. Đề và file nghe mở trên
+        trang chính thức của JLPT; ở đây bạn tô phiếu trả lời, bấm giờ theo đề và tự chấm bằng đáp án chính thức.</p>
+    </div>
+    <div class="head-actions">
+      <a class="btn" href="#/exam"><span class="kana-ic" lang="ja" aria-hidden="true">試</span> Đề luyện tự soạn</a>
+    </div>
+  </header>
+
+  <div class="card" ng-if="vm.state === 'loading'"><p class="muted">Đang tải danh sách đề…</p></div>
+
+  <!-- ===================== 1. Chọn đề ===================== -->
+  <div class="os-list" ng-if="vm.state === 'list'">
+    <div class="error-box" ng-if="vm.loadError">{{vm.loadError}}</div>
+
+    <div class="card os-resume" ng-if="vm.saved">
+      <div>
+        <b>Bạn đang làm dở {{vm.savedTitle()}}</b>
+        <div class="small muted">Phần {{vm.saved.index + 1}}/{{vm.saved.ids.length}} · {{vm.savedPart()}} · còn {{vm.clock(vm.saved.remaining)}}</div>
+      </div>
+      <div class="row-btns">
+        <button type="button" class="btn ghost sm" ng-click="vm.discard()">Bỏ bài này</button>
+        <button type="button" class="btn primary" ng-click="vm.resume()">Làm tiếp <span icon="arrow"></span></button>
+      </div>
+    </div>
+
+    <div class="os-tests" role="radiogroup" aria-label="Chọn đề">
+      <button type="button" role="radio" class="card os-test" ng-repeat="t in vm.tests" ng-class="{on: vm.cfg.test === t.id}"
+              aria-checked="{{vm.cfg.test === t.id}}" ng-click="vm.cfg.test = t.id">
+        <span class="os-year">{{t.year}}</span>
+        <b>{{t.title}} · {{t.level}}</b>
+        <span class="small muted" lang="ja">{{t.jp}}</span>
+        <span class="small">{{t.total}} câu · {{t.minutes}} phút</span>
+        <span class="small faint" ng-if="vm.historyOf(t.id)[0].score.total !== undefined">Lần gần nhất: {{vm.historyOf(t.id)[0].score.total}}/180</span>
+      </button>
+    </div>
+
+    <div class="card" ng-if="vm.selected()">
+      <div class="setup-block">
+        <h2>Làm phần nào</h2>
+        <div class="mode-grid">
+          <button type="button" class="mode" ng-class="{on: vm.cfg.scope === 'all'}" ng-click="vm.cfg.scope = 'all'">
+            <span icon="quiz"></span><b>Cả đề</b><span>{{vm.selected().total}} câu · {{vm.selected().minutes}} phút, 3 phần liên tiếp</span>
+          </button>
+          <button type="button" class="mode" ng-repeat="s in vm.selected().sections" ng-class="{on: vm.cfg.scope === s.id}" ng-click="vm.cfg.scope = s.id">
+            <span class="kana-ic" lang="ja" aria-hidden="true">{{vm.icons[s.id]}}</span>
+            <b>{{s.name}}</b><span>{{s.total}} câu · {{s.minutes}} phút</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="setup-block">
+        <h2>Cách làm</h2>
+        <ul class="os-howto">
+          <li>Bấm <b>Bắt đầu</b>, đồng hồ chạy theo thời gian của đề. Mở đề của phần đang làm bằng nút ở đầu trang (mở trong tab mới).</li>
+          <li>Chia đôi màn hình bằng phím <kbd>Windows</kbd> + <kbd>←</kbd> / <kbd>→</kbd>: một bên là đề, một bên là phiếu trả lời.</li>
+          <li>Phần nghe: bấm nút nghe của từng もんだい để mở file MP3 chính thức, nghe một lượt rồi tô đáp án, không tua lại giống thi thật.</li>
+          <li>Đóng trang giữa chừng thì đồng hồ dừng; mở lại trang này là làm tiếp được.</li>
+        </ul>
+      </div>
+
+      <div class="setup-block">
+        <h2>Tài liệu của đề</h2>
+        <p class="small muted">Các nút dưới đây mở file trên trang chính thức của Kỳ thi Năng lực Nhật ngữ
+          (<span lang="ja">日本語能力試験</span> · jlpt.jp). Bản quyền đề thuộc Japan Foundation và JEES; ứng dụng không lưu đề.</p>
+        <div class="os-files">
+          <a class="btn sm" ng-repeat="f in vm.selected().links" ng-href="{{f.href}}" target="_blank" rel="noopener"><span icon="file"></span> {{f.label}}</a>
+          <a class="btn sm ghost" ng-href="{{vm.page}}" target="_blank" rel="noopener">Trang bộ đề trên jlpt.jp <span icon="arrow"></span></a>
+        </div>
+      </div>
+
+      <div class="setup-block">
+        <div><button type="button" class="btn primary lg" ng-click="vm.start()">Bắt đầu làm bài <span icon="arrow"></span></button></div>
+      </div>
+
+      <div class="setup-block" ng-if="vm.history.length">
+        <div class="row-btns" style="justify-content: space-between; align-items: center;">
+          <h2>Các lần làm trước</h2>
+          <button type="button" class="btn ghost sm" ng-click="vm.clearHistory()">Xoá lịch sử</button>
+        </div>
+        <table class="ex-history">
+          <thead><tr><th>Ngày</th><th>Đề</th><th>Từ vựng</th><th>Ngữ pháp, đọc</th><th>Nghe</th><th>Điểm JLPT (ước tính)</th></tr></thead>
+          <tbody>
+            <tr ng-repeat="h in vm.history">
+              <td>{{h.date | date:'dd/MM HH:mm'}}</td>
+              <td>{{vm.testTitle(h.test)}}</td>
+              <td><span ng-if="h.parts.vocab">{{h.parts.vocab.c}}/{{h.parts.vocab.t}}</span><span ng-if="!h.parts.vocab" class="faint">–</span></td>
+              <td><span ng-if="h.parts.grammar">{{h.parts.grammar.c}}/{{h.parts.grammar.t}}</span><span ng-if="!h.parts.grammar" class="faint">–</span></td>
+              <td><span ng-if="h.parts.listening">{{h.parts.listening.c}}/{{h.parts.listening.t}}</span><span ng-if="!h.parts.listening" class="faint">–</span></td>
+              <td>
+                <span ng-if="h.score.total !== undefined">
+                  <b ng-class="h.score.pass ? 'good-text' : 'bad-text'">{{h.score.total}}/180</b> · {{h.score.pass ? 'Đạt' : 'Chưa đạt'}}
+                </span>
+                <span ng-if="h.score.total === undefined" class="faint">Làm riêng một phần</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 2. Làm bài: phiếu trả lời ===================== -->
+  <div ng-if="vm.state === 'part'">
+    <div class="ex-bar card">
+      <div>
+        <b>Phần {{vm.run.index + 1}}/{{vm.run.ids.length}} · {{vm.sec.name}}</b> <span lang="ja" class="muted">{{vm.sec.jp}}</span>
+        <div class="small muted">{{vm.t.title}} · Đã tô {{vm.filled(vm.ans)}}/{{vm.sec.total}} câu</div>
+      </div>
+      <div class="ex-clock" ng-class="{low: vm.run.remaining <= 60}" aria-label="Thời gian còn lại">{{vm.clock()}}</div>
+      <div class="row-btns">
+        <button type="button" class="btn ghost sm" ng-click="vm.quit()">Dừng</button>
+        <button type="button" class="btn primary" ng-click="vm.submitPart(false)">Nộp phần này</button>
+      </div>
+    </div>
+
+    <div class="card os-open">
+      <span class="small muted">Mở đề trên trang chính thức JLPT (jlpt.jp):</span>
+      <a class="btn" ng-repeat="p in vm.sec.pdfs" ng-href="{{p.href}}" target="_blank" rel="noopener"><span icon="file"></span> {{p.label}} (PDF)</a>
+    </div>
+
+    <div class="card os-mondai" ng-repeat="m in vm.sec.mondai" ng-init="mi = $index">
+      <div class="os-mhead">
+        <h2><span lang="ja">もんだい{{m.no}}</span> · {{m.vi}} <span class="small muted" lang="ja">{{m.jp}}</span></h2>
+        <a class="btn sm" ng-if="m.audioHref" ng-href="{{m.audioHref}}" target="_blank" rel="noopener"><span icon="sound"></span> Nghe <span lang="ja">もんだい{{m.no}}</span> (MP3)</a>
+      </div>
+      <div class="os-grid">
+        <div class="os-row" ng-repeat="a in m.answers track by $index" ng-init="qi = $index">
+          <span class="os-num">{{m.first + qi}}</span>
+          <button type="button" class="os-bubble" ng-repeat="n in m.opts" ng-class="vm.bubbleClass(vm.ans, m, mi, qi, n)"
+                  ng-click="vm.pick(mi, qi, n)" aria-pressed="{{vm.ans[mi][qi] === n}}" aria-label="Câu {{m.first + qi}}, phương án {{n}}">{{n}}</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row-btns" style="justify-content: flex-end;">
+      <button type="button" class="btn primary lg" ng-click="vm.submitPart(false)">Nộp phần này <span icon="arrow"></span></button>
+    </div>
+  </div>
+
+  <!-- ===================== 3. Kết quả ===================== -->
+  <div ng-if="vm.state === 'result'">
+    <div class="card">
+      <div class="result-head" ng-if="vm.score.total !== undefined">
+        <div class="result-score" ng-class="vm.score.pass ? 'good-text' : 'bad-text'">{{vm.score.total}}<small>/180</small></div>
+        <div>
+          <h2>{{vm.score.pass ? 'Đạt mức đỗ N5 (ước tính) 🎉' : 'Chưa đạt mức đỗ N5, cố thêm nhé!'}}</h2>
+          <p class="muted">Kiến thức ngôn ngữ và đọc hiểu: <b>{{vm.score.lang}}/120</b> (cần ≥ 38) · Nghe hiểu: <b>{{vm.score.listen}}/60</b> (cần ≥ 19) · Tổng cần ≥ 80.</p>
+          <p class="small muted">JLPT thật chấm theo thang điểm chuẩn hoá và không công bố điểm từng câu; ở đây chỉ quy đổi theo tỉ lệ câu đúng để bạn tự đánh giá.</p>
+        </div>
+      </div>
+      <h2 ng-if="vm.score.total === undefined">Kết quả · {{vm.t.title}}</h2>
+
+      <div class="ex-parts">
+        <div class="ex-part" ng-repeat="p in vm.result">
+          <div class="ex-part-head">
+            <b>{{p.s.name}}</b>
+            <span ng-class="{'good-text': vm.pct(p.correct, p.s.total) >= 60}">{{p.correct}}/{{p.s.total}} · {{vm.pct(p.correct, p.s.total)}}%</span>
+          </div>
+          <div class="ex-type" ng-repeat="r in p.mondai">
+            <span><span lang="ja">もんだい{{r.m.no}}</span> · {{r.m.vi}}</span>
+            <div class="progress"><span ng-style="{width: vm.pct(r.correct, r.m.answers.length) + '%'}"></span></div>
+            <span class="small">{{r.correct}}/{{r.m.answers.length}}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row-btns" style="margin-top: 20px;">
+        <button type="button" class="btn primary" ng-click="vm.again()">Làm lại đề này</button>
+        <button type="button" class="btn" ng-click="vm.backToList()">Chọn đề khác</button>
+        <a class="btn ghost" ng-repeat="f in vm.t.files" ng-href="{{f.href}}" target="_blank" rel="noopener"><span icon="file"></span> {{f.label}}</a>
+      </div>
+    </div>
+
+    <!-- Phiếu đã chấm: xem lại từng câu cùng đề gốc -->
+    <div class="card os-graded" ng-repeat="p in vm.result">
+      <div class="os-mhead">
+        <h2>Phiếu đã chấm · {{p.s.name}}</h2>
+        <div class="row-btns">
+          <a class="btn sm" ng-repeat="d in p.s.pdfs" ng-href="{{d.href}}" target="_blank" rel="noopener"><span icon="file"></span> {{d.label}}</a>
+        </div>
+      </div>
+      <p class="small muted os-legend">
+        <i class="os-bubble right"></i> bạn chọn đúng <i class="os-bubble wrong"></i> bạn chọn sai <i class="os-bubble answer"></i> đáp án đúng
+      </p>
+      <div class="os-block" ng-repeat="m in p.s.mondai" ng-init="mi = $index">
+        <h3><span lang="ja">もんだい{{m.no}}</span> · {{m.vi}}</h3>
+        <div class="os-grid">
+          <div class="os-row" ng-repeat="a in m.answers track by $index" ng-init="qi = $index" ng-class="vm.rowClass(p.answers, m, mi, qi)">
+            <span class="os-num">{{m.first + qi}}</span>
+            <span class="os-bubble" ng-repeat="n in m.opts" ng-class="vm.bubbleClass(p.answers, m, mi, qi, n)">{{n}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,106 @@
+# Chữ Hán N5 mẫu. Mỗi chữ có từ ghép (2 chữ Hán trở lên) để luyện viết cả từ ở trang Ôn tập (VD 水 → 水泳, 花 → 花火).
+# Mỗi dòng: chữ | âm Hán Việt | nghĩa | âm On | âm Kun | số nét | cấp độ | từ:cách đọc:nghĩa; từ:cách đọc:nghĩa
+# Âm Kun: phần đuôi (okurigana) để trong ngoặc, ví dụ まな(ぶ). Thứ tự nét viết lấy từ KanjiVG khi mở chữ.
+一 | NHẤT | một | イチ、イツ | ひと(つ) | 1 | N5 | 一つ:ひとつ:một cái; 一月:いちがつ:tháng Một; 一人:ひとり:một người; 一日:いちにち:một ngày
+二 | NHỊ | hai | ニ | ふた(つ) | 2 | N5 | 二つ:ふたつ:hai cái; 二人:ふたり:hai người; 二月:にがつ:tháng Hai
+三 | TAM | ba | サン | み(っつ) | 3 | N5 | 三つ:みっつ:ba cái; 三月:さんがつ:tháng Ba; 三人:さんにん:ba người
+四 | TỨ | bốn | シ | よ(っつ)、よん | 5 | N5 | 四つ:よっつ:bốn cái; 四月:しがつ:tháng Tư; 四時:よじ:4 giờ
+五 | NGŨ | năm (số 5) | ゴ | いつ(つ) | 4 | N5 | 五つ:いつつ:năm cái; 五日:いつか:ngày mùng 5; 五月:ごがつ:tháng Năm
+六 | LỤC | sáu | ロク | む(っつ) | 4 | N5 | 六つ:むっつ:sáu cái; 六月:ろくがつ:tháng Sáu; 六百:ろっぴゃく:sáu trăm
+七 | THẤT | bảy | シチ | なな(つ) | 2 | N5 | 七つ:ななつ:bảy cái; 七月:しちがつ:tháng Bảy; 七時:しちじ:7 giờ
+八 | BÁT | tám | ハチ | や(っつ) | 2 | N5 | 八つ:やっつ:tám cái; 八月:はちがつ:tháng Tám; 八日:ようか:ngày mùng 8
+九 | CỬU | chín | キュウ、ク | ここの(つ) | 2 | N5 | 九つ:ここのつ:chín cái; 九月:くがつ:tháng Chín; 九時:くじ:9 giờ
+十 | THẬP | mười | ジュウ | とお | 2 | N5 | 十:とお:mười cái; 十月:じゅうがつ:tháng Mười; 十分:じゅっぷん:10 phút
+百 | BÁCH | trăm | ヒャク |  | 6 | N5 | 百円:ひゃくえん:100 yên; 三百:さんびゃく:ba trăm; 百年:ひゃくねん:một trăm năm
+千 | THIÊN | nghìn | セン | ち | 3 | N5 | 千円:せんえん:1000 yên; 三千:さんぜん:ba nghìn
+万 | VẠN | vạn, mười nghìn | マン、バン |  | 3 | N5 | 一万円:いちまんえん:10.000 yên; 万年筆:まんねんひつ:bút máy
+円 | VIÊN | yên (tiền Nhật); tròn | エン | まる(い) | 4 | N5 | 百円:ひゃくえん:100 yên; 円い:まるい:tròn; 千円:せんえん:1000 yên
+日 | NHẬT | ngày; mặt trời | ニチ、ジツ | ひ、か | 4 | N5 | 日本:にほん:Nhật Bản; 毎日:まいにち:mỗi ngày; 日曜日:にちようび:Chủ nhật
+月 | NGUYỆT | tháng; mặt trăng | ゲツ、ガツ | つき | 4 | N5 | 月曜日:げつようび:thứ Hai; 一月:いちがつ:tháng Một; 毎月:まいつき:mỗi tháng
+火 | HỎA | lửa | カ | ひ | 4 | N5 | 火曜日:かようび:thứ Ba; 花火:はなび:pháo hoa; 火山:かざん:núi lửa
+水 | THỦY | nước | スイ | みず | 4 | N5 | 水:みず:nước; 水曜日:すいようび:thứ Tư; 水泳:すいえい:bơi lội; 水道:すいどう:nước máy
+木 | MỘC | cây, gỗ | モク、ボク | き | 4 | N5 | 木:き:cái cây; 木曜日:もくようび:thứ Năm
+金 | KIM | vàng; tiền | キン、コン | かね | 8 | N5 | お金:おかね:tiền; 金曜日:きんようび:thứ Sáu; 料金:りょうきん:tiền phí
+土 | THỔ | đất | ド、ト | つち | 3 | N5 | 土曜日:どようび:thứ Bảy; 土:つち:đất; お土産:おみやげ:quà mang về
+曜 | DIỆU | ngày trong tuần | ヨウ |  | 18 | N5 | 日曜日:にちようび:Chủ nhật; 何曜日:なんようび:thứ mấy
+年 | NIÊN | năm | ネン | とし | 6 | N5 | 今年:ことし:năm nay; 去年:きょねん:năm ngoái; 来年:らいねん:năm sau
+時 | THỜI | giờ, thời gian | ジ | とき | 10 | N5 | 時間:じかん:thời gian; 時計:とけい:đồng hồ; 何時:なんじ:mấy giờ
+分 | PHÂN | phút; phần; hiểu | ブン、フン、ブ | わ(かる)、わ(ける) | 4 | N5 | 五分:ごふん:5 phút; 分かる:わかる:hiểu; 自分:じぶん:bản thân
+半 | BÁN | một nửa | ハン | なか(ば) | 5 | N5 | 半分:はんぶん:một nửa; 三時半:さんじはん:3 giờ rưỡi
+午 | NGỌ | buổi trưa | ゴ |  | 4 | N5 | 午前:ごぜん:buổi sáng (AM); 午後:ごご:buổi chiều (PM)
+前 | TIỀN | trước | ゼン | まえ | 9 | N5 | 名前:なまえ:tên; 午前:ごぜん:buổi sáng (AM)
+後 | HẬU | sau | ゴ、コウ | あと、うし(ろ)、のち | 9 | N5 | 午後:ごご:buổi chiều (PM); 後ろ:うしろ:phía sau; 最後:さいご:cuối cùng
+今 | KIM | bây giờ | コン、キン | いま | 4 | N5 | 今:いま:bây giờ; 今週:こんしゅう:tuần này; 今日:きょう:hôm nay; 今月:こんげつ:tháng này
+上 | THƯỢNG | trên | ジョウ | うえ、あ(がる)、のぼ(る) | 3 | N5 | 上:うえ:phía trên; 上手:じょうず:giỏi; 上着:うわぎ:áo khoác
+下 | HẠ | dưới | カ、ゲ | した、さ(がる)、お(りる) | 3 | N5 | 下:した:phía dưới; 地下鉄:ちかてつ:tàu điện ngầm; 下手:へた:kém, vụng
+中 | TRUNG | giữa, bên trong | チュウ | なか | 4 | N5 | 中:なか:bên trong; 中国:ちゅうごく:Trung Quốc; 中学校:ちゅうがっこう:trường cấp hai
+外 | NGOẠI | bên ngoài | ガイ、ゲ | そと、ほか | 5 | N5 | 外:そと:bên ngoài; 外国:がいこく:nước ngoài; 外国人:がいこくじん:người nước ngoài
+左 | TẢ | bên trái | サ | ひだり | 5 | N5 | 左:ひだり:bên trái; 左手:ひだりて:tay trái; 左側:ひだりがわ:phía bên trái
+右 | HỮU | bên phải | ウ、ユウ | みぎ | 5 | N5 | 右:みぎ:bên phải; 右手:みぎて:tay phải; 右側:みぎがわ:phía bên phải
+東 | ĐÔNG | phía đông | トウ | ひがし | 8 | N5 | 東:ひがし:phía đông; 東京:とうきょう:Tokyo; 東口:ひがしぐち:cửa đông
+西 | TÂY | phía tây | セイ、サイ | にし | 6 | N5 | 西:にし:phía tây; 関西:かんさい:vùng Kansai; 西口:にしぐち:cửa tây
+南 | NAM | phía nam | ナン | みなみ | 9 | N5 | 南:みなみ:phía nam; 南口:みなみぐち:cửa nam; 東南アジア:とうなんアジア:Đông Nam Á
+北 | BẮC | phía bắc | ホク | きた | 5 | N5 | 北:きた:phía bắc; 東北:とうほく:vùng Tohoku; 北口:きたぐち:cửa bắc
+山 | SƠN | núi | サン | やま | 3 | N5 | 山:やま:núi; 富士山:ふじさん:núi Phú Sĩ; 火山:かざん:núi lửa
+川 | XUYÊN | sông | セン | かわ | 3 | N5 | 川:かわ:con sông; 小川:おがわ:con suối nhỏ
+田 | ĐIỀN | ruộng | デン | た | 5 | N5 | 田んぼ:たんぼ:ruộng lúa; 田中:たなか:Tanaka (họ người); 山田:やまだ:Yamada (họ người)
+天 | THIÊN | trời | テン | あめ | 4 | N5 | 天気:てんき:thời tiết; 天ぷら:てんぷら:món tempura; 天気予報:てんきよほう:dự báo thời tiết
+気 | KHÍ | khí, tinh thần | キ、ケ |  | 6 | N5 | 天気:てんき:thời tiết; 元気:げんき:khỏe mạnh; 病気:びょうき:bệnh; 電気:でんき:điện, đèn điện
+雨 | VŨ | mưa | ウ | あめ | 8 | N5 | 雨:あめ:mưa; 大雨:おおあめ:mưa to
+花 | HOA | hoa | カ | はな | 7 | N5 | 花:はな:hoa; 花火:はなび:pháo hoa; 花見:はなみ:ngắm hoa; 花屋:はなや:cửa hàng hoa
+人 | NHÂN | người | ジン、ニン | ひと | 2 | N5 | 人:ひと:người; 日本人:にほんじん:người Nhật; 大人:おとな:người lớn
+男 | NAM | đàn ông, con trai | ダン、ナン | おとこ | 7 | N5 | 男の人:おとこのひと:người đàn ông; 男性:だんせい:nam giới; 男の子:おとこのこ:bé trai
+女 | NỮ | phụ nữ, con gái | ジョ、ニョ | おんな | 3 | N5 | 女の人:おんなのひと:người phụ nữ; 女性:じょせい:nữ giới; 女の子:おんなのこ:bé gái
+子 | TỬ | con, đứa trẻ | シ、ス | こ | 3 | N5 | 子ども:こども:trẻ em; 女の子:おんなのこ:bé gái; 男の子:おとこのこ:bé trai
+父 | PHỤ | bố, cha | フ | ちち | 4 | N5 | 父:ちち:bố (của mình); お父さん:おとうさん:bố (người khác, khi gọi bố); 祖父:そふ:ông (của mình); 父親:ちちおや:người cha
+母 | MẪU | mẹ | ボ | はは | 5 | N5 | 母:はは:mẹ (của mình); お母さん:おかあさん:mẹ (người khác, khi gọi mẹ); 祖母:そぼ:bà (của mình); 母親:ははおや:người mẹ
+友 | HỮU | bạn | ユウ | とも | 4 | N5 | 友だち:ともだち:bạn bè; 友人:ゆうじん:bạn bè (trang trọng); 親友:しんゆう:bạn thân
+名 | DANH | tên | メイ、ミョウ | な | 6 | N5 | 名前:なまえ:tên; 有名:ゆうめい:nổi tiếng
+先 | TIÊN | trước, phía trước | セン | さき | 6 | N5 | 先生:せんせい:giáo viên; 先週:せんしゅう:tuần trước; 先月:せんげつ:tháng trước
+生 | SINH | sống, sinh ra | セイ、ショウ | い(きる)、う(まれる)、なま | 5 | N5 | 学生:がくせい:học sinh, sinh viên; 生まれる:うまれる:được sinh ra; 誕生日:たんじょうび:sinh nhật
+学 | HỌC | học | ガク | まな(ぶ) | 8 | N5 | 学校:がっこう:trường học; 大学:だいがく:đại học; 留学生:りゅうがくせい:du học sinh
+校 | HIỆU | trường học | コウ |  | 10 | N5 | 学校:がっこう:trường học; 高校:こうこう:trường cấp ba
+本 | BẢN, BỔN | sách; gốc | ホン | もと | 5 | N5 | 本:ほん:sách; 日本:にほん:Nhật Bản; 本屋:ほんや:hiệu sách
+書 | THƯ | viết; sách | ショ | か(く) | 10 | N5 | 書く:かく:viết; 辞書:じしょ:từ điển; 図書館:としょかん:thư viện
+読 | ĐỘC | đọc | ドク、トク | よ(む) | 14 | N5 | 読む:よむ:đọc; 読書:どくしょ:việc đọc sách; 読み方:よみかた:cách đọc
+話 | THOẠI | nói chuyện | ワ | はな(す)、はなし | 13 | N5 | 話す:はなす:nói chuyện; 電話:でんわ:điện thoại; 会話:かいわ:hội thoại
+聞 | VĂN | nghe; hỏi | ブン、モン | き(く) | 14 | N5 | 聞く:きく:nghe, hỏi; 新聞:しんぶん:báo
+見 | KIẾN | nhìn, xem | ケン | み(る) | 7 | N5 | 見る:みる:xem, nhìn; 見物:けんぶつ:tham quan; 花見:はなみ:ngắm hoa
+言 | NGÔN | nói | ゲン、ゴン | い(う)、こと | 7 | N5 | 言う:いう:nói; 言葉:ことば:từ ngữ
+語 | NGỮ | ngôn ngữ | ゴ | かた(る) | 14 | N5 | 日本語:にほんご:tiếng Nhật; 英語:えいご:tiếng Anh; 外国語:がいこくご:ngoại ngữ
+行 | HÀNH | đi; thực hiện | コウ、ギョウ | い(く)、おこな(う) | 6 | N5 | 行く:いく:đi; 旅行:りょこう:du lịch; 銀行:ぎんこう:ngân hàng
+来 | LAI | đến | ライ | く(る) | 7 | N5 | 来る:くる:đến; 来年:らいねん:năm sau; 来週:らいしゅう:tuần sau
+出 | XUẤT | ra | シュツ | で(る)、だ(す) | 5 | N5 | 出る:でる:đi ra; 出口:でぐち:lối ra; 出発:しゅっぱつ:xuất phát
+入 | NHẬP | vào | ニュウ | はい(る)、い(れる) | 2 | N5 | 入る:はいる:đi vào; 入口:いりぐち:lối vào; 入学:にゅうがく:nhập học
+食 | THỰC | ăn | ショク | た(べる) | 9 | N5 | 食べる:たべる:ăn; 食事:しょくじ:bữa ăn; 食堂:しょくどう:nhà ăn
+飲 | ẨM | uống | イン | の(む) | 12 | N5 | 飲む:のむ:uống; 飲み物:のみもの:đồ uống
+休 | HƯU | nghỉ | キュウ | やす(む) | 6 | N5 | 休む:やすむ:nghỉ ngơi; 休み:やすみ:ngày nghỉ; 夏休み:なつやすみ:kỳ nghỉ hè; 休日:きゅうじつ:ngày nghỉ
+買 | MÃI | mua | バイ | か(う) | 12 | N5 | 買う:かう:mua; 買い物:かいもの:mua sắm
+立 | LẬP | đứng | リツ | た(つ) | 5 | N5 | 立つ:たつ:đứng; 国立:こくりつ:quốc lập
+会 | HỘI | gặp; hội | カイ、エ | あ(う) | 6 | N5 | 会う:あう:gặp; 会社:かいしゃ:công ty; 会議:かいぎ:cuộc họp
+社 | XÃ | công ty; đền | シャ | やしろ | 7 | N5 | 会社:かいしゃ:công ty; 社長:しゃちょう:giám đốc
+車 | XA | xe | シャ | くるま | 7 | N5 | 車:くるま:xe ô tô; 電車:でんしゃ:tàu điện; 自転車:じてんしゃ:xe đạp
+電 | ĐIỆN | điện | デン |  | 13 | N5 | 電車:でんしゃ:tàu điện; 電話:でんわ:điện thoại; 電気:でんき:điện, đèn điện
+道 | ĐẠO | đường | ドウ | みち | 12 | N5 | 道:みち:con đường; 北海道:ほっかいどう:Hokkaido; 水道:すいどう:nước máy
+駅 | DỊCH | nhà ga | エキ |  | 14 | N5 | 駅:えき:nhà ga; 駅前:えきまえ:trước nhà ga; 駅員:えきいん:nhân viên nhà ga
+店 | ĐIẾM | cửa hàng | テン | みせ | 8 | N5 | 店:みせ:cửa hàng; 喫茶店:きっさてん:quán cà phê; 店員:てんいん:nhân viên cửa hàng
+国 | QUỐC | nước, quốc gia | コク | くに | 8 | N5 | 国:くに:đất nước; 外国:がいこく:nước ngoài; 中国:ちゅうごく:Trung Quốc
+長 | TRƯỜNG, TRƯỞNG | dài; người đứng đầu | チョウ | なが(い) | 8 | N5 | 長い:ながい:dài; 社長:しゃちょう:giám đốc; 校長:こうちょう:hiệu trưởng
+高 | CAO | cao; đắt | コウ | たか(い) | 10 | N5 | 高い:たかい:cao, đắt; 高校:こうこう:trường cấp ba; 高校生:こうこうせい:học sinh cấp ba
+安 | AN | rẻ; an toàn | アン | やす(い) | 6 | N5 | 安い:やすい:rẻ; 安全:あんぜん:an toàn; 安心:あんしん:yên tâm
+新 | TÂN | mới | シン | あたら(しい) | 13 | N5 | 新しい:あたらしい:mới; 新聞:しんぶん:báo; 新年:しんねん:năm mới
+古 | CỔ | cũ | コ | ふる(い) | 5 | N5 | 古い:ふるい:cũ; 中古:ちゅうこ:đồ cũ
+大 | ĐẠI | to, lớn | ダイ、タイ | おお(きい) | 3 | N5 | 大きい:おおきい:to, lớn; 大学:だいがく:đại học; 大人:おとな:người lớn; 大切:たいせつ:quan trọng
+小 | TIỂU | nhỏ | ショウ | ちい(さい)、こ | 3 | N5 | 小さい:ちいさい:nhỏ; 小学校:しょうがっこう:trường tiểu học; 小学生:しょうがくせい:học sinh tiểu học
+少 | THIẾU | ít | ショウ | すく(ない)、すこ(し) | 4 | N5 | 少し:すこし:một chút; 少ない:すくない:ít; 少年:しょうねん:thiếu niên; 少女:しょうじょ:thiếu nữ
+多 | ĐA | nhiều | タ | おお(い) | 6 | N5 | 多い:おおい:nhiều; 多分:たぶん:có lẽ
+白 | BẠCH | trắng | ハク | しろ、しろ(い) | 5 | N5 | 白い:しろい:màu trắng; 面白い:おもしろい:thú vị
+何 | HÀ | cái gì | カ | なに、なん | 7 | N5 | 何:なに:cái gì; 何時:なんじ:mấy giờ; 何人:なんにん:mấy người
+毎 | MỖI | mỗi | マイ |  | 6 | N5 | 毎日:まいにち:mỗi ngày; 毎朝:まいあさ:mỗi sáng; 毎週:まいしゅう:mỗi tuần
+週 | CHU | tuần | シュウ |  | 11 | N5 | 今週:こんしゅう:tuần này; 週末:しゅうまつ:cuối tuần; 毎週:まいしゅう:mỗi tuần
+間 | GIAN | khoảng giữa; thời gian | カン、ケン | あいだ、ま | 12 | N5 | 時間:じかん:thời gian; 間:あいだ:khoảng giữa; 一週間:いっしゅうかん:một tuần
+手 | THỦ | tay | シュ | て | 4 | N5 | 手:て:tay; 上手:じょうず:giỏi; 切手:きって:con tem
+目 | MỤC | mắt | モク | め | 5 | N5 | 目:め:mắt; 一つ目:ひとつめ:cái thứ nhất
+口 | KHẨU | miệng | コウ、ク | くち | 3 | N5 | 口:くち:miệng; 入口:いりぐち:lối vào; 出口:でぐち:lối ra
+耳 | NHĨ | tai | ジ | みみ | 6 | N5 | 耳:みみ:tai; 耳鼻科:じびか:khoa tai mũi họng
+足 | TÚC | chân; đủ | ソク | あし、た(りる) | 7 | N5 | 足:あし:chân; 足りる:たりる:đủ; 手足:てあし:tay chân; 遠足:えんそく:chuyến dã ngoại

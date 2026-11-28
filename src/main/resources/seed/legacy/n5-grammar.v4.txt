@@ -1,0 +1,561 @@
+# Ngữ pháp JLPT N5 đầy đủ (bổ sung). Thêm vào cả khi đã có dữ liệu; mẫu trùng tiêu đề sẽ được bỏ qua.
+# Thứ tự trong file là thứ tự nên học. Nhãn "đợt 1" … "đợt 4" chia lộ trình ôn trong 4 tuần.
+# Furigana viết dạng 漢字{かんじ}. Dấu cách chia cụm cho bài sắp xếp câu.
+# Trong câu: [đáp án đúng/phương án sai/phương án sai] cho bài điền chỗ trống.
+
+## 〜も (cũng)
+level: N5
+meaning: A cũng là / cũng làm …
+structure: N も 〜 (thay cho は, が, を)
+explanation: も thay vào vị trí của は, が hoặc を để nói "cũng". Với trợ từ khác thì ghép thêm: へも, にも, でも.
+example: 私{わたし}は 学生{がくせい}です。 マイさん[も/は/の] 学生{がくせい}です。 | Tôi là sinh viên. Chị Mai cũng là sinh viên.
+example: 私{わたし}[も/を/に] コーヒーを 飲{の}みます。 | Tôi cũng uống cà phê.
+tags: đợt 1, trợ từ
+
+## 〜の (của, thuộc về)
+level: N5
+meaning: Nối hai danh từ: sở hữu, xuất xứ, thuộc tính
+structure: N1 の N2
+explanation: N1 bổ nghĩa cho N2: 私の本 (sách của tôi), 日本の車 (xe của Nhật), 日本語の本 (sách tiếng Nhật). Có thể bỏ N2 khi đã rõ: これは私のです.
+example: これは 私{わたし}[の/は/を] かばんです。 | Đây là cặp của tôi.
+example: 田中{たなか}さんは 会社{かいしゃ}の 人{ひと}[です/の/が]。 | Anh Tanaka là người của công ty.
+example: その 傘{かさ}は だれ[の/が/を]ですか。 | Cái ô đó là của ai?
+tags: đợt 1, trợ từ
+
+## これ・それ・あれ
+level: N5
+meaning: Cái này / cái đó / cái kia (đứng một mình làm danh từ)
+structure: これ / それ / あれ は N です · どれ ですか (cái nào)
+explanation: これ: gần người nói. それ: gần người nghe. あれ: xa cả hai. Hỏi "cái nào" dùng どれ.
+example: [これ/この/ここ]は 日本{にほん}の 時計{とけい}です。 | Đây là đồng hồ của Nhật.
+example: あなたの 傘{かさ}は [どれ/どの/どこ]ですか。 | Ô của bạn là cái nào?
+tags: đợt 1, chỉ thị từ
+
+## この・その・あの + N
+level: N5
+meaning: N này / N đó / N kia (luôn đi kèm danh từ)
+structure: この / その / あの + N · どの + N (N nào)
+explanation: Khác これ・それ・あれ ở chỗ phải có danh từ đi sau: この本 (quyển sách này), không nói この một mình.
+example: [この/これ/ここ] 本{ほん}は 私{わたし}のです。 | Quyển sách này là của tôi.
+example: [あの/あれ/あそこ] 人{ひと}は だれですか。 | Người kia là ai?
+tags: đợt 1, chỉ thị từ
+
+## ここ・そこ・あそこ (chỗ này, chỗ đó, chỗ kia)
+level: N5
+meaning: Chỉ nơi chốn; hỏi "ở đâu" dùng どこ
+structure: ここ / そこ / あそこ は N です · N は どこ ですか · (lịch sự) こちら / そちら / あちら / どちら
+explanation: Hỏi vị trí: トイレは どこですか. Cách nói lịch sự (trong công ty, cửa hàng) là こちら, そちら, あちら, どちら.
+example: トイレは [どこ/だれ/なん]ですか。 | Nhà vệ sinh ở đâu?
+example: 受付{うけつけ}は [あそこ/あの/どこ]です。 | Quầy lễ tân ở đằng kia.
+tags: đợt 1, chỉ thị từ
+
+## Từ để hỏi: なん・だれ・いつ・どこ・いくら
+level: N5
+meaning: Cái gì, ai, khi nào, ở đâu, bao nhiêu tiền, thế nào
+structure: なん / なに · だれ (どなた) · いつ · どこ · いくら · どう (いかが) · どんな + N · なんじ / なんにち / なんさい
+explanation: Câu hỏi có từ để hỏi vẫn kết thúc bằng か. Trước です, で, の… thường đọc なん; trước を, が thường đọc なに.
+example: これは [いくら/いつ/だれ]ですか。 … 500円{ごひゃくえん}です。 | Cái này bao nhiêu tiền? … 500 yên.
+example: 誕生日{たんじょうび}は [いつ/どこ/いくら]ですか。 | Sinh nhật bạn là khi nào?
+example: [どんな/どう/どれ] 映画{えいが}が 好{す}きですか。 | Bạn thích phim như thế nào?
+tags: đợt 1, câu hỏi
+
+## 〜から〜まで (từ … đến …)
+level: N5
+meaning: Từ (thời gian / nơi chốn) đến …
+structure: N1 から N2 まで · Có thể dùng riêng: 9時から, 5時まで
+explanation: Dùng cho cả thời gian và địa điểm: 9時から5時まで (từ 9 giờ đến 5 giờ), ハノイから東京まで.
+example: 銀行{ぎんこう}は 9時{くじ}[から/まで/に] 3時{さんじ}までです。 | Ngân hàng làm việc từ 9 giờ đến 3 giờ.
+example: 家{いえ}から 駅{えき}[まで/から/へ] 歩{ある}きます。 | Tôi đi bộ từ nhà đến ga.
+tags: đợt 1, trợ từ
+
+## 〜に (vào lúc: thời điểm)
+level: N5
+meaning: Hành động xảy ra vào thời điểm cụ thể
+structure: Thời điểm có số + に + V (6時に, 5月に, 日曜日に)
+explanation: Thời gian có con số (giờ, ngày, tháng, năm) và thứ trong tuần thì thêm に. Các từ như 今日, 明日, 毎朝, 来週 KHÔNG dùng に.
+example: 毎朝{まいあさ} 6時{ろくじ}[に/で/を] 起{お}きます。 | Mỗi sáng tôi dậy lúc 6 giờ.
+example: 日曜日{にちようび}[に/で/を] 友{とも}だちと 会{あ}います。 | Tôi gặp bạn vào Chủ nhật.
+tags: đợt 1, trợ từ, thời gian
+
+## 〜へ 行きます・来ます・帰ります
+level: N5
+meaning: Đi / đến / về (hướng tới nơi nào)
+structure: Nơi chốn へ (に) 行きます / 来ます / 帰ります
+explanation: へ (đọc là "e") chỉ hướng di chuyển; dùng に cũng được. Không đi đâu cả: どこ(へ)も 行きません.
+example: 来週{らいしゅう} 日本{にほん}[へ/を/で] 行{い}きます。 | Tuần sau tôi đi Nhật.
+example: 昨日{きのう}は どこ[へも/へ/を] 行{い}きませんでした。 | Hôm qua tôi không đi đâu cả.
+tags: đợt 1, trợ từ, động từ
+
+## 〜で (bằng: phương tiện, cách thức, ngôn ngữ)
+level: N5
+meaning: Đi bằng gì, làm bằng gì, nói bằng tiếng gì
+structure: Phương tiện / dụng cụ / ngôn ngữ + で + V · Đi bộ: 歩いて (không dùng で)
+explanation: 電車で行きます (đi bằng tàu), はしで食べます (ăn bằng đũa), 日本語で話します (nói bằng tiếng Nhật).
+example: バス[で/に/を] 会社{かいしゃ}へ 行{い}きます。 | Tôi đi đến công ty bằng xe buýt.
+example: 日本語{にほんご}[で/が/の] レポートを 書{か}きます。 | Tôi viết báo cáo bằng tiếng Nhật.
+tags: đợt 1, trợ từ
+
+## 〜と (cùng với ai)
+level: N5
+meaning: Làm gì cùng với ai
+structure: Người + と + V · Một mình: 一人で
+explanation: 友だちと行きます (đi cùng bạn). Đi một mình nói 一人で, không nói 一人と.
+example: 家族{かぞく}[と/で/を] 旅行{りょこう}します。 | Tôi đi du lịch cùng gia đình.
+example: 一人{ひとり}[で/と/に] 映画{えいが}を 見{み}ました。 | Tôi đã xem phim một mình.
+tags: đợt 1, trợ từ
+
+## 〜を (tân ngữ của động từ)
+level: N5
+meaning: Đánh dấu đối tượng bị tác động (ăn gì, uống gì, xem gì…)
+structure: N を V (他動詞)
+explanation: を đọc là "o". Đi với động từ có đối tượng: ごはんを食べる, 本を読む. Hỏi "làm gì" là 何をしますか.
+example: 毎晩{まいばん} テレビ[を/が/に] 見{み}ます。 | Tối nào tôi cũng xem TV.
+example: 週末{しゅうまつ} 何{なに}[を/が/へ] しますか。 | Cuối tuần bạn làm gì?
+tags: đợt 1, trợ từ
+
+## 〜で (tại: nơi diễn ra hành động)
+level: N5
+meaning: Làm gì ở đâu
+structure: Nơi chốn で V (hành động)
+explanation: で chỉ nơi xảy ra hành động (食堂で食べます). Phân biệt với に: nơi tồn tại (家にいます) hoặc đích đến (学校に行きます).
+example: 図書館{としょかん}[で/に/へ] 勉強{べんきょう}します。 | Tôi học ở thư viện.
+example: 駅{えき}の 前{まえ}[で/に/を] 友{とも}だちに 会{あ}います。 | Tôi gặp bạn ở trước nhà ga.
+tags: đợt 1, trợ từ
+
+## 〜ませんか (rủ rê)
+level: N5
+meaning: Anh/chị có … cùng tôi không? (mời, rủ lịch sự)
+structure: V-ません + か
+explanation: Dùng để rủ người nghe làm gì cùng mình một cách lịch sự, tôn trọng ý người nghe.
+example: いっしょに 昼{ひる}ごはんを [食{た}べませんか/食{た}べますか/食{た}べましたか]。 | Anh có đi ăn trưa cùng tôi không?
+example: 日曜日{にちようび} テニスを [しませんか/しましたか/しません]。 | Chủ nhật chơi tennis không?
+tags: đợt 1, động từ, mời rủ
+
+## 〜ましょう・〜ましょうか
+level: N5
+meaning: Cùng làm … nào / Để tôi … nhé?
+structure: V-ましょう (cùng làm) · V-ましょうか (đề nghị cùng làm, hoặc đề nghị giúp)
+explanation: ましょう: hô hào, đồng ý cùng làm. ましょうか: "chúng ta … nhé?" hoặc "để tôi … giúp nhé?" (荷物を持ちましょうか).
+example: ちょっと [休{やす}みましょう/休{やす}みます/休{やす}みました]。 | Nghỉ một chút nào.
+example: 荷物{にもつ}を [持{も}ちましょうか/持{も}ちませんか/持{も}ちましたか]。 | Để tôi cầm hành lý giúp nhé?
+tags: đợt 1, động từ, mời rủ
+
+## 〜に あげます・もらいます
+level: N5
+meaning: Cho / tặng ai cái gì · Nhận từ ai cái gì
+structure: Người nhận に N を あげます · Người cho に (から) N を もらいます
+explanation: あげます: mình (hoặc người khác) cho đi. もらいます: mình nhận về; người cho đánh dấu bằng に hoặc から.
+example: 母{はは}[に/を/で] 花{はな}を あげました。 | Tôi đã tặng hoa cho mẹ.
+example: 友{とも}だちから プレゼントを [もらいました/あげました/くれました]。 | Tôi đã nhận quà từ bạn.
+tags: đợt 2, động từ, cho nhận
+
+## もう〜ました・まだです
+level: N5
+meaning: Đã … rồi / Vẫn chưa
+structure: もう V-ました · Trả lời chưa: いいえ、まだです (hoặc まだ V-ていません)
+explanation: Hỏi もう昼ごはんを食べましたか. Trả lời: はい、もう食べました / いいえ、まだです.
+example: もう 宿題{しゅくだい}を [しましたか/しませんでしたか/しますでしたか]。 | Bạn làm bài tập chưa?
+example: いいえ、[まだ/もう/よく]です。 | Chưa, tôi vẫn chưa làm.
+tags: đợt 2, động từ, thời gian
+
+## Tính từ đuôi い (hiện tại)
+level: N5
+meaning: Tính từ kết thúc bằng い: 高い, 安い, おいしい…
+structure: A-い です · Phủ định: A-くないです · Trước danh từ: A-い + N · Đặc biệt: いい → よくないです
+explanation: Bỏ い thêm くない để phủ định: 高い → 高くない. Đứng trước danh từ giữ nguyên い: 高い山.
+example: この ラーメンは とても [おいしい/おいしいな/おいしく]です。 | Món ramen này rất ngon.
+example: 今日{きょう}は [寒{さむ}くない/寒{さむ}いない/寒{さむ}じゃない]です。 | Hôm nay không lạnh.
+example: 天気{てんき}が [よくない/いいくない/いくない]です。 | Thời tiết không đẹp.
+tags: đợt 2, tính từ
+
+## Tính từ đuôi な (hiện tại)
+level: N5
+meaning: Tính từ như 静か, きれい, 元気, 有名, 好き…
+structure: A-な です · Phủ định: A じゃありません (ではありません) · Trước danh từ: A な + N
+explanation: Khi kết thúc câu không có な: 静かです. Khi đứng trước danh từ thêm な: 静かな町. Lưu ý きれい, きらい là tính từ な dù kết thúc bằng い.
+example: この 町{まち}は [静{しず}か/静{しず}かな/静{しず}かい]です。 | Thị trấn này yên tĩnh.
+example: ハノイは [にぎやかな/にぎやか/にぎやかい] 町{まち}です。 | Hà Nội là thành phố nhộn nhịp.
+example: 部屋{へや}は [きれいじゃありません/きれくないです/きれいくないです]。 | Phòng không sạch.
+tags: đợt 2, tính từ
+
+## Tính từ ở quá khứ
+level: N5
+meaning: Đã (ngon, nóng, yên tĩnh…)
+structure: A-い → A-かったです / A-くなかったです · A-な, N → でした / じゃありませんでした · いい → よかったです
+explanation: 暑い → 暑かったです; 静か → 静かでした; 雨 → 雨でした. いい chia từ よい nên là よかった.
+example: 昨日{きのう}は とても [暑{あつ}かった/暑{あつ}いでした/暑{あつ}でした]です。 | Hôm qua rất nóng.
+example: パーティーは [にぎやかでした/にぎやかかったです/にぎやかったです]。 | Bữa tiệc đã rất náo nhiệt.
+example: 旅行{りょこう}は [よかった/いかった/いいでした]です。 | Chuyến du lịch đã rất tốt.
+tags: đợt 2, tính từ
+
+## とても・あまり〜ない・ぜんぜん〜ない
+level: N5
+meaning: Rất / không … lắm / hoàn toàn không
+structure: とても + khẳng định · あまり + phủ định · ぜんぜん + phủ định
+explanation: あまり và ぜんぜん luôn đi với thể phủ định: あまり高くないです (không đắt lắm), ぜんぜん分かりません (hoàn toàn không hiểu).
+example: この 本{ほん}は [あまり/たくさん/よく] おもしろくないです。 | Quyển sách này không hay lắm.
+example: 韓国語{かんこくご}は [ぜんぜん/とても/たくさん] 分{わ}かりません。 | Tôi hoàn toàn không hiểu tiếng Hàn.
+tags: đợt 2, phó từ
+
+## 〜が 好き・嫌い・上手・下手です
+level: N5
+meaning: Thích / ghét / giỏi / kém cái gì
+structure: N が 好きです / 嫌いです / 上手です / 下手です · Hỏi: どんな N が好きですか
+explanation: Đối tượng của 好き, 嫌い, 上手, 下手, 分かる, ある (sở hữu) dùng が chứ không dùng を.
+example: 私{わたし}は 音楽{おんがく}[が/を/に] 好{す}きです。 | Tôi thích âm nhạc.
+example: 母{はは}は 料理{りょうり}[が/を/で] 上手{じょうず}です。 | Mẹ tôi nấu ăn giỏi.
+tags: đợt 2, trợ từ, tính từ
+
+## 〜が 分かります・あります (sở hữu)
+level: N5
+meaning: Hiểu cái gì / có cái gì
+structure: N が 分かります · N が あります (có đồ vật, có thời gian, có hẹn)
+explanation: 日本語が分かります. お金がありません. 時間がありますか. Đối tượng đánh dấu bằng が.
+example: 英語{えいご}[が/を/で] 少{すこ}し 分{わ}かります。 | Tôi hiểu một chút tiếng Anh.
+example: 今日{きょう}は 時間{じかん}[が/を/に] ありません。 | Hôm nay tôi không có thời gian.
+tags: đợt 2, trợ từ
+
+## どうして〜か・〜から (lý do)
+level: N5
+meaning: Tại sao? … Vì …
+structure: どうして 〜か · Trả lời: 〜から(です)
+explanation: どうして hỏi lý do; câu trả lời kết thúc bằng から hoặc からです. Có thể nối: 雨ですから、行きません.
+example: [どうして/どう/どれ] 遅{おく}れましたか。 | Tại sao bạn đến muộn?
+example: バスが 来{き}ませんでした[から/まで/を]。 | Vì xe buýt không đến.
+tags: đợt 2, câu hỏi, lý do
+
+## 〜に〜が あります・います (ở … có …)
+level: N5
+meaning: Ở đâu có cái gì / có ai
+structure: Nơi chốn に N が あります (đồ vật, cây cối) / います (người, động vật)
+explanation: あります cho vật không cử động được; います cho người và động vật. Hỏi: 何がありますか / だれがいますか.
+example: 机{つくえ}の 上{うえ}に 本{ほん}が [あります/います/です]。 | Trên bàn có quyển sách.
+example: 公園{こうえん}に 子{こ}どもが [います/あります/いきます]。 | Trong công viên có trẻ con.
+tags: đợt 2, tồn tại
+
+## 〜は〜に あります・います (… ở đâu)
+level: N5
+meaning: Cái gì / ai đó ở đâu
+structure: N は 場所 に あります / います · Vị trí: 上, 下, 前, 後ろ, 中, 外, 隣, 近く, 間
+explanation: Chủ đề là vật đã biết, thông tin mới là nơi chốn: かぎは かばんの中に あります. Có thể nói gọn: N は 場所 です.
+example: 猫{ねこ}は いすの 下{した}[に/で/を] います。 | Con mèo ở dưới ghế.
+example: 郵便局{ゆうびんきょく}は 銀行{ぎんこう}の [隣{となり}/間{あいだ}/とき]に あります。 | Bưu điện ở bên cạnh ngân hàng.
+tags: đợt 2, tồn tại, vị trí
+
+## 〜や〜など
+level: N5
+meaning: Nào là … nào là … (liệt kê vài ví dụ)
+structure: N1 や N2 (など)
+explanation: と liệt kê đầy đủ; や chỉ nêu vài ví dụ tiêu biểu, thường thêm など ở cuối.
+example: かばんの 中{なか}に 本{ほん}[や/を/で] ノートなどが あります。 | Trong cặp có sách, vở, v.v.
+example: 公園{こうえん}に 犬{いぬ}や 猫{ねこ}[など/だけ/ごろ]が います。 | Trong công viên có chó, mèo, v.v.
+tags: đợt 2, trợ từ
+
+## Cách đếm (つ・人・枚・台・本・回)
+level: N5
+meaning: Số lượng đứng sau trợ từ, ngay trước động từ
+structure: N を / が + số lượng + V · ひとつ、ふたつ…とお · ひとり、ふたり、さんにん · 〜枚 (vật mỏng) · 〜台 (máy móc, xe) · 〜本 (vật dài) · 〜回 (lần)
+explanation: りんごを 3つ 買いました. Hỏi số lượng: いくつ, 何人, 何枚, 何台, 何回. Thời lượng: 〜時間 (giờ), 〜日 (ngày), 〜週間, 〜か月, 〜年.
+example: りんごを [3つ/3人/3枚] 買{か}いました。 | Tôi đã mua 3 quả táo.
+example: 切手{きって}を [2枚{にまい}/2台{にだい}/2本{にほん}] ください。 | Cho tôi 2 con tem.
+example: 家族{かぞく}は [4人{よにん}/4つ/4台{よんだい}]です。 | Gia đình tôi có 4 người.
+tags: đợt 2, số đếm
+
+## 〜ぐらい・〜ごろ
+level: N5
+meaning: Khoảng (số lượng) / khoảng (thời điểm)
+structure: Số lượng + ぐらい (くらい) · Thời điểm + ごろ
+explanation: ぐらい dùng cho số lượng, thời lượng: 1時間ぐらい. ごろ dùng cho mốc thời gian: 7時ごろ.
+example: 駅{えき}まで 10分{じゅっぷん}[ぐらい/ごろ/まで] かかります。 | Đến ga mất khoảng 10 phút.
+example: 毎晩{まいばん} 11時{じゅういちじ}[ごろ/だけ/も] 寝{ね}ます。 | Tối nào tôi cũng ngủ vào khoảng 11 giờ.
+tags: đợt 2, thời gian
+
+## 〜だけ
+level: N5
+meaning: Chỉ
+structure: N / số lượng + だけ
+explanation: 1つだけ (chỉ 1 cái), 日曜日だけ休みます (chỉ nghỉ chủ nhật).
+example: 休{やす}みは 日曜日{にちようび}[だけ/ぐらい/ごろ]です。 | Ngày nghỉ chỉ có chủ nhật.
+example: 少{すこ}し[だけ/も/まで] 日本語{にほんご}が 分{わ}かります。 | Tôi chỉ hiểu một chút tiếng Nhật.
+tags: đợt 2, trợ từ
+
+## 〜と〜と どちらが〜ですか
+level: N5
+meaning: Giữa A và B, cái nào … hơn?
+structure: N1 と N2 と どちらが A ですか · Trả lời: N1 のほうが A です · どちらも A です
+explanation: So sánh hai thứ thì hỏi bằng どちら (kể cả người, nơi chốn). Trả lời bằng のほうが.
+example: 犬{いぬ}と 猫{ねこ}と [どちら/どれ/なに]が 好{す}きですか。 | Chó và mèo, bạn thích con nào hơn?
+example: 猫{ねこ}の [ほう/より/ほど]が 好{す}きです。 | Tôi thích mèo hơn.
+tags: đợt 3, so sánh
+
+## 〜で 〜が いちばん〜
+level: N5
+meaning: Trong (nhóm, phạm vi) … cái gì … nhất
+structure: N(phạm vi) で 何 / だれ / どこ / いつ が いちばん A ですか · Trả lời: N が いちばん A です
+explanation: Phạm vi đánh dấu bằng で: 家族で, 日本で, 一年で. Không dùng どちら cho 3 thứ trở lên.
+example: 果物{くだもの}[で/に/を] 何{なに}が いちばん 好{す}きですか。 | Trong các loại trái cây bạn thích loại nào nhất?
+example: 一年{いちねん}で 2月{にがつ}が [いちばん/ほう/より] 寒{さむ}いです。 | Trong một năm, tháng 2 lạnh nhất.
+tags: đợt 3, so sánh
+
+## 〜が ほしいです
+level: N5
+meaning: Muốn có (đồ vật)
+structure: N が ほしいです · Phủ định: N は ほしくないです
+explanation: ほしい là tính từ い, dùng cho mong muốn có đồ vật. Muốn làm hành động thì dùng たい.
+example: 新{あたら}しい パソコン[が/を/に] ほしいです。 | Tôi muốn có máy tính mới.
+example: 今{いま}、何{なに}も [ほしくない/ほしいない/ほしいじゃない]です。 | Bây giờ tôi không muốn có gì cả.
+tags: đợt 3, mong muốn
+
+## 〜に 行きます (đi để làm gì)
+level: N5
+meaning: Đi / đến / về để làm gì
+structure: V-ます (bỏ ます) + に 行きます · N(する) + に 行きます
+explanation: 買い物に行きます, 映画を見に行きます. Động từ する thường bỏ: 勉強に来ました.
+example: デパートへ 服{ふく}を [買{か}いに/買{か}うに/買{か}って] 行{い}きます。 | Tôi đi đến bách hóa để mua quần áo.
+example: 日本{にほん}へ 日本語{にほんご}の 勉強{べんきょう}[に/を/で] 来{き}ました。 | Tôi đến Nhật để học tiếng Nhật.
+tags: đợt 3, mục đích
+
+## Cách chia thể て
+level: N5
+meaning: Thể て dùng để nối câu, nhờ vả, xin phép…
+structure: Nhóm 1: う・つ・る → って · む・ぶ・ぬ → んで · く → いて (行く → 行って) · ぐ → いで · す → して · Nhóm 2: bỏ る + て · Nhóm 3: する → して, 来る → 来て
+explanation: Thuộc lòng bảng biến đổi nhóm 1. Ngoại lệ duy nhất là 行く → 行って.
+example: 写真{しゃしん}を [撮{と}って/撮{と}りて/撮{と}んで]ください。 | Hãy chụp ảnh giúp tôi.
+example: 名前{なまえ}を [書{か}いて/書{か}って/書{か}きて]ください。 | Hãy viết tên.
+example: 駅{えき}まで [行{い}って/行{い}いて/行{い}きて] ください。 | Hãy đi đến ga.
+tags: đợt 3, thể て, chia động từ
+
+## 〜て、〜て (làm lần lượt)
+level: N5
+meaning: Làm A rồi làm B rồi làm C
+structure: V1-て、V2-て、V3 (thì của cả câu theo động từ cuối)
+explanation: Nối các hành động theo thứ tự thời gian. Thì quá khứ hay hiện tại do động từ cuối quyết định.
+example: 朝{あさ} 起{お}きて、顔{かお}を [洗{あら}って/洗{あら}います/洗{あら}った]、ごはんを 食{た}べます。 | Buổi sáng tôi dậy, rửa mặt rồi ăn cơm.
+example: 昨日{きのう}は 友{とも}だちに [会{あ}って/会{あ}います/会{あ}いて]、映画{えいが}を 見{み}ました。 | Hôm qua tôi gặp bạn rồi xem phim.
+tags: đợt 3, thể て
+
+## 〜てから
+level: N5
+meaning: Sau khi làm A thì làm B
+structure: V1-て から V2
+explanation: Nhấn mạnh A xong rồi mới đến B.
+example: 手{て}を [洗{あら}ってから/洗{あら}うから/洗{あら}いから] 食{た}べます。 | Rửa tay xong rồi mới ăn.
+example: 仕事{しごと}が [終{お}わってから/終{お}わるから/終{お}わりから]、飲{の}みに 行{い}きましょう。 | Xong việc rồi đi nhậu nhé.
+tags: đợt 3, thể て
+
+## Nối tính từ: 〜くて・〜で
+level: N5
+meaning: Vừa … vừa … (nối hai tính từ, danh từ)
+structure: A-い → A-くて · A-な / N → で · いい → よくて
+explanation: この部屋は広くて、明るいです. 彼女はきれいで、親切です. Hai tính từ nối nên cùng tính chất (cùng tốt hoặc cùng xấu); trái ngược thì dùng が.
+example: この 店{みせ}は [安{やす}くて/安{やす}いで/安{やす}くで]、おいしいです。 | Quán này vừa rẻ vừa ngon.
+example: 田中{たなか}さんは [親切{しんせつ}で/親切{しんせつ}くて/親切{しんせつ}な]、おもしろい 人{ひと}です。 | Anh Tanaka là người tốt bụng và thú vị.
+tags: đợt 3, tính từ
+
+## 〜が (nhưng)
+level: N5
+meaning: … nhưng …
+structure: Câu 1 が、Câu 2 · Đầu câu: でも、…
+explanation: 日本語は難しいですが、おもしろいです. Đứng đầu câu dùng でも hoặc しかし.
+example: この 服{ふく}は きれいです[が/から/と]、高{たか}いです。 | Bộ quần áo này đẹp nhưng đắt.
+example: 雨{あめ}が 降{ふ}っていました。[でも/から/それから]、出{で}かけました。 | Trời đang mưa. Nhưng tôi vẫn ra ngoài.
+tags: đợt 3, nối câu
+
+## Cách chia thể ない
+level: N5
+meaning: Thể phủ định thông thường của động từ
+structure: Nhóm 1: đổi đuôi u → a + ない (書く → 書かない; う → わない: 買う → 買わない) · Nhóm 2: bỏ る + ない · する → しない · 来る → 来ない (こない) · ある → ない
+explanation: Thể ない là gốc của ないでください, なければなりません, なくてもいいです.
+example: 明日{あした}は 学校{がっこう}へ [行{い}かない/行{い}きない/行{い}くない]。 | Ngày mai tôi không đi học.
+example: 私{わたし}は タバコを [吸{す}わない/吸{す}あない/吸{す}かない]。 | Tôi không hút thuốc.
+tags: đợt 3, thể ない, chia động từ
+
+## 〜ないでください
+level: N5
+meaning: Xin đừng …
+structure: V-ない + でください
+explanation: Yêu cầu, nhắc nhở lịch sự ai đó đừng làm gì.
+example: ここで 写真{しゃしん}を [撮{と}らないで/撮{と}らなくて/撮{と}って] ください。 | Xin đừng chụp ảnh ở đây.
+example: 心配{しんぱい}[しないで/しなくて/しないて] ください。 | Xin đừng lo lắng.
+tags: đợt 3, thể ない, nhờ vả
+
+## 〜なくてもいいです
+level: N5
+meaning: Không cần … cũng được
+structure: V-ない → bỏ い + くてもいいです
+explanation: Ngược nghĩa với なければなりません. Ví dụ: 明日は来なくてもいいです (mai không cần đến cũng được).
+example: 土曜日{どようび}は 会社{かいしゃ}へ [来{こ}なくても/来{こ}ないでも/来{く}らなくても] いいです。 | Thứ Bảy không cần đến công ty cũng được.
+example: 靴{くつ}を [脱{ぬ}がなくても/脱{ぬ}かなくても/脱{ぬ}がないても] いいですよ。 | Không cần cởi giày cũng được đâu.
+tags: đợt 3, thể ない
+
+## Thể từ điển (辞書形)
+level: N5
+meaning: Dạng gốc của động từ (tra từ điển)
+structure: Nhóm 1: đuôi -ます trước là -i → đổi sang -u (書きます → 書く) · Nhóm 2: bỏ ます + る (食べます → 食べる) · します → する · 来ます → 来る (くる)
+explanation: Thể từ điển là gốc của ことができます, まえに, thể thông thường…
+example: 毎朝{まいあさ} ジョギング[する/します/して] ことが 好{す}きです。 | Tôi thích chạy bộ mỗi sáng.
+example: 「飲{の}みます」の 辞書形{じしょけい}は [飲{の}む/飲{の}る/飲{の}みる]です。 | Thể từ điển của 飲みます là 飲む.
+tags: đợt 3, chia động từ
+
+## 〜ことが できます
+level: N5
+meaning: Có thể làm …
+structure: V(辞書形) + ことができます · N + ができます
+explanation: Nói khả năng hoặc khả năng được phép: ピアノを弾くことができます, ここでカードで払うことができます.
+example: 私{わたし}は 漢字{かんじ}を [読{よ}む/読{よ}みます/読{よ}んで] ことが できます。 | Tôi có thể đọc chữ Hán.
+example: マイさんは 日本語{にほんご}[が/を/に] できます。 | Chị Mai biết tiếng Nhật.
+tags: đợt 4, thể từ điển, khả năng
+
+## 趣味は〜ことです
+level: N5
+meaning: Sở thích của tôi là (làm) …
+structure: 趣味は N / V(辞書形)こと です
+explanation: Danh từ hóa động từ bằng こと để làm vị ngữ.
+example: 私{わたし}の 趣味{しゅみ}は 写真{しゃしん}を [撮{と}ること/撮{と}ります/撮{と}って]です。 | Sở thích của tôi là chụp ảnh.
+example: 趣味{しゅみ}は [音楽{おんがく}/音楽{おんがく}をする/音楽{おんがく}する]です。 | Sở thích của tôi là âm nhạc.
+tags: đợt 4, thể từ điển
+
+## 〜まえに
+level: N5
+meaning: Trước khi …
+structure: V(辞書形) まえに · N の まえに · Khoảng thời gian + まえに (3年まえに: 3 năm trước)
+explanation: Động từ trước まえに luôn ở thể từ điển, kể cả khi câu ở quá khứ.
+example: 寝{ね}る[まえに/あとで/てから] 歯{は}を みがきます。 | Trước khi ngủ tôi đánh răng.
+example: 食事{しょくじ}[の/が/で] まえに 手{て}を 洗{あら}います。 | Trước bữa ăn tôi rửa tay.
+tags: đợt 4, thời gian
+
+## Thể た và 〜た あとで
+level: N5
+meaning: Thể た (quá khứ thông thường) · Sau khi …
+structure: Chia giống thể て, đổi て → た, で → だ (書いて → 書いた, 飲んで → 飲んだ) · V-た あとで · N の あとで
+explanation: Thể た là quá khứ thông thường: 昨日、映画を見た. あとで nối "sau khi làm A".
+example: 宿題{しゅくだい}を [した/する/して] あとで、ゲームを します。 | Sau khi làm bài tập, tôi chơi game.
+example: 仕事{しごと}[の/を/が] あとで、ジムへ 行{い}きます。 | Sau giờ làm tôi đi tập gym.
+tags: đợt 4, thể た, thời gian
+
+## 〜たり〜たりします
+level: N5
+meaning: Lúc thì … lúc thì … (nêu vài hành động tiêu biểu)
+structure: V1-たり、V2-たり します
+explanation: Liệt kê vài việc trong số nhiều việc đã làm hoặc sẽ làm, không theo thứ tự. Thì do する cuối câu quyết định.
+example: 週末{しゅうまつ}は 本{ほん}を [読{よ}んだり/読{よ}みたり/読{よ}むたり]、映画{えいが}を 見{み}たり します。 | Cuối tuần tôi đọc sách, xem phim…
+example: 京都{きょうと}で お寺{てら}を 見{み}たり、買{か}い物{もの}を [したり/するり/しり] しました。 | Ở Kyoto tôi đã xem chùa, mua sắm…
+tags: đợt 4, thể た
+
+## 〜く なります・〜に なります
+level: N5
+meaning: Trở nên …
+structure: A-い → A-く なります · A-な / N → に なります
+explanation: 寒くなりました (trời đã trở lạnh), 元気になりました (đã khỏe lại), 医者になりたいです (muốn trở thành bác sĩ).
+example: 冬{ふゆ}に なって、[寒{さむ}く/寒{さむ}い/寒{さむ}に] なりました。 | Sang đông, trời đã trở lạnh.
+example: 日本語{にほんご}が [上手{じょうず}に/上手{じょうず}く/上手{じょうず}な] なりました。 | Tiếng Nhật của tôi đã giỏi lên.
+tags: đợt 4, biến đổi
+
+## Thể thông thường (普通形)
+level: N5
+meaning: Cách nói thân mật với bạn bè, gia đình
+structure: Động từ: 書く / 書かない / 書いた / 書かなかった · Tính từ い: 高い / 高くない / 高かった · Tính từ な, N: 静かだ / 静かじゃない / 静かだった
+explanation: Bỏ です, ます. Trong hội thoại câu hỏi thường bỏ か và lên giọng: 行く？ Nói với cấp trên, người lạ vẫn phải dùng です・ます.
+example: 明日{あした}、 どこか [行{い}く/行{い}きだ/行{い}くだ]？ | Mai đi đâu không?
+example: 昨日{きのう}は ひまだった？ … ううん、[忙{いそが}しかった/忙{いそが}しいだった/忙{いそが}しだった]。 | Hôm qua rảnh không? … Không, bận lắm.
+tags: đợt 4, thể thông thường
+
+## 〜と思います
+level: N5
+meaning: Tôi nghĩ là …
+structure: Thể thông thường + と思います · (A-な, N + だ + と思います)
+explanation: Nêu suy đoán hoặc ý kiến. Hỏi ý kiến: 〜について どう思いますか.
+example: 明日{あした}は 雨{あめ}が [降{ふ}る/降{ふ}ります/降{ふ}って]と 思{おも}います。 | Tôi nghĩ ngày mai trời sẽ mưa.
+example: 田中{たなか}さんは 今{いま} 家{いえ}に [いない/いません/いなくて]と 思{おも}います。 | Tôi nghĩ bây giờ anh Tanaka không có ở nhà.
+example: この 問題{もんだい}は [簡単{かんたん}だ/簡単{かんたん}な/簡単{かんたん}です]と 思{おも}います。 | Tôi nghĩ câu này dễ.
+tags: đợt 4, thể thông thường, ý kiến
+
+## 〜と言いました
+level: N5
+meaning: (Ai đó) đã nói rằng …
+structure: 「Lời nguyên văn」と言いました · Thể thông thường + と言いました
+explanation: Trích dẫn trực tiếp trong ngoặc 「」 hoặc gián tiếp bằng thể thông thường.
+example: 先生{せんせい}は 「明日{あした} テストが あります」[と/を/が] 言{い}いました。 | Thầy giáo nói: "Ngày mai có bài kiểm tra".
+example: 田中{たなか}さんは 来週{らいしゅう} 大阪{おおさか}へ [行{い}く/行{い}き/行{い}って]と 言{い}いました。 | Anh Tanaka nói tuần sau sẽ đi Osaka.
+tags: đợt 4, thể thông thường, trích dẫn
+
+## Mệnh đề bổ nghĩa cho danh từ
+level: N5
+meaning: N mà (ai đó) đã/đang/sẽ làm …
+structure: Thể thông thường + N (眼鏡をかけている人, 昨日買った本) · Chủ ngữ trong mệnh đề dùng が
+explanation: Cả mệnh đề đứng trước danh từ để bổ nghĩa, giống "cái … mà" trong tiếng Việt: 私が作った料理 (món ăn tôi đã nấu).
+example: これは 昨日{きのう} [買{か}った/買{か}いました/買{か}って] 本{ほん}です。 | Đây là quyển sách tôi đã mua hôm qua.
+example: 私{わたし}[が/は/を] 住{す}んでいる 町{まち}は 静{しず}かです。 | Thị trấn tôi đang sống thì yên tĩnh.
+tags: đợt 4, mệnh đề
+
+## 〜とき
+level: N5
+meaning: Khi …
+structure: V (thể thông thường) / A-い / A-な / N の + とき
+explanation: 子どものとき (khi còn nhỏ), ひまなとき (khi rảnh), 寝るとき (khi đi ngủ).
+example: [子{こ}どもの/子{こ}どもな/子{こ}ども] とき、 よく 川{かわ}で 泳{およ}ぎました。 | Khi còn nhỏ tôi hay bơi ở sông.
+example: [ひまな/ひまの/ひまだ] とき、 何{なに}を しますか。 | Lúc rảnh bạn làm gì?
+tags: đợt 4, thời gian
+
+## Từ để hỏi + か・Từ để hỏi + も〜ない
+level: N5
+meaning: Cái gì đó / ai đó / đâu đó · Không cái gì / không ai / không đâu cả
+structure: 何か, だれか, どこか, いつか · 何も〜ない, だれも〜ない, どこ(へ)も〜ない
+explanation: Hỏi: 何か食べましたか (bạn đã ăn gì chưa?) → いいえ、何も食べませんでした (không ăn gì cả).
+example: 冷蔵庫{れいぞうこ}に 何{なに}[か/も/を] ありますか。 | Trong tủ lạnh có gì không?
+example: 教室{きょうしつ}には だれ[も/か/が] いません。 | Trong lớp không có ai cả.
+tags: đợt 4, câu hỏi
+
+## 〜をください・〜をお願いします
+level: N5
+meaning: Cho tôi … / Làm ơn …
+structure: N を ください · N を お願いします · Số lượng: N を 2つ ください
+explanation: Dùng khi mua hàng, gọi món. お願いします lịch sự hơn và dùng được cả khi nhờ dịch vụ: 東京駅まで お願いします.
+example: この ケーキ[を/が/に] 2つ ください。 | Cho tôi 2 cái bánh này.
+example: すみません、 お水{みず}を [お願{ねが}いします/お願{ねが}いです/お願{ねが}います]。 | Xin lỗi, cho tôi nước.
+tags: đợt 1, mua sắm
+
+## Trợ từ cuối câu ね・よ
+level: N5
+meaning: ね: … nhỉ (mong đồng tình) · よ: … đấy (báo thông tin mới)
+structure: Câu + ね / よ
+explanation: いい天気ですね (trời đẹp nhỉ). この店はおいしいですよ (quán này ngon đấy). よ dùng khi người nghe chưa biết điều đó.
+example: 今日{きょう}は 暑{あつ}いです[ね/を/に]。 … そうですね。 | Hôm nay nóng nhỉ. … Ừ nhỉ.
+example: あの 映画{えいが}、とても おもしろいです[よ/を/に]。ぜひ 見{み}て ください。 | Bộ phim đó hay lắm đấy. Nhất định hãy xem nhé.
+tags: đợt 2, trợ từ
+
+## 〜に (đối tượng: gặp, gọi điện, hỏi…)
+level: N5
+meaning: Làm gì đối với ai
+structure: Người に 会います / 電話します / 聞きます / 教えます / 書きます · 乗り物に 乗ります · 〜を 降ります
+explanation: Người tiếp nhận hành động đánh dấu bằng に: 友だちに会う, 母に電話する. Lên xe: バスに乗る; xuống xe: バスを降りる.
+example: 駅{えき}で 友{とも}だち[に/を/で] 会{あ}いました。 | Tôi đã gặp bạn ở ga.
+example: 東京駅{とうきょうえき}で 電車{でんしゃ}[を/に/で] 降{お}ります。 | Tôi xuống tàu ở ga Tokyo.
+tags: đợt 2, trợ từ
+
+## 〜か〜 (hoặc)
+level: N5
+meaning: A hoặc B
+structure: N1 か N2 · Câu hỏi lựa chọn: 〜ですか、〜ですか
+explanation: コーヒーか紅茶を飲みます (uống cà phê hoặc trà). Câu hỏi: それは ボールペンですか、シャープペンシルですか.
+example: 毎朝{まいあさ} パン[か/を/が] ごはんを 食{た}べます。 | Mỗi sáng tôi ăn bánh mì hoặc cơm.
+example: 会議{かいぎ}は 月曜日{げつようび}です[か/が/ね]、火曜日{かようび}ですか。 | Cuộc họp là thứ Hai hay thứ Ba?
+tags: đợt 2, trợ từ
+
+## だれが・何が (が với từ để hỏi làm chủ ngữ)
+level: N5
+meaning: Ai đã … / Cái gì …
+structure: Từ để hỏi + が + V/A ですか · Trả lời: N が 〜
+explanation: Từ để hỏi làm chủ ngữ thì phải dùng が, không dùng は: だれが来ましたか → 田中さんが来ました.
+example: だれ[が/は/を] この 料理{りょうり}を 作{つく}りましたか。 | Ai đã nấu món này?
+example: どこ[が/は/を] 痛{いた}いですか。 | Chỗ nào bị đau?
+tags: đợt 4, trợ từ
+
+## 〜ています (trạng thái, thói quen, nghề nghiệp)
+level: N5
+meaning: Trạng thái kết quả (đã kết hôn, đang sống ở…) hoặc việc làm thường xuyên
+structure: V-て います · 結婚しています · 住んでいます · 知っています (không biết: 知りません)
+explanation: Ngoài nghĩa "đang làm", ている còn chỉ trạng thái kéo dài: 東京に住んでいます, 銀行で働いています. Lưu ý phủ định của 知っています là 知りません.
+example: 姉{あね}は 結婚{けっこん}[しています/していります/しましています]。 | Chị gái tôi đã kết hôn (đang có gia đình).
+example: 田中{たなか}さんの 電話番号{でんわばんごう}を 知{し}っていますか。 … いいえ、[知{し}りません/知{し}っていません/知{し}らないます]。 | Bạn có biết số điện thoại của anh Tanaka không? … Không, tôi không biết.
+tags: đợt 3, thể て

@@ -1,0 +1,640 @@
+# Từ vựng JLPT N5 đầy đủ (bổ sung), chia theo chủ đề. Từ đã có trong sổ sẽ được bỏ qua.
+# Mỗi dòng: từ | cách đọc (hiragana) | nghĩa | câu ví dụ | nghĩa câu ví dụ | nhãn
+# ---------- Chào hỏi, câu cửa miệng
+おはようございます |  | chào buổi sáng | 先生、おはようございます。 | Em chào thầy buổi sáng ạ. | N5, chào hỏi
+こんにちは |  | xin chào (ban ngày) | こんにちは。いい天気ですね。 | Xin chào. Trời đẹp nhỉ. | N5, chào hỏi
+こんばんは |  | chào buổi tối | こんばんは。今お帰りですか。 | Chào buổi tối. Anh vừa về à? | N5, chào hỏi
+さようなら |  | tạm biệt | さようなら、また明日。 | Tạm biệt, mai gặp lại. | N5, chào hỏi
+おやすみなさい |  | chúc ngủ ngon | もう遅いですね。おやすみなさい。 | Muộn rồi nhỉ. Chúc ngủ ngon. | N5, chào hỏi
+ありがとうございます |  | cảm ơn | 手伝ってくれて、ありがとうございます。 | Cảm ơn vì đã giúp tôi. | N5, chào hỏi
+どういたしまして |  | không có gì | ありがとう。…どういたしまして。 | Cảm ơn. … Không có gì. | N5, chào hỏi
+すみません |  | xin lỗi; làm ơn cho hỏi | すみません、駅はどこですか。 | Xin lỗi, nhà ga ở đâu ạ? | N5, chào hỏi
+ごめんなさい |  | xin lỗi (thân mật) | 遅れて、ごめんなさい。 | Xin lỗi vì đến muộn. | N5, chào hỏi
+はじめまして |  | rất vui được gặp (lần đầu) | はじめまして。アンです。 | Rất vui được gặp. Tôi là An. | N5, chào hỏi
+どうぞよろしくお願いします |  | rất mong được giúp đỡ | 今日からこの会社で働きます。どうぞよろしくお願いします。 | Từ hôm nay tôi làm ở công ty này. Rất mong được giúp đỡ. | N5, chào hỏi
+いただきます |  | xin phép ăn (trước bữa ăn) | いただきます。おいしそうですね。 | Mời cả nhà ăn cơm. Trông ngon quá. | N5, chào hỏi
+ごちそうさまでした |  | cảm ơn vì bữa ăn (sau khi ăn) | ごちそうさまでした。とてもおいしかったです。 | Cảm ơn vì bữa ăn. Rất ngon ạ. | N5, chào hỏi
+いってきます |  | tôi đi đây (khi ra khỏi nhà) | 母さん、いってきます。 | Mẹ ơi, con đi đây. | N5, chào hỏi
+いってらっしゃい |  | đi nhé (người ở nhà đáp) | いってらっしゃい。気をつけてね。 | Đi nhé. Cẩn thận nhé. | N5, chào hỏi
+ただいま |  | tôi đã về | ただいま。今日は疲れました。 | Con về rồi. Hôm nay mệt quá. | N5, chào hỏi
+おかえりなさい |  | mừng đã về | おかえりなさい。ごはんができていますよ。 | Về rồi à. Cơm xong rồi đấy. | N5, chào hỏi
+いらっしゃいませ |  | xin mời vào (cửa hàng) | いらっしゃいませ。何名様ですか。 | Xin mời vào. Quý khách đi mấy người ạ? | N5, chào hỏi
+失礼します | しつれいします | xin phép (vào, ra, cúp máy) | では、失礼します。 | Vậy tôi xin phép. | N5, chào hỏi
+お願いします | おねがいします | làm ơn, nhờ anh/chị | コーヒーを一つお願いします。 | Cho tôi một cà phê. | N5, chào hỏi
+もしもし |  | a lô | もしもし、田中さんですか。 | A lô, anh Tanaka phải không? | N5, chào hỏi
+はい |  | vâng, có | はい、分かりました。 | Vâng, tôi hiểu rồi. | N5, chào hỏi
+いいえ |  | không | いいえ、学生じゃありません。 | Không, tôi không phải sinh viên. | N5, chào hỏi
+そうですね |  | đúng vậy nhỉ; để xem nào | 寒いですね。…そうですね。 | Lạnh nhỉ. … Đúng vậy. | N5, chào hỏi
+どうぞ |  | xin mời | どうぞ、入ってください。 | Xin mời vào. | N5, chào hỏi
+どうも |  | cảm ơn; rất (dùng nhanh) | どうもありがとう。 | Cảm ơn nhiều. | N5, chào hỏi
+# ---------- Người, gia đình
+私 | わたし | tôi | 私はベトナム人です。 | Tôi là người Việt Nam. | N5, người
+あなた |  | bạn, anh, chị | あなたのお名前は。 | Tên bạn là gì? | N5, người
+人 | ひと | người | あの人は先生です。 | Người kia là giáo viên. | N5, người
+方 | かた | vị, người (lịch sự) | あの方はどなたですか。 | Vị kia là ai vậy? | N5, người
+男 | おとこ | đàn ông, nam | 男の人がドアの前に立っています。 | Một người đàn ông đang đứng trước cửa. | N5, người
+女 | おんな | phụ nữ, nữ | 女の人が歌を歌っています。 | Một người phụ nữ đang hát. | N5, người
+男の子 | おとこのこ | bé trai | 公園で男の子が遊んでいます。 | Một bé trai đang chơi ở công viên. | N5, người
+女の子 | おんなのこ | bé gái | 女の子が花を持っています。 | Bé gái đang cầm hoa. | N5, người
+子ども | こども | trẻ con, con cái | 子どもは二人います。 | Tôi có hai đứa con. | N5, người
+大人 | おとな | người lớn | 大人は千円です。 | Người lớn 1000 yên. | N5, người
+友だち | ともだち | bạn bè | 友だちと映画を見ました。 | Tôi đã xem phim với bạn. | N5, người
+みんな |  | mọi người | みんなで写真を撮りましょう。 | Mọi người cùng chụp ảnh nào. | N5, người
+皆さん | みなさん | các bạn, mọi người (lịch sự) | 皆さん、おはようございます。 | Chào buổi sáng mọi người. | N5, người
+家族 | かぞく | gia đình | 家族は四人です。 | Gia đình tôi có bốn người. | N5, gia đình
+両親 | りょうしん | bố mẹ | 両親は田舎に住んでいます。 | Bố mẹ tôi sống ở quê. | N5, gia đình
+父 | ちち | bố (của mình) | 父は銀行で働いています。 | Bố tôi làm ở ngân hàng. | N5, gia đình
+母 | はは | mẹ (của mình) | 母は料理が上手です。 | Mẹ tôi nấu ăn giỏi. | N5, gia đình
+お父さん | おとうさん | bố (người khác; gọi bố) | お父さんはお元気ですか。 | Bố bạn có khỏe không? | N5, gia đình
+お母さん | おかあさん | mẹ (người khác; gọi mẹ) | お母さん、ただいま。 | Mẹ ơi, con về rồi. | N5, gia đình
+兄 | あに | anh trai (của mình) | 兄は東京の大学生です。 | Anh trai tôi là sinh viên ở Tokyo. | N5, gia đình
+姉 | あね | chị gái (của mình) | 姉は結婚しています。 | Chị gái tôi đã kết hôn. | N5, gia đình
+弟 | おとうと | em trai (của mình) | 弟は高校生です。 | Em trai tôi là học sinh cấp 3. | N5, gia đình
+妹 | いもうと | em gái (của mình) | 妹は絵が上手です。 | Em gái tôi vẽ giỏi. | N5, gia đình
+お兄さん | おにいさん | anh trai (người khác) | お兄さんは何歳ですか。 | Anh trai bạn bao nhiêu tuổi? | N5, gia đình
+お姉さん | おねえさん | chị gái (người khác) | お姉さんはきれいですね。 | Chị gái bạn xinh nhỉ. | N5, gia đình
+兄弟 | きょうだい | anh chị em | 兄弟はいますか。 | Bạn có anh chị em không? | N5, gia đình
+おじいさん |  | ông | おじいさんは毎朝散歩します。 | Ông sáng nào cũng đi dạo. | N5, gia đình
+おばあさん |  | bà | おばあさんは八十歳です。 | Bà 80 tuổi. | N5, gia đình
+おじさん |  | chú, bác (nam) | おじさんの家は大阪です。 | Nhà chú tôi ở Osaka. | N5, gia đình
+おばさん |  | cô, dì (nữ) | おばさんにお菓子をもらいました。 | Tôi được cô cho bánh kẹo. | N5, gia đình
+奥さん | おくさん | vợ (người khác) | 奥さんはお元気ですか。 | Vợ anh có khỏe không? | N5, gia đình
+先生 | せんせい | giáo viên, thầy cô, bác sĩ | 山田先生は英語の先生です。 | Thầy Yamada là giáo viên tiếng Anh. | N5, người
+学生 | がくせい | sinh viên | 私は大学の学生です。 | Tôi là sinh viên đại học. | N5, người
+生徒 | せいと | học sinh | この学校の生徒は五百人です。 | Trường này có 500 học sinh. | N5, người
+留学生 | りゅうがくせい | du học sinh | 私はベトナムの留学生です。 | Tôi là du học sinh Việt Nam. | N5, người
+医者 | いしゃ | bác sĩ | 兄は医者です。 | Anh trai tôi là bác sĩ. | N5, người
+会社員 | かいしゃいん | nhân viên công ty | 父は会社員です。 | Bố tôi là nhân viên công ty. | N5, người
+警官 | けいかん | cảnh sát | 交番に警官がいます。 | Ở đồn có cảnh sát. | N5, người
+# ---------- Cơ thể
+体 | からだ | cơ thể | 体に気をつけてください。 | Hãy giữ gìn sức khỏe. | N5, cơ thể
+頭 | あたま | đầu | 頭が痛いです。 | Tôi đau đầu. | N5, cơ thể
+顔 | かお | mặt | 毎朝顔を洗います。 | Sáng nào tôi cũng rửa mặt. | N5, cơ thể
+目 | め | mắt | 妹は目が大きいです。 | Em gái tôi mắt to. | N5, cơ thể
+耳 | みみ | tai | うさぎは耳が長いです。 | Con thỏ tai dài. | N5, cơ thể
+鼻 | はな | mũi | 象は鼻が長いです。 | Con voi vòi dài. | N5, cơ thể
+口 | くち | miệng | 口を大きく開けてください。 | Hãy há miệng to ra. | N5, cơ thể
+歯 | は | răng | 寝る前に歯をみがきます。 | Trước khi ngủ tôi đánh răng. | N5, cơ thể
+手 | て | tay | 食べる前に手を洗います。 | Trước khi ăn tôi rửa tay. | N5, cơ thể
+足 | あし | chân | 足が痛いです。 | Chân tôi đau. | N5, cơ thể
+おなか |  | bụng | おなかがすきました。 | Tôi đói bụng rồi. | N5, cơ thể
+背 | せ | chiều cao, lưng | 兄は背が高いです。 | Anh trai tôi cao. | N5, cơ thể
+声 | こえ | giọng nói, tiếng | 大きい声で話してください。 | Hãy nói to lên. | N5, cơ thể
+病気 | びょうき | bệnh | 病気で会社を休みました。 | Tôi nghỉ làm vì bị bệnh. | N5, sức khỏe
+薬 | くすり | thuốc | 一日三回薬を飲みます。 | Uống thuốc ngày ba lần. | N5, sức khỏe
+風邪 | かぜ | cảm cúm | 風邪をひきました。 | Tôi bị cảm rồi. | N5, sức khỏe
+# ---------- Thời gian
+今 | いま | bây giờ | 今、何時ですか。 | Bây giờ là mấy giờ? | N5, thời gian
+今日 | きょう | hôm nay | 今日は月曜日です。 | Hôm nay là thứ Hai. | N5, thời gian
+明日 | あした | ngày mai | 明日、また来ます。 | Ngày mai tôi lại đến. | N5, thời gian
+昨日 | きのう | hôm qua | 昨日は雨でした。 | Hôm qua trời mưa. | N5, thời gian
+おととい |  | hôm kia | おとといは休みでした。 | Hôm kia là ngày nghỉ. | N5, thời gian
+あさって |  | ngày kia | あさって国へ帰ります。 | Ngày kia tôi về nước. | N5, thời gian
+今朝 | けさ | sáng nay | 今朝、パンを食べました。 | Sáng nay tôi đã ăn bánh mì. | N5, thời gian
+今晩 | こんばん | tối nay | 今晩、映画を見ませんか。 | Tối nay xem phim không? | N5, thời gian
+朝 | あさ | buổi sáng | 朝、コーヒーを飲みます。 | Buổi sáng tôi uống cà phê. | N5, thời gian
+昼 | ひる | buổi trưa, ban ngày | 昼は会社の近くで食べます。 | Buổi trưa tôi ăn gần công ty. | N5, thời gian
+夕方 | ゆうがた | chiều tối | 夕方から雨が降ります。 | Từ chiều tối trời sẽ mưa. | N5, thời gian
+晩 | ばん | buổi tối | 毎晩、日本語を勉強します。 | Tối nào tôi cũng học tiếng Nhật. | N5, thời gian
+夜 | よる | ban đêm | 夜は静かです。 | Ban đêm yên tĩnh. | N5, thời gian
+午前 | ごぜん | buổi sáng (a.m.) | 午前十時に会いましょう。 | Gặp nhau lúc 10 giờ sáng nhé. | N5, thời gian
+午後 | ごご | buổi chiều (p.m.) | 午後三時に会議があります。 | 3 giờ chiều có cuộc họp. | N5, thời gian
+毎日 | まいにち | mỗi ngày | 毎日、漢字を練習します。 | Mỗi ngày tôi luyện chữ Hán. | N5, thời gian
+毎朝 | まいあさ | mỗi sáng | 毎朝、六時に起きます。 | Mỗi sáng tôi dậy lúc 6 giờ. | N5, thời gian
+毎晩 | まいばん | mỗi tối | 毎晩、お風呂に入ります。 | Tối nào tôi cũng tắm bồn. | N5, thời gian
+毎週 | まいしゅう | mỗi tuần | 毎週、テニスをします。 | Tuần nào tôi cũng chơi tennis. | N5, thời gian
+毎月 | まいつき | mỗi tháng | 毎月、国に電話します。 | Tháng nào tôi cũng gọi về nước. | N5, thời gian
+毎年 | まいとし | mỗi năm | 毎年、日本へ行きます。 | Năm nào tôi cũng đi Nhật. | N5, thời gian
+今週 | こんしゅう | tuần này | 今週は忙しいです。 | Tuần này tôi bận. | N5, thời gian
+先週 | せんしゅう | tuần trước | 先週、京都へ行きました。 | Tuần trước tôi đã đi Kyoto. | N5, thời gian
+来週 | らいしゅう | tuần sau | 来週、テストがあります。 | Tuần sau có bài kiểm tra. | N5, thời gian
+今月 | こんげつ | tháng này | 今月は休みが多いです。 | Tháng này có nhiều ngày nghỉ. | N5, thời gian
+先月 | せんげつ | tháng trước | 先月、引っ越しました。 | Tháng trước tôi đã chuyển nhà. | N5, thời gian
+来月 | らいげつ | tháng sau | 来月、結婚します。 | Tháng sau tôi kết hôn. | N5, thời gian
+今年 | ことし | năm nay | 今年は日本語能力試験を受けます。 | Năm nay tôi thi năng lực tiếng Nhật. | N5, thời gian
+去年 | きょねん | năm ngoái | 去年、日本へ来ました。 | Năm ngoái tôi đã đến Nhật. | N5, thời gian
+来年 | らいねん | năm sau | 来年、大学を卒業します。 | Năm sau tôi tốt nghiệp đại học. | N5, thời gian
+時間 | じかん | thời gian; tiếng đồng hồ | 時間がありません。 | Tôi không có thời gian. | N5, thời gian
+時 | とき | khi, lúc | 子どもの時、よく川で泳ぎました。 | Hồi nhỏ tôi hay bơi ở sông. | N5, thời gian
+半 | はん | rưỡi | 七時半に家を出ます。 | 7 giờ rưỡi tôi ra khỏi nhà. | N5, thời gian
+週末 | しゅうまつ | cuối tuần | 週末は何をしますか。 | Cuối tuần bạn làm gì? | N5, thời gian
+休み | やすみ | ngày nghỉ, kỳ nghỉ | 明日は休みです。 | Ngày mai là ngày nghỉ. | N5, thời gian
+夏休み | なつやすみ | kỳ nghỉ hè | 夏休みに国へ帰ります。 | Kỳ nghỉ hè tôi về nước. | N5, thời gian
+誕生日 | たんじょうび | sinh nhật | 誕生日はいつですか。 | Sinh nhật bạn là khi nào? | N5, thời gian
+月曜日 | げつようび | thứ Hai | 月曜日は会議があります。 | Thứ Hai có cuộc họp. | N5, thời gian
+火曜日 | かようび | thứ Ba | 火曜日にジムへ行きます。 | Thứ Ba tôi đi tập gym. | N5, thời gian
+水曜日 | すいようび | thứ Tư | 水曜日は早く帰ります。 | Thứ Tư tôi về sớm. | N5, thời gian
+木曜日 | もくようび | thứ Năm | 木曜日に日本語の授業があります。 | Thứ Năm có giờ tiếng Nhật. | N5, thời gian
+金曜日 | きんようび | thứ Sáu | 金曜日の夜、飲みに行きます。 | Tối thứ Sáu tôi đi nhậu. | N5, thời gian
+土曜日 | どようび | thứ Bảy | 土曜日は休みです。 | Thứ Bảy là ngày nghỉ. | N5, thời gian
+日曜日 | にちようび | Chủ nhật | 日曜日は家にいます。 | Chủ nhật tôi ở nhà. | N5, thời gian
+一日 | ついたち | ngày mùng 1 | 四月一日に入社しました。 | Tôi vào công ty ngày 1 tháng 4. | N5, ngày tháng
+二日 | ふつか | ngày mùng 2; 2 ngày | 二日間休みました。 | Tôi đã nghỉ 2 ngày. | N5, ngày tháng
+三日 | みっか | ngày mùng 3; 3 ngày | 三日に会いましょう。 | Gặp nhau ngày 3 nhé. | N5, ngày tháng
+四日 | よっか | ngày mùng 4; 4 ngày | 四日から旅行します。 | Tôi đi du lịch từ ngày 4. | N5, ngày tháng
+五日 | いつか | ngày mùng 5; 5 ngày | 五月五日は子どもの日です。 | Ngày 5 tháng 5 là ngày Thiếu nhi. | N5, ngày tháng
+六日 | むいか | ngày mùng 6; 6 ngày | 六日に試験があります。 | Ngày 6 có kỳ thi. | N5, ngày tháng
+七日 | なのか | ngày mùng 7; 7 ngày | 七日に帰ります。 | Ngày 7 tôi về. | N5, ngày tháng
+八日 | ようか | ngày mùng 8; 8 ngày | 八日は父の誕生日です。 | Ngày 8 là sinh nhật bố. | N5, ngày tháng
+九日 | ここのか | ngày mùng 9; 9 ngày | 九日に引っ越します。 | Ngày 9 tôi chuyển nhà. | N5, ngày tháng
+十日 | とおか | ngày mùng 10; 10 ngày | 十日に給料をもらいます。 | Ngày 10 tôi nhận lương. | N5, ngày tháng
+二十日 | はつか | ngày 20; 20 ngày | 二十日は休みです。 | Ngày 20 là ngày nghỉ. | N5, ngày tháng
+何日 | なんにち | ngày mấy; mấy ngày | 今日は何日ですか。 | Hôm nay là ngày mấy? | N5, ngày tháng
+何曜日 | なんようび | thứ mấy | 今日は何曜日ですか。 | Hôm nay là thứ mấy? | N5, ngày tháng
+# ---------- Số đếm
+一つ | ひとつ | một cái | りんごを一つください。 | Cho tôi một quả táo. | N5, số đếm
+二つ | ふたつ | hai cái | ケーキを二つ買いました。 | Tôi đã mua hai cái bánh. | N5, số đếm
+三つ | みっつ | ba cái | 卵を三つ使います。 | Dùng ba quả trứng. | N5, số đếm
+四つ | よっつ | bốn cái | いすが四つあります。 | Có bốn cái ghế. | N5, số đếm
+五つ | いつつ | năm cái | みかんを五つ食べました。 | Tôi đã ăn năm quả quýt. | N5, số đếm
+六つ | むっつ | sáu cái | 箱が六つあります。 | Có sáu cái hộp. | N5, số đếm
+七つ | ななつ | bảy cái | 七つの色があります。 | Có bảy màu. | N5, số đếm
+八つ | やっつ | tám cái | お皿を八つ並べてください。 | Hãy xếp tám cái đĩa. | N5, số đếm
+九つ | ここのつ | chín cái | 九つ目の駅で降ります。 | Tôi xuống ở ga thứ chín. | N5, số đếm
+十 | とお | mười cái; mười tuổi | 息子は十になりました。 | Con trai tôi đã lên mười. | N5, số đếm
+いくつ |  | mấy cái; mấy tuổi | 箱はいくつありますか。 | Có mấy cái hộp? | N5, số đếm
+一人 | ひとり | một người | 一人で旅行しました。 | Tôi đã đi du lịch một mình. | N5, số đếm
+二人 | ふたり | hai người | 二人で行きましょう。 | Hai chúng ta cùng đi nhé. | N5, số đếm
+何人 | なんにん | mấy người | クラスに学生が何人いますか。 | Lớp có bao nhiêu sinh viên? | N5, số đếm
+何歳 | なんさい | mấy tuổi | お子さんは何歳ですか。 | Con bạn mấy tuổi? | N5, số đếm
+百 | ひゃく | trăm | このペンは百円です。 | Cây bút này 100 yên. | N5, số đếm
+千 | せん | nghìn | 千円札を持っています。 | Tôi có tờ 1000 yên. | N5, số đếm
+万 | まん | mười nghìn | この時計は三万円です。 | Đồng hồ này 30.000 yên. | N5, số đếm
+円 | えん | yên (tiền Nhật) | 全部で五百円です。 | Tất cả là 500 yên. | N5, số đếm
+いくら |  | bao nhiêu tiền | このかばんはいくらですか。 | Cái cặp này bao nhiêu tiền? | N5, số đếm
+番 | ばん | số (thứ tự) | 三番のバスに乗ってください。 | Hãy lên xe buýt số 3. | N5, số đếm
+# ---------- Ăn uống
+ごはん |  | cơm; bữa ăn | ごはんを食べましょう。 | Ăn cơm thôi. | N5, ăn uống
+朝ごはん | あさごはん | bữa sáng | 朝ごはんを食べましたか。 | Bạn ăn sáng chưa? | N5, ăn uống
+昼ごはん | ひるごはん | bữa trưa | 昼ごはんは何を食べますか。 | Trưa nay ăn gì? | N5, ăn uống
+晩ごはん | ばんごはん | bữa tối | 晩ごはんは七時です。 | Bữa tối lúc 7 giờ. | N5, ăn uống
+食べ物 | たべもの | đồ ăn | どんな食べ物が好きですか。 | Bạn thích đồ ăn gì? | N5, ăn uống
+飲み物 | のみもの | đồ uống | 飲み物は何がいいですか。 | Bạn uống gì? | N5, ăn uống
+料理 | りょうり | món ăn; nấu ăn | 日本料理が好きです。 | Tôi thích món Nhật. | N5, ăn uống
+パン |  | bánh mì | 朝はパンを食べます。 | Buổi sáng tôi ăn bánh mì. | N5, ăn uống
+肉 | にく | thịt | 肉より魚が好きです。 | Tôi thích cá hơn thịt. | N5, ăn uống
+牛肉 | ぎゅうにく | thịt bò | 牛肉は高いです。 | Thịt bò đắt. | N5, ăn uống
+豚肉 | ぶたにく | thịt lợn | 豚肉を二百グラムください。 | Cho tôi 200 gam thịt lợn. | N5, ăn uống
+鶏肉 | とりにく | thịt gà | 鶏肉のカレーを作ります。 | Tôi nấu cà ri gà. | N5, ăn uống
+魚 | さかな | cá | この魚はおいしいです。 | Con cá này ngon. | N5, ăn uống
+野菜 | やさい | rau | 毎日野菜を食べます。 | Mỗi ngày tôi ăn rau. | N5, ăn uống
+果物 | くだもの | trái cây | 果物の中でりんごがいちばん好きです。 | Trong các loại trái cây tôi thích táo nhất. | N5, ăn uống
+りんご |  | táo | りんごを三つ買いました。 | Tôi mua ba quả táo. | N5, ăn uống
+みかん |  | quýt | 冬はみかんがおいしいです。 | Mùa đông quýt ngon. | N5, ăn uống
+バナナ |  | chuối | バナナは一本五十円です。 | Chuối 50 yên một quả. | N5, ăn uống
+卵 | たまご | trứng | 卵を二つ使います。 | Dùng hai quả trứng. | N5, ăn uống
+牛乳 | ぎゅうにゅう | sữa bò | 毎朝牛乳を飲みます。 | Mỗi sáng tôi uống sữa. | N5, ăn uống
+お茶 | おちゃ | trà | お茶をどうぞ。 | Mời anh dùng trà. | N5, ăn uống
+紅茶 | こうちゃ | hồng trà | 紅茶に砂糖を入れますか。 | Bạn có cho đường vào trà không? | N5, ăn uống
+お酒 | おさけ | rượu | 私はお酒を飲みません。 | Tôi không uống rượu. | N5, ăn uống
+ビール |  | bia | 冷たいビールが飲みたいです。 | Tôi muốn uống bia lạnh. | N5, ăn uống
+ジュース |  | nước hoa quả | オレンジジュースをください。 | Cho tôi nước cam. | N5, ăn uống
+お菓子 | おかし | bánh kẹo | 子どもはお菓子が好きです。 | Trẻ con thích bánh kẹo. | N5, ăn uống
+ケーキ |  | bánh ngọt | 誕生日にケーキを食べました。 | Sinh nhật tôi đã ăn bánh kem. | N5, ăn uống
+カレー |  | cà ri | 今晩はカレーです。 | Tối nay ăn cà ri. | N5, ăn uống
+お弁当 | おべんとう | cơm hộp | 毎日お弁当を作ります。 | Ngày nào tôi cũng làm cơm hộp. | N5, ăn uống
+塩 | しお | muối | 塩を少し入れてください。 | Cho một chút muối vào. | N5, ăn uống
+砂糖 | さとう | đường | コーヒーに砂糖を入れません。 | Tôi không cho đường vào cà phê. | N5, ăn uống
+しょうゆ |  | xì dầu | 刺身にしょうゆをつけます。 | Chấm sashimi với xì dầu. | N5, ăn uống
+はし |  | đũa | はしで食べます。 | Ăn bằng đũa. | N5, ăn uống
+スプーン |  | thìa | スプーンをください。 | Cho tôi cái thìa. | N5, ăn uống
+フォーク |  | dĩa | フォークで食べてもいいですか。 | Ăn bằng dĩa được không? | N5, ăn uống
+ナイフ |  | dao | ナイフで肉を切ります。 | Cắt thịt bằng dao. | N5, ăn uống
+皿 | さら | đĩa | お皿を洗います。 | Tôi rửa đĩa. | N5, ăn uống
+コップ |  | cốc | コップに水を入れます。 | Rót nước vào cốc. | N5, ăn uống
+茶碗 | ちゃわん | bát cơm | 茶碗にごはんを入れます。 | Xới cơm vào bát. | N5, ăn uống
+レストラン |  | nhà hàng | 駅の前にレストランがあります。 | Trước ga có nhà hàng. | N5, ăn uống
+食堂 | しょくどう | nhà ăn | 会社の食堂は安いです。 | Nhà ăn công ty rẻ. | N5, ăn uống
+喫茶店 | きっさてん | quán cà phê | 喫茶店で友だちを待ちます。 | Tôi đợi bạn ở quán cà phê. | N5, ăn uống
+おなかがすく |  | đói bụng | おなかがすきました。何か食べましょう。 | Đói bụng rồi. Ăn gì đi. | N5, ăn uống
+# ---------- Nhà cửa, đồ vật
+家 | いえ | nhà | 私の家は駅から近いです。 | Nhà tôi gần ga. | N5, nhà cửa
+うち |  | nhà (của mình) | うちに遊びに来てください。 | Hãy đến nhà tôi chơi. | N5, nhà cửa
+部屋 | へや | phòng | 私の部屋は狭いです。 | Phòng tôi chật. | N5, nhà cửa
+台所 | だいどころ | bếp | 母は台所にいます。 | Mẹ ở trong bếp. | N5, nhà cửa
+玄関 | げんかん | lối vào nhà, sảnh | 玄関で靴を脱ぎます。 | Cởi giày ở lối vào. | N5, nhà cửa
+お風呂 | おふろ | bồn tắm | 毎晩お風呂に入ります。 | Tối nào tôi cũng tắm bồn. | N5, nhà cửa
+シャワー |  | vòi sen | 朝シャワーを浴びます。 | Sáng tôi tắm vòi sen. | N5, nhà cửa
+トイレ |  | nhà vệ sinh | トイレはどこですか。 | Nhà vệ sinh ở đâu? | N5, nhà cửa
+お手洗い | おてあらい | nhà vệ sinh (lịch sự) | お手洗いはあちらです。 | Nhà vệ sinh ở đằng kia ạ. | N5, nhà cửa
+庭 | にわ | vườn | 庭に花が咲いています。 | Trong vườn hoa đang nở. | N5, nhà cửa
+窓 | まど | cửa sổ | 窓を開けてもいいですか。 | Tôi mở cửa sổ được không? | N5, nhà cửa
+ドア |  | cửa | ドアを閉めてください。 | Hãy đóng cửa lại. | N5, nhà cửa
+階段 | かいだん | cầu thang | 階段で三階へ行きます。 | Đi cầu thang lên tầng 3. | N5, nhà cửa
+エレベーター |  | thang máy | エレベーターで上に行きます。 | Đi thang máy lên trên. | N5, nhà cửa
+机 | つくえ | bàn học, bàn làm việc | 机の上に本があります。 | Trên bàn có sách. | N5, đồ vật
+いす |  | ghế | いすに座ってください。 | Hãy ngồi xuống ghế. | N5, đồ vật
+テーブル |  | bàn | テーブルの上にお皿を並べます。 | Xếp đĩa lên bàn. | N5, đồ vật
+ベッド |  | giường | ベッドで寝ます。 | Tôi ngủ trên giường. | N5, đồ vật
+本棚 | ほんだな | giá sách | 本棚に辞書があります。 | Trên giá sách có từ điển. | N5, đồ vật
+冷蔵庫 | れいぞうこ | tủ lạnh | 冷蔵庫に牛乳があります。 | Trong tủ lạnh có sữa. | N5, đồ vật
+テレビ |  | ti vi | 夜テレビを見ます。 | Buổi tối tôi xem TV. | N5, đồ vật
+ラジオ |  | radio | 車でラジオを聞きます。 | Tôi nghe radio trên xe. | N5, đồ vật
+電話 | でんわ | điện thoại | 母に電話をかけます。 | Tôi gọi điện cho mẹ. | N5, đồ vật
+パソコン |  | máy tính cá nhân | 毎日パソコンを使います。 | Ngày nào tôi cũng dùng máy tính. | N5, đồ vật
+カメラ |  | máy ảnh | このカメラは高いです。 | Máy ảnh này đắt. | N5, đồ vật
+時計 | とけい | đồng hồ | この時計は父にもらいました。 | Đồng hồ này bố cho tôi. | N5, đồ vật
+電気 | でんき | điện; đèn | 部屋の電気を消してください。 | Hãy tắt đèn phòng. | N5, đồ vật
+鍵 | かぎ | chìa khóa | 鍵をかけましたか。 | Bạn đã khóa cửa chưa? | N5, đồ vật
+傘 | かさ | ô, dù | 雨ですから、傘を持っていきます。 | Vì trời mưa nên tôi mang ô. | N5, đồ vật
+かばん |  | cặp, túi | かばんの中に財布があります。 | Trong cặp có ví. | N5, đồ vật
+財布 | さいふ | ví | 財布を忘れました。 | Tôi quên ví rồi. | N5, đồ vật
+箱 | はこ | hộp | 箱の中に何がありますか。 | Trong hộp có gì? | N5, đồ vật
+本 | ほん | sách | 毎晩本を読みます。 | Tối nào tôi cũng đọc sách. | N5, đồ vật
+雑誌 | ざっし | tạp chí | 電車で雑誌を読みます。 | Tôi đọc tạp chí trên tàu. | N5, đồ vật
+新聞 | しんぶん | báo | 父は毎朝新聞を読みます。 | Sáng nào bố cũng đọc báo. | N5, đồ vật
+辞書 | じしょ | từ điển | 辞書で意味を調べます。 | Tra nghĩa bằng từ điển. | N5, đồ vật
+ノート |  | vở | ノートに漢字を書きます。 | Viết chữ Hán vào vở. | N5, đồ vật
+鉛筆 | えんぴつ | bút chì | 鉛筆で書いてください。 | Hãy viết bằng bút chì. | N5, đồ vật
+ペン |  | bút | ペンを貸してください。 | Cho tôi mượn cái bút. | N5, đồ vật
+ボールペン |  | bút bi | 赤いボールペンはありますか。 | Có bút bi đỏ không? | N5, đồ vật
+紙 | かみ | giấy | 紙に名前を書いてください。 | Hãy viết tên lên giấy. | N5, đồ vật
+手紙 | てがみ | thư | 友だちに手紙を書きます。 | Tôi viết thư cho bạn. | N5, đồ vật
+切手 | きって | tem | 郵便局で切手を買います。 | Tôi mua tem ở bưu điện. | N5, đồ vật
+はがき |  | bưu thiếp | 国の家族にはがきを出しました。 | Tôi đã gửi bưu thiếp cho gia đình. | N5, đồ vật
+封筒 | ふうとう | phong bì | 封筒に切手をはります。 | Dán tem lên phong bì. | N5, đồ vật
+写真 | しゃしん | ảnh | 家族の写真を見せてください。 | Cho tôi xem ảnh gia đình bạn. | N5, đồ vật
+地図 | ちず | bản đồ | 地図を書いてください。 | Hãy vẽ bản đồ giúp tôi. | N5, đồ vật
+荷物 | にもつ | hành lý | 荷物が重いです。 | Hành lý nặng. | N5, đồ vật
+お金 | おかね | tiền | お金がありません。 | Tôi không có tiền. | N5, đồ vật
+物 | もの | đồ vật, thứ | これは日本の物です。 | Đây là đồ của Nhật. | N5, đồ vật
+# ---------- Quần áo
+服 | ふく | quần áo | 新しい服を買いました。 | Tôi đã mua quần áo mới. | N5, quần áo
+洋服 | ようふく | quần áo (kiểu Tây) | デパートで洋服を買います。 | Tôi mua quần áo ở bách hóa. | N5, quần áo
+シャツ |  | áo sơ mi | 白いシャツを着ています。 | Tôi đang mặc áo sơ mi trắng. | N5, quần áo
+セーター |  | áo len | 寒いですから、セーターを着ます。 | Vì lạnh nên tôi mặc áo len. | N5, quần áo
+コート |  | áo khoác | 冬はコートが必要です。 | Mùa đông cần áo khoác. | N5, quần áo
+上着 | うわぎ | áo khoác ngoài | 上着を脱いでください。 | Hãy cởi áo khoác ra. | N5, quần áo
+ズボン |  | quần dài | 黒いズボンをはきます。 | Tôi mặc quần đen. | N5, quần áo
+スカート |  | váy | 姉は長いスカートが好きです。 | Chị tôi thích váy dài. | N5, quần áo
+靴 | くつ | giày | 玄関で靴を脱ぎます。 | Cởi giày ở lối vào. | N5, quần áo
+靴下 | くつした | tất | 靴下をはいてください。 | Hãy đi tất vào. | N5, quần áo
+帽子 | ぼうし | mũ | 帽子をかぶって出かけます。 | Đội mũ rồi ra ngoài. | N5, quần áo
+眼鏡 | めがね | kính | 眼鏡をかけている人が田中さんです。 | Người đeo kính là anh Tanaka. | N5, quần áo
+ネクタイ |  | cà vạt | 会社にネクタイをして行きます。 | Tôi thắt cà vạt đi làm. | N5, quần áo
+ポケット |  | túi (quần áo) | ポケットに鍵があります。 | Trong túi có chìa khóa. | N5, quần áo
+# ---------- Địa điểm
+学校 | がっこう | trường học | 学校は八時からです。 | Trường bắt đầu từ 8 giờ. | N5, địa điểm
+大学 | だいがく | đại học | 兄は東京の大学で勉強しています。 | Anh tôi học đại học ở Tokyo. | N5, địa điểm
+教室 | きょうしつ | lớp học (phòng) | 教室に学生が十人います。 | Trong lớp có 10 sinh viên. | N5, địa điểm
+図書館 | としょかん | thư viện | 図書館で本を借ります。 | Tôi mượn sách ở thư viện. | N5, địa điểm
+会社 | かいしゃ | công ty | 会社は九時からです。 | Công ty làm từ 9 giờ. | N5, địa điểm
+銀行 | ぎんこう | ngân hàng | 銀行でお金を下ろします。 | Tôi rút tiền ở ngân hàng. | N5, địa điểm
+郵便局 | ゆうびんきょく | bưu điện | 郵便局は駅の隣です。 | Bưu điện ở cạnh ga. | N5, địa điểm
+病院 | びょういん | bệnh viện | 病院へ行きました。 | Tôi đã đi bệnh viện. | N5, địa điểm
+駅 | えき | ga tàu | 駅まで歩いて十分です。 | Đi bộ đến ga mất 10 phút. | N5, địa điểm
+公園 | こうえん | công viên | 公園を散歩します。 | Tôi đi dạo trong công viên. | N5, địa điểm
+店 | みせ | cửa hàng, quán | この店は安いです。 | Quán này rẻ. | N5, địa điểm
+本屋 | ほんや | hiệu sách | 本屋で辞書を買いました。 | Tôi đã mua từ điển ở hiệu sách. | N5, địa điểm
+八百屋 | やおや | cửa hàng rau quả | 八百屋で野菜を買います。 | Tôi mua rau ở hàng rau. | N5, địa điểm
+花屋 | はなや | cửa hàng hoa | 花屋で花を買いました。 | Tôi mua hoa ở hàng hoa. | N5, địa điểm
+デパート |  | trung tâm thương mại | デパートは十時からです。 | Bách hóa mở từ 10 giờ. | N5, địa điểm
+スーパー |  | siêu thị | スーパーで肉を買います。 | Tôi mua thịt ở siêu thị. | N5, địa điểm
+ホテル |  | khách sạn | 駅の近くのホテルに泊まります。 | Tôi ở khách sạn gần ga. | N5, địa điểm
+映画館 | えいがかん | rạp chiếu phim | 映画館で映画を見ます。 | Xem phim ở rạp. | N5, địa điểm
+交番 | こうばん | đồn cảnh sát | 道が分からない時は交番で聞きます。 | Không biết đường thì hỏi đồn cảnh sát. | N5, địa điểm
+大使館 | たいしかん | đại sứ quán | ベトナム大使館はどこですか。 | Đại sứ quán Việt Nam ở đâu? | N5, địa điểm
+建物 | たてもの | tòa nhà | あの高い建物は何ですか。 | Tòa nhà cao kia là gì? | N5, địa điểm
+国 | くに | đất nước; quê nhà | お国はどちらですか。 | Bạn đến từ nước nào? | N5, địa điểm
+外国 | がいこく | nước ngoài | 外国へ行ったことがありますか。 | Bạn đã từng đi nước ngoài chưa? | N5, địa điểm
+外国人 | がいこくじん | người nước ngoài | この町は外国人が多いです。 | Thị trấn này có nhiều người nước ngoài. | N5, địa điểm
+町 | まち | thị trấn, phố | 私の町は小さいです。 | Thị trấn của tôi nhỏ. | N5, địa điểm
+道 | みち | đường | この道をまっすぐ行ってください。 | Hãy đi thẳng con đường này. | N5, địa điểm
+橋 | はし | cây cầu | 橋を渡ります。 | Tôi đi qua cầu. | N5, địa điểm
+所 | ところ | nơi, chỗ | 静かな所に住みたいです。 | Tôi muốn sống ở nơi yên tĩnh. | N5, địa điểm
+入口 | いりぐち | lối vào | 入口はあちらです。 | Lối vào ở đằng kia. | N5, địa điểm
+出口 | でぐち | lối ra | 東口の出口で会いましょう。 | Gặp nhau ở cửa ra phía đông nhé. | N5, địa điểm
+プール |  | bể bơi | 夏はプールで泳ぎます。 | Mùa hè tôi bơi ở bể bơi. | N5, địa điểm
+# ---------- Vị trí, phương hướng
+上 | うえ | trên | 机の上に本があります。 | Trên bàn có sách. | N5, vị trí
+下 | した | dưới | いすの下に猫がいます。 | Dưới ghế có con mèo. | N5, vị trí
+前 | まえ | trước | 駅の前で会いましょう。 | Gặp nhau trước ga nhé. | N5, vị trí
+後ろ | うしろ | sau, đằng sau | 家の後ろに山があります。 | Sau nhà có núi. | N5, vị trí
+中 | なか | trong | かばんの中に本があります。 | Trong cặp có sách. | N5, vị trí
+外 | そと | ngoài | 外は寒いです。 | Bên ngoài lạnh. | N5, vị trí
+右 | みぎ | bên phải | 銀行は右にあります。 | Ngân hàng ở bên phải. | N5, vị trí
+左 | ひだり | bên trái | 次の角を左に曲がってください。 | Hãy rẽ trái ở góc tiếp theo. | N5, vị trí
+隣 | となり | bên cạnh | 隣の部屋はうるさいです。 | Phòng bên cạnh ồn. | N5, vị trí
+近く | ちかく | gần, chỗ gần | 家の近くにスーパーがあります。 | Gần nhà có siêu thị. | N5, vị trí
+間 | あいだ | giữa | 銀行と本屋の間に花屋があります。 | Giữa ngân hàng và hiệu sách có hàng hoa. | N5, vị trí
+横 | よこ | bên cạnh, chiều ngang | テレビの横に時計があります。 | Bên cạnh TV có đồng hồ. | N5, vị trí
+そば |  | bên cạnh, gần | 駅のそばに住んでいます。 | Tôi sống gần ga. | N5, vị trí
+向こう | むこう | phía bên kia | 川の向こうに公園があります。 | Bên kia sông có công viên. | N5, vị trí
+東 | ひがし | phía đông | 太陽は東から出ます。 | Mặt trời mọc ở đằng đông. | N5, vị trí
+西 | にし | phía tây | 西の空が赤いです。 | Bầu trời phía tây đỏ rực. | N5, vị trí
+南 | みなみ | phía nam | ホーチミン市はベトナムの南にあります。 | TP. Hồ Chí Minh ở miền nam Việt Nam. | N5, vị trí
+北 | きた | phía bắc | ハノイは北にあります。 | Hà Nội ở phía bắc. | N5, vị trí
+角 | かど | góc (đường) | あの角を右に曲がります。 | Rẽ phải ở góc đằng kia. | N5, vị trí
+# ---------- Giao thông
+車 | くるま | xe ô tô | 車で会社へ行きます。 | Tôi đi làm bằng ô tô. | N5, giao thông
+自動車 | じどうしゃ | xe ô tô | 日本の自動車は有名です。 | Ô tô Nhật nổi tiếng. | N5, giao thông
+自転車 | じてんしゃ | xe đạp | 自転車で学校へ行きます。 | Tôi đi học bằng xe đạp. | N5, giao thông
+バス |  | xe buýt | バスで駅まで行きます。 | Tôi đi xe buýt đến ga. | N5, giao thông
+タクシー |  | taxi | タクシーで帰りましょう。 | Về bằng taxi đi. | N5, giao thông
+電車 | でんしゃ | tàu điện | 電車で会社へ行きます。 | Tôi đi làm bằng tàu điện. | N5, giao thông
+地下鉄 | ちかてつ | tàu điện ngầm | 地下鉄は速くて便利です。 | Tàu điện ngầm nhanh và tiện. | N5, giao thông
+飛行機 | ひこうき | máy bay | 飛行機で日本へ行きます。 | Tôi đi Nhật bằng máy bay. | N5, giao thông
+船 | ふね | thuyền, tàu thủy | 船で島へ行きました。 | Tôi đi thuyền ra đảo. | N5, giao thông
+切符 | きっぷ | vé | 駅で切符を買います。 | Mua vé ở ga. | N5, giao thông
+# ---------- Thiên nhiên, thời tiết
+天気 | てんき | thời tiết | 今日はいい天気ですね。 | Hôm nay trời đẹp nhỉ. | N5, thời tiết
+雨 | あめ | mưa | 雨が降っています。 | Trời đang mưa. | N5, thời tiết
+雪 | ゆき | tuyết | 北海道は雪が多いです。 | Hokkaido nhiều tuyết. | N5, thời tiết
+風 | かぜ | gió | 今日は風が強いです。 | Hôm nay gió mạnh. | N5, thời tiết
+晴れ | はれ | trời nắng | 明日は晴れでしょう。 | Mai chắc trời nắng. | N5, thời tiết
+曇り | くもり | trời nhiều mây | 今日は一日曇りです。 | Hôm nay cả ngày nhiều mây. | N5, thời tiết
+空 | そら | bầu trời | 空が青いです。 | Bầu trời xanh. | N5, thiên nhiên
+山 | やま | núi | 富士山は日本でいちばん高い山です。 | Núi Phú Sĩ là núi cao nhất Nhật Bản. | N5, thiên nhiên
+川 | かわ | sông | この川はきれいです。 | Con sông này sạch. | N5, thiên nhiên
+海 | うみ | biển | 夏、海で泳ぎました。 | Mùa hè tôi đã bơi ở biển. | N5, thiên nhiên
+池 | いけ | ao | 池に魚がいます。 | Trong ao có cá. | N5, thiên nhiên
+木 | き | cây | 庭に大きい木があります。 | Trong vườn có cây to. | N5, thiên nhiên
+花 | はな | hoa | 桜の花がきれいです。 | Hoa anh đào đẹp. | N5, thiên nhiên
+春 | はる | mùa xuân | 春は暖かいです。 | Mùa xuân ấm áp. | N5, thiên nhiên
+夏 | なつ | mùa hè | 夏は暑いです。 | Mùa hè nóng. | N5, thiên nhiên
+秋 | あき | mùa thu | 秋は涼しいです。 | Mùa thu mát mẻ. | N5, thiên nhiên
+冬 | ふゆ | mùa đông | 冬は寒いです。 | Mùa đông lạnh. | N5, thiên nhiên
+動物 | どうぶつ | động vật | どんな動物が好きですか。 | Bạn thích con vật nào? | N5, thiên nhiên
+犬 | いぬ | chó | 犬と散歩します。 | Tôi đi dạo với con chó. | N5, thiên nhiên
+猫 | ねこ | mèo | 猫が寝ています。 | Con mèo đang ngủ. | N5, thiên nhiên
+鳥 | とり | chim | 木の上に鳥がいます。 | Trên cây có con chim. | N5, thiên nhiên
+# ---------- Học tập, công việc
+勉強 | べんきょう | việc học | 日本語の勉強は楽しいです。 | Học tiếng Nhật rất vui. | N5, học tập
+宿題 | しゅくだい | bài tập về nhà | 宿題を忘れました。 | Tôi quên bài tập về nhà. | N5, học tập
+テスト |  | bài kiểm tra | 明日、漢字のテストがあります。 | Ngày mai có bài kiểm tra chữ Hán. | N5, học tập
+問題 | もんだい | câu hỏi, vấn đề | この問題は難しいです。 | Câu này khó. | N5, học tập
+質問 | しつもん | câu hỏi | 質問がありますか。 | Có câu hỏi nào không? | N5, học tập
+答え | こたえ | câu trả lời, đáp án | 答えをノートに書いてください。 | Hãy viết câu trả lời vào vở. | N5, học tập
+練習 | れんしゅう | luyện tập | 毎日、会話の練習をします。 | Mỗi ngày tôi luyện hội thoại. | N5, học tập
+言葉 | ことば | từ ngữ | この言葉の意味が分かりません。 | Tôi không hiểu nghĩa từ này. | N5, học tập
+意味 | いみ | ý nghĩa | この漢字の意味は何ですか。 | Chữ Hán này nghĩa là gì? | N5, học tập
+漢字 | かんじ | chữ Hán | 漢字を百覚えました。 | Tôi đã nhớ được 100 chữ Hán. | N5, học tập
+ひらがな |  | chữ Hiragana | 名前をひらがなで書いてください。 | Hãy viết tên bằng Hiragana. | N5, học tập
+カタカナ |  | chữ Katakana | 外国の言葉はカタカナで書きます。 | Từ nước ngoài viết bằng Katakana. | N5, học tập
+日本語 | にほんご | tiếng Nhật | 日本語を勉強しています。 | Tôi đang học tiếng Nhật. | N5, học tập
+英語 | えいご | tiếng Anh | 英語が少し話せます。 | Tôi nói được một chút tiếng Anh. | N5, học tập
+文章 | ぶんしょう | đoạn văn | この文章を読んでください。 | Hãy đọc đoạn văn này. | N5, học tập
+作文 | さくぶん | bài văn | 日本語で作文を書きました。 | Tôi đã viết bài văn bằng tiếng Nhật. | N5, học tập
+名前 | なまえ | tên | ここに名前を書いてください。 | Hãy viết tên vào đây. | N5, học tập
+番号 | ばんごう | số | 電話番号を教えてください。 | Hãy cho tôi số điện thoại. | N5, học tập
+クラス |  | lớp | 私のクラスは学生が二十人です。 | Lớp tôi có 20 sinh viên. | N5, học tập
+ページ |  | trang | 教科書の十ページを開けてください。 | Hãy mở sách giáo khoa trang 10. | N5, học tập
+仕事 | しごと | công việc | 仕事は何時に終わりますか。 | Công việc kết thúc lúc mấy giờ? | N5, công việc
+会議 | かいぎ | cuộc họp | 午後、会議があります。 | Buổi chiều có cuộc họp. | N5, công việc
+# ---------- Sở thích, giải trí
+映画 | えいが | phim | 週末、映画を見に行きます。 | Cuối tuần tôi đi xem phim. | N5, sở thích
+音楽 | おんがく | âm nhạc | 音楽を聞くのが好きです。 | Tôi thích nghe nhạc. | N5, sở thích
+歌 | うた | bài hát | 日本の歌を歌いました。 | Tôi đã hát bài hát Nhật. | N5, sở thích
+絵 | え | tranh, bức vẽ | 妹は絵をかくのが上手です。 | Em gái tôi vẽ giỏi. | N5, sở thích
+スポーツ |  | thể thao | どんなスポーツが好きですか。 | Bạn thích môn thể thao nào? | N5, sở thích
+テニス |  | quần vợt | 日曜日にテニスをします。 | Chủ nhật tôi chơi tennis. | N5, sở thích
+ギター |  | đàn ghi-ta | 兄はギターを弾きます。 | Anh tôi chơi ghi-ta. | N5, sở thích
+ピアノ |  | đàn piano | ピアノを習っています。 | Tôi đang học piano. | N5, sở thích
+旅行 | りょこう | du lịch | 夏休みに旅行します。 | Kỳ nghỉ hè tôi đi du lịch. | N5, sở thích
+散歩 | さんぽ | đi dạo | 毎朝、公園を散歩します。 | Sáng nào tôi cũng đi dạo công viên. | N5, sở thích
+買い物 | かいもの | mua sắm | 駅前で買い物をします。 | Tôi mua sắm ở trước ga. | N5, sở thích
+パーティー |  | bữa tiệc | 金曜日にパーティーがあります。 | Thứ Sáu có tiệc. | N5, sở thích
+# ---------- Màu sắc
+色 | いろ | màu | どんな色が好きですか。 | Bạn thích màu gì? | N5, màu sắc
+赤い | あかい | đỏ | 赤い花が咲いています。 | Hoa đỏ đang nở. | N5, màu sắc
+青い | あおい | xanh dương | 空が青いです。 | Bầu trời xanh. | N5, màu sắc
+白い | しろい | trắng | 白いシャツを買いました。 | Tôi mua áo sơ mi trắng. | N5, màu sắc
+黒い | くろい | đen | 黒い猫がいます。 | Có con mèo đen. | N5, màu sắc
+黄色い | きいろい | vàng | 黄色いかばんはいくらですか。 | Cái túi màu vàng bao nhiêu tiền? | N5, màu sắc
+茶色 | ちゃいろ | màu nâu | 茶色の靴をはいています。 | Tôi đang đi giày nâu. | N5, màu sắc
+緑 | みどり | màu xanh lá | 公園は緑が多いです。 | Công viên nhiều cây xanh. | N5, màu sắc
+# ---------- Tính từ đuôi い
+大きい | おおきい | to, lớn | 大きい家に住みたいです。 | Tôi muốn sống trong căn nhà lớn. | N5, tính từ い
+小さい | ちいさい | nhỏ | この部屋は小さいです。 | Phòng này nhỏ. | N5, tính từ い
+新しい | あたらしい | mới | 新しい車を買いました。 | Tôi đã mua xe mới. | N5, tính từ い
+古い | ふるい | cũ | この建物は古いです。 | Tòa nhà này cũ. | N5, tính từ い
+いい |  | tốt, được | いい天気ですね。 | Trời đẹp nhỉ. | N5, tính từ い
+悪い | わるい | xấu, tệ | 天気が悪いです。 | Thời tiết xấu. | N5, tính từ い
+暑い | あつい | nóng (thời tiết) | 今日は暑いですね。 | Hôm nay nóng nhỉ. | N5, tính từ い
+寒い | さむい | lạnh (thời tiết) | 冬のハノイは寒いです。 | Hà Nội mùa đông lạnh. | N5, tính từ い
+熱い | あつい | nóng (đồ vật) | このスープは熱いです。 | Súp này nóng. | N5, tính từ い
+冷たい | つめたい | lạnh, buốt (đồ vật) | 冷たい水をください。 | Cho tôi nước lạnh. | N5, tính từ い
+涼しい | すずしい | mát mẻ | 秋は涼しいです。 | Mùa thu mát mẻ. | N5, tính từ い
+暖かい | あたたかい | ấm áp | 今日は暖かいです。 | Hôm nay trời ấm. | N5, tính từ い
+難しい | むずかしい | khó | 漢字は難しいです。 | Chữ Hán khó. | N5, tính từ い
+やさしい |  | dễ; hiền | この問題はやさしいです。 | Câu này dễ. | N5, tính từ い
+高い | たかい | cao; đắt | 東京の物は高いです。 | Đồ ở Tokyo đắt. | N5, tính từ い
+安い | やすい | rẻ | この店は安いです。 | Quán này rẻ. | N5, tính từ い
+低い | ひくい | thấp | 弟は背が低いです。 | Em trai tôi thấp. | N5, tính từ い
+おもしろい |  | thú vị, hay | この本はおもしろいです。 | Quyển sách này hay. | N5, tính từ い
+つまらない |  | chán | この映画はつまらないです。 | Bộ phim này chán. | N5, tính từ い
+おいしい |  | ngon | お母さんの料理はおいしいです。 | Món mẹ nấu ngon. | N5, tính từ い
+まずい |  | dở (đồ ăn) | この料理はまずいです。 | Món này dở. | N5, tính từ い
+忙しい | いそがしい | bận | 今週は忙しいです。 | Tuần này tôi bận. | N5, tính từ い
+楽しい | たのしい | vui | 旅行は楽しかったです。 | Chuyến du lịch rất vui. | N5, tính từ い
+明るい | あかるい | sáng sủa | この部屋は明るいです。 | Phòng này sáng sủa. | N5, tính từ い
+暗い | くらい | tối | 外はもう暗いです。 | Bên ngoài đã tối rồi. | N5, tính từ い
+近い | ちかい | gần | 学校は家から近いです。 | Trường gần nhà. | N5, tính từ い
+遠い | とおい | xa | 会社は遠いです。 | Công ty xa. | N5, tính từ い
+速い | はやい | nhanh | 新幹線は速いです。 | Tàu Shinkansen nhanh. | N5, tính từ い
+早い | はやい | sớm | 父は朝が早いです。 | Bố tôi dậy sớm. | N5, tính từ い
+遅い | おそい | chậm; muộn | もう遅いですから、帰ります。 | Muộn rồi nên tôi về đây. | N5, tính từ い
+多い | おおい | nhiều | この町は人が多いです。 | Thị trấn này đông người. | N5, tính từ い
+少ない | すくない | ít | 休みが少ないです。 | Ngày nghỉ ít. | N5, tính từ い
+長い | ながい | dài | 姉は髪が長いです。 | Chị tôi tóc dài. | N5, tính từ い
+短い | みじかい | ngắn | このズボンは短いです。 | Cái quần này ngắn. | N5, tính từ い
+重い | おもい | nặng | このかばんは重いです。 | Cái cặp này nặng. | N5, tính từ い
+軽い | かるい | nhẹ | このパソコンは軽いです。 | Máy tính này nhẹ. | N5, tính từ い
+広い | ひろい | rộng | 公園は広いです。 | Công viên rộng. | N5, tính từ い
+狭い | せまい | chật, hẹp | 私の部屋は狭いです。 | Phòng tôi chật. | N5, tính từ い
+強い | つよい | mạnh | 風が強いです。 | Gió mạnh. | N5, tính từ い
+弱い | よわい | yếu | 私はお酒に弱いです。 | Tôi uống rượu kém. | N5, tính từ い
+太い | ふとい | béo, to (sợi) | この木は太いです。 | Cái cây này to. | N5, tính từ い
+細い | ほそい | gầy, mảnh | 細い道を歩きました。 | Tôi đi trên con đường nhỏ. | N5, tính từ い
+若い | わかい | trẻ | 田中さんは若いです。 | Anh Tanaka còn trẻ. | N5, tính từ い
+痛い | いたい | đau | おなかが痛いです。 | Tôi đau bụng. | N5, tính từ い
+甘い | あまい | ngọt | このケーキは甘いです。 | Cái bánh này ngọt. | N5, tính từ い
+辛い | からい | cay | タイ料理は辛いです。 | Món Thái cay. | N5, tính từ い
+厚い | あつい | dày | この辞書は厚いです。 | Cuốn từ điển này dày. | N5, tính từ い
+薄い | うすい | mỏng; nhạt | このコーヒーは薄いです。 | Cà phê này nhạt. | N5, tính từ い
+かわいい |  | dễ thương | この犬はかわいいです。 | Con chó này dễ thương. | N5, tính từ い
+汚い | きたない | bẩn | 部屋が汚いです。 | Phòng bẩn. | N5, tính từ い
+うるさい |  | ồn ào | 隣の人がうるさいです。 | Người bên cạnh ồn ào. | N5, tính từ い
+危ない | あぶない | nguy hiểm | 危ないですから、入らないでください。 | Nguy hiểm nên đừng vào. | N5, tính từ い
+丸い | まるい | tròn | 丸いテーブルを買いました。 | Tôi mua cái bàn tròn. | N5, tính từ い
+ほしい |  | muốn có | 新しいパソコンがほしいです。 | Tôi muốn có máy tính mới. | N5, tính từ い
+# ---------- Tính từ đuôi な
+静か | しずか | yên tĩnh | 図書館は静かです。 | Thư viện yên tĩnh. | N5, tính từ な
+にぎやか |  | náo nhiệt | ハノイはにぎやかな町です。 | Hà Nội là thành phố náo nhiệt. | N5, tính từ な
+きれい |  | đẹp; sạch | 部屋をきれいにしました。 | Tôi đã dọn phòng sạch sẽ. | N5, tính từ な
+有名 | ゆうめい | nổi tiếng | 富士山は有名です。 | Núi Phú Sĩ nổi tiếng. | N5, tính từ な
+親切 | しんせつ | tốt bụng | 日本人は親切です。 | Người Nhật tốt bụng. | N5, tính từ な
+元気 | げんき | khỏe khoắn | お元気ですか。 | Bạn khỏe không? | N5, tính từ な
+暇 | ひま | rảnh rỗi | 明日は暇ですか。 | Mai bạn rảnh không? | N5, tính từ な
+便利 | べんり | tiện lợi | 地下鉄は便利です。 | Tàu điện ngầm tiện lợi. | N5, tính từ な
+好き | すき | thích | 私は日本料理が好きです。 | Tôi thích món Nhật. | N5, tính từ な
+嫌い | きらい | ghét, không thích | 弟は野菜が嫌いです。 | Em trai tôi ghét rau. | N5, tính từ な
+大好き | だいすき | rất thích | 猫が大好きです。 | Tôi rất thích mèo. | N5, tính từ な
+上手 | じょうず | giỏi | 田中さんは歌が上手です。 | Anh Tanaka hát hay. | N5, tính từ な
+下手 | へた | kém, dở | 私は料理が下手です。 | Tôi nấu ăn dở. | N5, tính từ な
+大切 | たいせつ | quan trọng, quý giá | 家族は大切です。 | Gia đình là quan trọng. | N5, tính từ な
+大丈夫 | だいじょうぶ | không sao | 大丈夫ですか。 | Bạn có sao không? | N5, tính từ な
+簡単 | かんたん | đơn giản, dễ | この料理は簡単です。 | Món này đơn giản. | N5, tính từ な
+丈夫 | じょうぶ | bền, chắc khỏe | このかばんは丈夫です。 | Cái cặp này bền. | N5, tính từ な
+大変 | たいへん | vất vả; rất | 毎日の仕事は大変です。 | Công việc hằng ngày vất vả. | N5, tính từ な
+いろいろ |  | nhiều loại, đủ thứ | いろいろな国の人がいます。 | Có người từ nhiều nước. | N5, tính từ な
+同じ | おなじ | giống nhau | 私と同じかばんですね。 | Cái cặp giống của tôi nhỉ. | N5, tính từ な
+立派 | りっぱ | tuyệt vời, nguy nga | 立派な建物ですね。 | Tòa nhà nguy nga nhỉ. | N5, tính từ な
+# ---------- Động từ nhóm 1
+会う | あう | gặp | 駅で友だちに会います。 | Tôi gặp bạn ở ga. | N5, động từ, nhóm 1
+遊ぶ | あそぶ | chơi | 子どもが公園で遊んでいます。 | Trẻ con đang chơi ở công viên. | N5, động từ, nhóm 1
+洗う | あらう | rửa | 手を洗ってください。 | Hãy rửa tay. | N5, động từ, nhóm 1
+ある |  | có (đồ vật) | 机の上に本があります。 | Trên bàn có sách. | N5, động từ, nhóm 1
+歩く | あるく | đi bộ | 駅まで歩きます。 | Tôi đi bộ đến ga. | N5, động từ, nhóm 1
+言う | いう | nói | 先生は何と言いましたか。 | Thầy giáo đã nói gì? | N5, động từ, nhóm 1
+急ぐ | いそぐ | vội | 急いでください。 | Hãy nhanh lên. | N5, động từ, nhóm 1
+要る | いる | cần | ビザが要りますか。 | Có cần visa không? | N5, động từ, nhóm 1
+歌う | うたう | hát | カラオケで歌いました。 | Tôi đã hát karaoke. | N5, động từ, nhóm 1
+売る | うる | bán | この店は野菜を売っています。 | Cửa hàng này bán rau. | N5, động từ, nhóm 1
+置く | おく | đặt, để | かばんをここに置いてください。 | Hãy để cặp ở đây. | N5, động từ, nhóm 1
+送る | おくる | gửi | 母に荷物を送りました。 | Tôi đã gửi đồ cho mẹ. | N5, động từ, nhóm 1
+押す | おす | ấn, đẩy | このボタンを押してください。 | Hãy ấn nút này. | N5, động từ, nhóm 1
+泳ぐ | およぐ | bơi | 海で泳ぎたいです。 | Tôi muốn bơi ở biển. | N5, động từ, nhóm 1
+終わる | おわる | kết thúc | 授業は三時に終わります。 | Giờ học kết thúc lúc 3 giờ. | N5, động từ, nhóm 1
+買う | かう | mua | スーパーで卵を買います。 | Tôi mua trứng ở siêu thị. | N5, động từ, nhóm 1
+返す | かえす | trả lại | 図書館に本を返します。 | Tôi trả sách cho thư viện. | N5, động từ, nhóm 1
+帰る | かえる | về | 六時に家へ帰ります。 | 6 giờ tôi về nhà. | N5, động từ, nhóm 1
+かかる |  | mất (thời gian, tiền) | 会社まで一時間かかります。 | Đến công ty mất một tiếng. | N5, động từ, nhóm 1
+書く | かく | viết | 手紙を書きます。 | Tôi viết thư. | N5, động từ, nhóm 1
+貸す | かす | cho mượn | 傘を貸してください。 | Cho tôi mượn ô. | N5, động từ, nhóm 1
+かぶる |  | đội (mũ) | 帽子をかぶります。 | Tôi đội mũ. | N5, động từ, nhóm 1
+聞く | きく | nghe; hỏi | 音楽を聞きます。 | Tôi nghe nhạc. | N5, động từ, nhóm 1
+切る | きる | cắt | はさみで紙を切ります。 | Cắt giấy bằng kéo. | N5, động từ, nhóm 1
+消す | けす | tắt; xóa | 電気を消してください。 | Hãy tắt đèn. | N5, động từ, nhóm 1
+困る | こまる | gặp khó khăn, rắc rối | お金がなくて困っています。 | Tôi đang khó khăn vì không có tiền. | N5, động từ, nhóm 1
+咲く | さく | (hoa) nở | 春に桜が咲きます。 | Mùa xuân hoa anh đào nở. | N5, động từ, nhóm 1
+さす |  | giương (ô) | 傘をさして歩きます。 | Che ô đi bộ. | N5, động từ, nhóm 1
+死ぬ | しぬ | chết | 犬が死んで、悲しいです。 | Con chó chết nên tôi buồn. | N5, động từ, nhóm 1
+閉まる | しまる | (cửa) đóng | ドアが閉まりました。 | Cửa đã đóng. | N5, động từ, nhóm 1
+知る | しる | biết | 田中さんの住所を知っていますか。 | Bạn có biết địa chỉ anh Tanaka không? | N5, động từ, nhóm 1
+吸う | すう | hút | ここでたばこを吸わないでください。 | Đừng hút thuốc ở đây. | N5, động từ, nhóm 1
+住む | すむ | sống, cư trú | ハノイに住んでいます。 | Tôi sống ở Hà Nội. | N5, động từ, nhóm 1
+座る | すわる | ngồi | どうぞ、座ってください。 | Xin mời ngồi. | N5, động từ, nhóm 1
+出す | だす | lấy ra; gửi; nộp | 宿題を出してください。 | Hãy nộp bài tập. | N5, động từ, nhóm 1
+立つ | たつ | đứng | ドアの前に立たないでください。 | Đừng đứng trước cửa. | N5, động từ, nhóm 1
+頼む | たのむ | nhờ; gọi (món) | 友だちに仕事を頼みました。 | Tôi đã nhờ bạn việc. | N5, động từ, nhóm 1
+違う | ちがう | khác; sai | 答えが違います。 | Đáp án sai rồi. | N5, động từ, nhóm 1
+使う | つかう | dùng | パソコンを使ってもいいですか。 | Tôi dùng máy tính được không? | N5, động từ, nhóm 1
+着く | つく | đến nơi | 七時に駅に着きました。 | 7 giờ tôi đã đến ga. | N5, động từ, nhóm 1
+作る | つくる | làm, nấu, chế tạo | 母は晩ごはんを作っています。 | Mẹ đang nấu bữa tối. | N5, động từ, nhóm 1
+飛ぶ | とぶ | bay | 鳥が空を飛んでいます。 | Chim đang bay trên trời. | N5, động từ, nhóm 1
+止まる | とまる | dừng lại | バスが止まりました。 | Xe buýt đã dừng. | N5, động từ, nhóm 1
+取る | とる | lấy | 塩を取ってください。 | Lấy giúp tôi lọ muối. | N5, động từ, nhóm 1
+撮る | とる | chụp (ảnh) | ここで写真を撮りましょう。 | Chụp ảnh ở đây đi. | N5, động từ, nhóm 1
+習う | ならう | học (từ ai) | 先生に日本語を習います。 | Tôi học tiếng Nhật từ thầy giáo. | N5, động từ, nhóm 1
+並ぶ | ならぶ | xếp hàng | 店の前に人が並んでいます。 | Người ta đang xếp hàng trước quán. | N5, động từ, nhóm 1
+なる |  | trở thành | 医者になりたいです。 | Tôi muốn trở thành bác sĩ. | N5, động từ, nhóm 1
+脱ぐ | ぬぐ | cởi | 靴を脱いでください。 | Hãy cởi giày. | N5, động từ, nhóm 1
+登る | のぼる | leo | 富士山に登りました。 | Tôi đã leo núi Phú Sĩ. | N5, động từ, nhóm 1
+飲む | のむ | uống | お茶を飲みませんか。 | Uống trà không? | N5, động từ, nhóm 1
+乗る | のる | lên (xe), đi (xe) | バスに乗ります。 | Tôi lên xe buýt. | N5, động từ, nhóm 1
+入る | はいる | vào | 部屋に入ってもいいですか。 | Tôi vào phòng được không? | N5, động từ, nhóm 1
+はく |  | mặc (quần), đi (giày) | 靴をはきます。 | Tôi đi giày. | N5, động từ, nhóm 1
+始まる | はじまる | bắt đầu | 会議は十時に始まります。 | Cuộc họp bắt đầu lúc 10 giờ. | N5, động từ, nhóm 1
+走る | はしる | chạy | 毎朝公園を走ります。 | Sáng nào tôi cũng chạy trong công viên. | N5, động từ, nhóm 1
+働く | はたらく | làm việc | 銀行で働いています。 | Tôi làm việc ở ngân hàng. | N5, động từ, nhóm 1
+話す | はなす | nói chuyện | 日本語で話しましょう。 | Nói chuyện bằng tiếng Nhật nhé. | N5, động từ, nhóm 1
+はる |  | dán | 封筒に切手をはります。 | Dán tem lên phong bì. | N5, động từ, nhóm 1
+引く | ひく | kéo; bị (cảm) | ドアを引いてください。 | Hãy kéo cửa. | N5, động từ, nhóm 1
+弾く | ひく | chơi (đàn) | ピアノを弾きます。 | Tôi chơi piano. | N5, động từ, nhóm 1
+吹く | ふく | thổi | 風が吹いています。 | Gió đang thổi. | N5, động từ, nhóm 1
+降る | ふる | (mưa, tuyết) rơi | 雨が降っています。 | Trời đang mưa. | N5, động từ, nhóm 1
+曲がる | まがる | rẽ | 次の角を右に曲がってください。 | Hãy rẽ phải ở góc tiếp theo. | N5, động từ, nhóm 1
+待つ | まつ | đợi | ちょっと待ってください。 | Đợi một chút. | N5, động từ, nhóm 1
+磨く | みがく | đánh (răng), đánh bóng | 歯を磨きます。 | Tôi đánh răng. | N5, động từ, nhóm 1
+持つ | もつ | cầm, mang, có | 傘を持っていますか。 | Bạn có mang ô không? | N5, động từ, nhóm 1
+休む | やすむ | nghỉ | 疲れましたから、少し休みます。 | Vì mệt nên tôi nghỉ một chút. | N5, động từ, nhóm 1
+呼ぶ | よぶ | gọi | タクシーを呼んでください。 | Hãy gọi taxi. | N5, động từ, nhóm 1
+読む | よむ | đọc | 新聞を読みます。 | Tôi đọc báo. | N5, động từ, nhóm 1
+渡る | わたる | băng qua | 橋を渡ります。 | Đi qua cầu. | N5, động từ, nhóm 1
+もらう |  | nhận | 友だちから手紙をもらいました。 | Tôi nhận được thư từ bạn. | N5, động từ, nhóm 1
+# ---------- Động từ nhóm 2
+開ける | あける | mở | 窓を開けてください。 | Hãy mở cửa sổ. | N5, động từ, nhóm 2
+あげる |  | cho, tặng | 妹に本をあげました。 | Tôi đã tặng sách cho em gái. | N5, động từ, nhóm 2
+浴びる | あびる | tắm (vòi sen) | 朝シャワーを浴びます。 | Sáng tôi tắm vòi sen. | N5, động từ, nhóm 2
+いる |  | có, ở (người, động vật) | 教室に学生がいます。 | Trong lớp có sinh viên. | N5, động từ, nhóm 2
+入れる | いれる | cho vào | コーヒーに牛乳を入れます。 | Cho sữa vào cà phê. | N5, động từ, nhóm 2
+生まれる | うまれる | được sinh ra | 私は二〇〇〇年に生まれました。 | Tôi sinh năm 2000. | N5, động từ, nhóm 2
+起きる | おきる | thức dậy | 毎朝六時に起きます。 | Sáng nào tôi cũng dậy lúc 6 giờ. | N5, động từ, nhóm 2
+教える | おしえる | dạy; chỉ cho | 住所を教えてください。 | Hãy cho tôi biết địa chỉ. | N5, động từ, nhóm 2
+覚える | おぼえる | nhớ, thuộc | 毎日漢字を五つ覚えます。 | Mỗi ngày tôi nhớ 5 chữ Hán. | N5, động từ, nhóm 2
+降りる | おりる | xuống (xe) | 次の駅で降ります。 | Tôi xuống ở ga tiếp theo. | N5, động từ, nhóm 2
+かける |  | gọi (điện); đeo (kính) | 友だちに電話をかけます。 | Tôi gọi điện cho bạn. | N5, động từ, nhóm 2
+借りる | かりる | mượn | 図書館で本を借ります。 | Tôi mượn sách ở thư viện. | N5, động từ, nhóm 2
+着る | きる | mặc (áo) | コートを着てください。 | Hãy mặc áo khoác vào. | N5, động từ, nhóm 2
+答える | こたえる | trả lời | 質問に答えてください。 | Hãy trả lời câu hỏi. | N5, động từ, nhóm 2
+閉める | しめる | đóng | 窓を閉めましょうか。 | Tôi đóng cửa sổ nhé? | N5, động từ, nhóm 2
+締める | しめる | thắt (cà vạt, dây an toàn) | ネクタイを締めます。 | Thắt cà vạt. | N5, động từ, nhóm 2
+出かける | でかける | ra ngoài, đi chơi | 日曜日は家族と出かけます。 | Chủ nhật tôi đi chơi với gia đình. | N5, động từ, nhóm 2
+出る | でる | ra, rời khỏi | 八時に家を出ます。 | 8 giờ tôi ra khỏi nhà. | N5, động từ, nhóm 2
+できる |  | có thể; làm xong | 日本語ができます。 | Tôi biết tiếng Nhật. | N5, động từ, nhóm 2
+疲れる | つかれる | mệt | 今日はとても疲れました。 | Hôm nay tôi rất mệt. | N5, động từ, nhóm 2
+つける |  | bật (đèn, máy) | エアコンをつけてもいいですか。 | Tôi bật điều hòa được không? | N5, động từ, nhóm 2
+勤める | つとめる | làm việc (cho công ty) | 父は銀行に勤めています。 | Bố tôi làm ở ngân hàng. | N5, động từ, nhóm 2
+並べる | ならべる | xếp | テーブルにお皿を並べます。 | Xếp đĩa lên bàn. | N5, động từ, nhóm 2
+寝る | ねる | ngủ | 毎晩十一時に寝ます。 | Tối nào tôi cũng ngủ lúc 11 giờ. | N5, động từ, nhóm 2
+晴れる | はれる | trời quang, nắng | 明日は晴れるでしょう。 | Mai chắc trời nắng. | N5, động từ, nhóm 2
+始める | はじめる | bắt đầu (làm gì) | 去年から日本語を始めました。 | Tôi bắt đầu học tiếng Nhật từ năm ngoái. | N5, động từ, nhóm 2
+見せる | みせる | cho xem | 写真を見せてください。 | Cho tôi xem ảnh. | N5, động từ, nhóm 2
+忘れる | わすれる | quên | 傘を忘れました。 | Tôi quên ô rồi. | N5, động từ, nhóm 2
+# ---------- Động từ nhóm 3
+する |  | làm | 週末は何をしますか。 | Cuối tuần bạn làm gì? | N5, động từ, nhóm 3
+来る | くる | đến | 友だちが家に来ます。 | Bạn tôi đến nhà. | N5, động từ, nhóm 3
+勉強する | べんきょうする | học | 毎晩日本語を勉強します。 | Tối nào tôi cũng học tiếng Nhật. | N5, động từ, nhóm 3
+結婚する | けっこんする | kết hôn | 来年結婚します。 | Năm sau tôi kết hôn. | N5, động từ, nhóm 3
+散歩する | さんぽする | đi dạo | 犬と散歩します。 | Tôi đi dạo với chó. | N5, động từ, nhóm 3
+洗濯する | せんたくする | giặt giũ | 日曜日に洗濯します。 | Chủ nhật tôi giặt đồ. | N5, động từ, nhóm 3
+掃除する | そうじする | dọn dẹp | 部屋を掃除しました。 | Tôi đã dọn phòng. | N5, động từ, nhóm 3
+料理する | りょうりする | nấu ăn | 週末は自分で料理します。 | Cuối tuần tôi tự nấu ăn. | N5, động từ, nhóm 3
+電話する | でんわする | gọi điện | 毎晩母に電話します。 | Tối nào tôi cũng gọi cho mẹ. | N5, động từ, nhóm 3
+練習する | れんしゅうする | luyện tập | ピアノを練習します。 | Tôi luyện đàn piano. | N5, động từ, nhóm 3
+質問する | しつもんする | đặt câu hỏi | 分からない時は質問してください。 | Khi không hiểu hãy đặt câu hỏi. | N5, động từ, nhóm 3
+旅行する | りょこうする | đi du lịch | 来月、北海道を旅行します。 | Tháng sau tôi du lịch Hokkaido. | N5, động từ, nhóm 3
+買い物する | かいものする | mua sắm | デパートで買い物します。 | Tôi mua sắm ở bách hóa. | N5, động từ, nhóm 3
+# ---------- Phó từ, từ nối
+とても |  | rất | このケーキはとてもおいしいです。 | Bánh này rất ngon. | N5, phó từ
+あまり |  | không … lắm (+ phủ định) | 今日はあまり寒くないです。 | Hôm nay không lạnh lắm. | N5, phó từ
+ぜんぜん |  | hoàn toàn không (+ phủ định) | 中国語はぜんぜん分かりません。 | Tôi hoàn toàn không hiểu tiếng Trung. | N5, phó từ
+たくさん |  | nhiều | 宿題がたくさんあります。 | Có nhiều bài tập. | N5, phó từ
+少し | すこし | một chút | 日本語が少し分かります。 | Tôi hiểu một chút tiếng Nhật. | N5, phó từ
+ちょっと |  | một chút | ちょっと待ってください。 | Đợi một chút. | N5, phó từ
+もっと |  | hơn nữa | もっとゆっくり話してください。 | Hãy nói chậm hơn nữa. | N5, phó từ
+いちばん |  | nhất | 夏がいちばん好きです。 | Tôi thích mùa hè nhất. | N5, phó từ
+よく |  | thường; rõ, kỹ | よく図書館へ行きます。 | Tôi hay đi thư viện. | N5, phó từ
+いつも |  | luôn luôn | いつも七時に起きます。 | Tôi luôn dậy lúc 7 giờ. | N5, phó từ
+ときどき |  | thỉnh thoảng | ときどき映画を見ます。 | Thỉnh thoảng tôi xem phim. | N5, phó từ
+たいてい |  | thường thường, đa phần | 日曜日はたいてい家にいます。 | Chủ nhật tôi thường ở nhà. | N5, phó từ
+また |  | lại, lần nữa | また来てください。 | Hãy lại đến nữa nhé. | N5, phó từ
+まだ |  | vẫn còn; vẫn chưa | まだ宿題をしていません。 | Tôi vẫn chưa làm bài tập. | N5, phó từ
+もう |  | đã … rồi | もう昼ごはんを食べました。 | Tôi đã ăn trưa rồi. | N5, phó từ
+すぐ |  | ngay lập tức | すぐ行きます。 | Tôi đi ngay. | N5, phó từ
+ゆっくり |  | chậm rãi, thong thả | ゆっくり休んでください。 | Hãy nghỉ ngơi thoải mái. | N5, phó từ
+いっしょに |  | cùng nhau | いっしょに帰りましょう。 | Cùng về nhé. | N5, phó từ
+まっすぐ |  | thẳng | この道をまっすぐ行きます。 | Đi thẳng đường này. | N5, phó từ
+本当に | ほんとうに | thật sự | 本当にありがとうございました。 | Thật sự cảm ơn anh. | N5, phó từ
+たぶん |  | có lẽ | 明日はたぶん雨でしょう。 | Mai có lẽ trời mưa. | N5, phó từ
+初めて | はじめて | lần đầu tiên | 初めて日本へ来ました。 | Lần đầu tôi đến Nhật. | N5, phó từ
+全部 | ぜんぶ | toàn bộ | 全部でいくらですか。 | Tất cả bao nhiêu tiền? | N5, phó từ
+ほか |  | khác, ngoài ra | ほかに質問はありますか。 | Còn câu hỏi nào khác không? | N5, phó từ
+だんだん |  | dần dần | だんだん寒くなりました。 | Trời đã lạnh dần. | N5, phó từ
+そして |  | và, rồi thì | 朝ごはんを食べました。そして、会社へ行きました。 | Tôi ăn sáng. Rồi đi làm. | N5, từ nối
+それから |  | sau đó | 宿題をしました。それから、テレビを見ました。 | Tôi làm bài tập. Sau đó xem TV. | N5, từ nối
+でも |  | nhưng | 日本語は難しいです。でも、おもしろいです。 | Tiếng Nhật khó. Nhưng thú vị. | N5, từ nối
+じゃあ |  | thế thì | じゃあ、また明日。 | Thế thì, mai gặp lại. | N5, từ nối
+# ---------- Từ để hỏi
+何 | なに | cái gì | これは何ですか。 | Đây là cái gì? | N5, từ để hỏi
+だれ |  | ai | あの人はだれですか。 | Người kia là ai? | N5, từ để hỏi
+どなた |  | ai (lịch sự) | 失礼ですが、どなたですか。 | Xin lỗi, ông là ai ạ? | N5, từ để hỏi
+いつ |  | khi nào | いつ日本へ来ましたか。 | Bạn đến Nhật khi nào? | N5, từ để hỏi
+どこ |  | ở đâu | トイレはどこですか。 | Nhà vệ sinh ở đâu? | N5, từ để hỏi
+どちら |  | đâu, cái nào (lịch sự) | お国はどちらですか。 | Bạn đến từ nước nào? | N5, từ để hỏi
+どれ |  | cái nào | あなたのかばんはどれですか。 | Cặp của bạn là cái nào? | N5, từ để hỏi
+どう |  | thế nào | 日本の生活はどうですか。 | Cuộc sống ở Nhật thế nào? | N5, từ để hỏi
+どんな |  | như thế nào (+ N) | どんな料理が好きですか。 | Bạn thích món ăn như thế nào? | N5, từ để hỏi
+どうして |  | tại sao | どうして遅れましたか。 | Tại sao bạn đến muộn? | N5, từ để hỏi
+何時 | なんじ | mấy giờ | 今、何時ですか。 | Bây giờ là mấy giờ? | N5, từ để hỏi

@@ -1,0 +1,294 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <h1>Ôn tập</h1>
+      <p class="sub">Máy chấm: gõ hoặc viết câu trả lời, máy tự đánh giá mức nhớ rồi xếp lịch ôn. Thẻ sai quay lại sớm, thẻ đúng được giãn ra vài ngày, vài tuần.</p>
+    </div>
+    <div class="row-btns">
+      <div class="seg" role="tablist" aria-label="Chọn loại thẻ">
+        <button type="button" ng-class="{on: vm.kind === 'ALL'}" ng-click="vm.setKind('ALL')">Mọi thẻ <span class="count">{{vm.count(vm.filter, 'ALL').total}}</span></button>
+        <button type="button" ng-class="{on: vm.kind === 'WORD'}" ng-click="vm.setKind('WORD')">Từ vựng <span class="count">{{vm.count(vm.filter, 'WORD').total}}</span></button>
+        <button type="button" ng-class="{on: vm.kind === 'GRAMMAR'}" ng-click="vm.setKind('GRAMMAR')">Ngữ pháp <span class="count">{{vm.count(vm.filter, 'GRAMMAR').total}}</span></button>
+        <button type="button" ng-if="vm.filter === 'JA'" ng-class="{on: vm.kind === 'KANJI'}" ng-click="vm.setKind('KANJI')">Kanji <span class="count">{{vm.count(vm.filter, 'KANJI').total}}</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="loading" ng-if="vm.loading"><span class="spinner"></span></div>
+  <div class="error-box" ng-if="vm.error">{{vm.error}}</div>
+
+  <div class="review-wrap" ng-if="!vm.loading && vm.current">
+    <div class="review-bar">
+      <div class="counts">
+        <span>Thẻ mới <b>{{vm.count(vm.filter).fresh}}</b></span>
+        <span>Cần ôn <b>{{vm.count(vm.filter).due}}</b></span>
+        <span>Đã xong <b>{{vm.done}}</b></span>
+      </div>
+      <div class="toggles">
+        <label class="check" tip="Thẻ từ vựng: hỏi theo chiều nào">Từ vựng
+          <select class="select sm" ng-model="vm.wordMode" ng-change="vm.savePrefs()" aria-label="Chiều ôn từ vựng">
+            <option value="both">Hai chiều</option>
+            <option value="produce">Việt → {{vm.langWord()}}</option>
+            <option value="recall">{{vm.langWord()}} → Việt</option>
+          </select>
+        </label>
+        <label class="check" tip="Tự đọc to khi cần"><input type="checkbox" ng-model="vm.autoplay" ng-change="vm.savePrefs()"> Tự đọc</label>
+        <label class="check" ng-if="vm.current.language === 'JA'"><input type="checkbox" ng-model="vm.furigana" ng-change="vm.savePrefs()"> Furigana</label>
+      </div>
+    </div>
+
+    <article class="card rv-card" ng-class="(vm.current.language | lowercase)">
+      <div class="fc-top">
+        <span class="lang-chip" ng-class="vm.current.language | lowercase">{{vm.current.language | langName}}</span>
+        <span class="tag" ng-if="vm.w">Từ vựng</span>
+        <span class="tag" ng-if="vm.g">Ngữ pháp{{vm.g.level ? ' · ' + vm.g.level : ''}}</span>
+        <span class="tag" ng-if="vm.k">Kanji{{vm.k.level ? ' · ' + vm.k.level : ''}}</span>
+        <span class="pill NEW" ng-if="vm.current.newCard">Thẻ mới</span>
+        <span class="rv-steps" ng-if="vm.phase !== 'learn' && vm.steps.length > 1" aria-label="Các bước của thẻ này">
+          <i ng-repeat="s in vm.steps" ng-class="[s === vm.step && vm.phase === 'quiz' ? 'now' : '', s.result ? vm.levelClass(s.result.level) : '']" tip="{{vm.stepName(s)}}"></i>
+        </span>
+        <button type="button" class="icon-btn" ng-click="vm.say($event)" ng-disabled="!vm.canSay()" tip="Nghe phát âm (phím P)" aria-label="Nghe phát âm">
+          <span icon="sound"></span>
+        </button>
+      </div>
+
+      <!-- ================= Thẻ mới: xem trước rồi kiểm tra ================= -->
+      <div class="rv-learn" ng-if="vm.phase === 'learn'">
+        <p class="rv-note"><span icon="sparkle"></span> Thẻ mới: xem kỹ nội dung, xong bấm <b>Bắt đầu kiểm tra</b></p>
+        <div ng-include="'views/review-info.html'"></div>
+        <button type="button" class="btn primary lg block" ng-click="vm.startQuiz()" auto-focus>Bắt đầu kiểm tra <kbd class="key">Enter</kbd></button>
+      </div>
+
+      <!-- ================= Câu hỏi ================= -->
+      <div class="rv-q" ng-if="vm.phase !== 'learn' && vm.step">
+
+        <!-- Từ vựng: Việt → từ -->
+        <div class="q-prompt" ng-if="vm.step.type === 'produce'">
+          <span class="q-label">Gõ từ tiếng {{vm.langWord()}} có nghĩa</span>
+          <div class="q-text meaning">{{vm.w.meaning}}</div>
+          <p class="hint" ng-if="vm.w.language === 'JA' && !vm.step.answered">Gõ chữ Hán, kana hoặc romaji (romaji thì tắt bộ gõ tiếng Việt)</p>
+        </div>
+
+        <!-- Từ vựng: từ → Việt -->
+        <div class="q-prompt" ng-if="vm.step.type === 'recall'">
+          <span class="q-label">Từ này nghĩa là gì? Gõ nghĩa tiếng Việt</span>
+          <div class="q-text" ng-class="{ja: vm.w.language === 'JA'}" lang="{{vm.w.language === 'JA' ? 'ja' : 'en'}}">{{vm.w.term}}</div>
+          <div class="fc-reading" ng-if="vm.w.reading" lang="{{vm.w.language === 'JA' ? 'ja' : 'en'}}">{{vm.w.reading}}</div>
+        </div>
+
+        <!-- Ngữ pháp: điền chỗ trống -->
+        <div class="q-prompt" ng-if="vm.step.type === 'cloze'">
+          <span class="q-label">Gõ phần còn thiếu · <span ruby-text="vm.g.title" furigana="vm.furigana"></span></span>
+          <p class="sentence-big" ng-class="{ja: vm.g.language === 'JA'}" lang="{{vm.g.language === 'JA' ? 'ja' : 'en'}}"><span ruby-text="vm.step.ex.before" furigana="vm.furigana"></span><mark class="key" ng-if="vm.step.answered" ruby-text="vm.step.ex.key" furigana="vm.furigana"></mark><span class="blank" ng-if="!vm.step.answered"></span><span ruby-text="vm.step.ex.after" furigana="vm.furigana"></span></p>
+          <p class="muted" ng-if="vm.step.ex.translation">{{vm.step.ex.translation}}</p>
+          <p class="hint" ng-if="vm.g.language === 'JA' && !vm.step.answered">Gõ chữ Hán, kana hoặc romaji</p>
+        </div>
+
+        <!-- Ngữ pháp: sắp xếp câu -->
+        <div ng-if="vm.step.type === 'order'" class="rv-order">
+          <div class="q-prompt">
+            <span class="q-label">Sắp xếp thành câu đúng · <span ruby-text="vm.g.title" furigana="vm.furigana"></span></span>
+            <p class="q-text meaning" ng-if="vm.step.ex.translation">{{vm.step.ex.translation}}</p>
+          </div>
+          <div class="order-answer" ng-class="{right: vm.step.answered && vm.step.result.level === 'ok', wrong: vm.step.answered && vm.step.result.level !== 'ok'}">
+            <span class="faint small" ng-if="!vm.step.picked.length">Bấm vào các cụm từ bên dưới theo thứ tự…</span>
+            <button type="button" class="token" ng-repeat="t in vm.step.picked track by t.id" ng-click="vm.unpick(t)" ng-disabled="vm.step.answered"
+                    ng-class="{ja: vm.g.language === 'JA'}"><span ruby-text="t.text" furigana="vm.furigana"></span></button>
+            <span class="faint" ng-if="vm.step.picked.length && vm.step.ex.tail">{{vm.step.ex.tail}}</span>
+          </div>
+          <div class="order-bank" ng-if="!vm.step.answered">
+            <button type="button" class="token" ng-repeat="t in vm.step.bank track by t.id" ng-click="vm.pick(t)"
+                    ng-class="{ja: vm.g.language === 'JA'}"><span ruby-text="t.text" furigana="vm.furigana"></span></button>
+          </div>
+          <button type="button" class="btn primary lg block" ng-if="!vm.step.answered" ng-disabled="vm.step.bank.length" ng-click="vm.checkOrder()">Kiểm tra <kbd class="key">Enter</kbd></button>
+        </div>
+
+        <!-- Ngữ pháp không có câu ví dụ: nhớ nghĩa của mẫu -->
+        <div class="q-prompt" ng-if="vm.step.type === 'gmeaning'">
+          <span class="q-label">Mẫu ngữ pháp này nghĩa là gì? Gõ tiếng Việt</span>
+          <div class="q-text" ng-class="{ja: vm.g.language === 'JA'}" ruby-text="vm.g.title" furigana="vm.furigana"></div>
+        </div>
+
+        <!-- Kanji: viết lại chữ -->
+        <div ng-if="vm.step.type === 'write'" class="rv-write">
+          <div class="q-prompt">
+            <span class="q-label">Viết chữ Hán có âm và nghĩa sau</span>
+            <div class="q-text">{{vm.k.hanViet || vm.k.meaning}}</div>
+            <p class="muted"><span ng-if="vm.k.hanViet">{{vm.k.meaning}}</span>
+              <span class="faint" ng-if="vm.k.kunyomi || vm.k.onyomi" lang="ja"> · {{vm.k.kunyomi || vm.k.onyomi}}</span></p>
+          </div>
+          <div class="write-grid">
+            <div class="write-col">
+              <span class="write-label">Chữ bạn viết<span ng-if="vm.pad.count"> · {{vm.pad.count}} nét</span></span>
+              <div class="k-stage"><div class="pad" draw-pad="vm.pad"></div></div>
+              <div class="k-controls" ng-if="!vm.step.answered">
+                <button type="button" class="btn sm" ng-click="vm.pad.undo()" ng-disabled="!vm.pad.count" aria-label="Hoàn tác nét vừa viết"><span icon="undo"></span><span class="btn-text">Hoàn tác</span></button>
+                <button type="button" class="btn sm" ng-click="vm.pad.clear()" ng-disabled="!vm.pad.count" aria-label="Xoá hết"><span icon="trash"></span><span class="btn-text">Xoá</span></button>
+              </div>
+              <p class="pad-legend" ng-if="vm.step.check && !vm.step.check.pass">
+                <span><i class="ok"></i>Đúng</span><span><i class="warn"></i>Sai thứ tự, chiều</span><span><i class="bad"></i>Lệch, thừa, thiếu</span>
+              </p>
+            </div>
+            <div class="write-col">
+              <span class="write-label">Chữ chuẩn<span ng-if="vm.step.answered"> · {{vm.strokeCount() || vm.k.strokes}} nét</span></span>
+              <div class="k-stage" ng-click="vm.replay($event)" ng-class="{'k-hidden': !vm.step.answered}">
+                <div ng-if="vm.step.answered" kanji-strokes="vm.k.character" play="vm.kPlay" numbers="true"></div>
+                <span class="k-hidden-mark" ng-if="!vm.step.answered" aria-hidden="true">?</span>
+              </div>
+            </div>
+          </div>
+          <div class="write-actions" ng-if="!vm.step.answered">
+            <button type="button" class="btn primary lg" ng-class="{counting: vm.autoPending}" ng-click="vm.checkWriting()"
+                    ng-disabled="!vm.pad.count || !vm.strokeCount()">Chấm <kbd class="key">Enter</kbd></button>
+            <button type="button" class="btn ghost" ng-click="vm.giveUpWriting()">Không nhớ chữ này</button>
+          </div>
+          <p class="hint center" ng-if="!vm.step.answered">Viết đủ nét là máy tự chấm: đủ nét, đúng thứ tự, đúng chiều và đúng chỗ.</p>
+        </div>
+
+        <!-- Kanji: viết từ ghép -->
+        <div ng-if="vm.step.type === 'compound'" class="rv-write">
+          <div class="q-prompt">
+            <span class="q-label">Viết từ này bằng chữ Hán</span>
+            <div class="q-text ja" lang="ja">{{vm.step.ex.reading}}</div>
+            <p class="muted">{{vm.step.ex.meaning}}</p>
+          </div>
+          <div class="cp-boxes" lang="ja" aria-label="Các chữ của từ">
+            <span class="cp-box" ng-repeat="c in vm.step.chars track by $index"
+                  ng-class="{kana: !c.kanji, now: $index === vm.step.ci && !c.result, ok: c.result === 'ok', bad: c.result === 'wrong'}">{{!c.kanji || c.result ? c.ch : ($index === vm.step.ci ? '?' : '')}}</span>
+          </div>
+          <div class="write-grid">
+            <div class="write-col">
+              <span class="write-label">Chữ thứ {{vm.step.ci + 1}} bạn viết<span ng-if="vm.pad.count"> · {{vm.pad.count}} nét</span></span>
+              <div class="k-stage"><div class="pad" draw-pad="vm.pad"></div></div>
+              <div class="k-controls" ng-if="!vm.charDone()">
+                <button type="button" class="btn sm" ng-click="vm.pad.undo()" ng-disabled="!vm.pad.count" aria-label="Hoàn tác nét vừa viết"><span icon="undo"></span><span class="btn-text">Hoàn tác</span></button>
+                <button type="button" class="btn sm" ng-click="vm.pad.clear()" ng-disabled="!vm.pad.count" aria-label="Xoá hết"><span icon="trash"></span><span class="btn-text">Xoá</span></button>
+              </div>
+            </div>
+            <div class="write-col">
+              <span class="write-label">Chữ chuẩn</span>
+              <div class="k-stage" ng-class="{'k-hidden': !vm.charDone()}">
+                <div ng-if="vm.charDone() && vm.writingChar()" kanji-strokes="vm.writingChar()" play="vm.step.chars[vm.step.ci].play" numbers="true"></div>
+                <span class="k-hidden-mark" ng-if="!vm.charDone()" aria-hidden="true">?</span>
+              </div>
+            </div>
+          </div>
+          <div class="write-actions" ng-if="!vm.charDone()">
+            <button type="button" class="btn primary lg" ng-class="{counting: vm.autoPending}" ng-click="vm.checkWriting()"
+                    ng-disabled="!vm.pad.count || !vm.strokeCount()">Chấm <kbd class="key">Enter</kbd></button>
+            <button type="button" class="btn ghost" ng-click="vm.giveUpWriting()">Không nhớ chữ này</button>
+          </div>
+          <div class="write-actions" ng-if="vm.charDone() && !vm.step.answered">
+            <span class="cp-verdict" ng-class="vm.step.chars[vm.step.ci].result === 'ok' ? 'good-text' : 'bad-text'">
+              {{vm.step.chars[vm.step.ci].result === 'ok' ? 'Viết đúng chữ ' + vm.step.chars[vm.step.ci].ch : 'Chưa đúng, chữ đúng là ' + vm.step.chars[vm.step.ci].ch}}
+            </span>
+            <button type="button" class="btn primary" ng-click="vm.nextChar()" auto-focus>Chữ tiếp <kbd class="key">Enter</kbd></button>
+          </div>
+          <ul class="check-issues" ng-if="vm.charDone() && !vm.step.answered && vm.step.chars[vm.step.ci].check && !vm.step.chars[vm.step.ci].check.pass">
+            <li ng-repeat="t in vm.step.chars[vm.step.ci].check.issues">{{t}}</li>
+          </ul>
+        </div>
+
+        <!-- Kanji (chưa tải được nét): nhớ âm Hán Việt hoặc nghĩa -->
+        <div class="q-prompt" ng-if="vm.step.type === 'kmeaning'">
+          <span class="q-label">Chữ này đọc Hán Việt là gì, hoặc nghĩa là gì?</span>
+          <div class="q-kanji" lang="ja">{{vm.k.character}}</div>
+        </div>
+
+        <!-- Ô gõ câu trả lời (Enter: kiểm tra, Enter lần nữa: đi tiếp) -->
+        <form class="answer-form" ng-if="vm.isTyping()" ng-submit="vm.submit()" novalidate>
+          <input class="input answer-input" ng-model="vm.step.input" ng-readonly="vm.step.answered" auto-focus
+                 ng-class="vm.step.answered ? vm.levelClass(vm.step.result.level) : ''"
+                 autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu trả lời"
+                 lang="{{(vm.step.type === 'produce' || vm.step.type === 'cloze') && vm.current.language === 'JA' ? 'ja' : 'vi'}}"
+                 placeholder="{{vm.placeholder()}}">
+          <button type="submit" class="btn primary">{{vm.step.answered ? (vm.phase === 'done' ? 'Thẻ tiếp' : 'Tiếp') : 'Kiểm tra'}} <kbd class="key">Enter</kbd></button>
+        </form>
+        <div class="rv-hints" ng-if="vm.step.type === 'cloze' && !vm.step.answered">
+          <button type="button" class="btn ghost sm" ng-if="!vm.step.hint" ng-click="vm.showHint()">Gợi ý: xem các phương án</button>
+          <div class="options" ng-if="vm.step.hint">
+            <button type="button" class="option" ng-repeat="o in vm.step.options track by $index" ng-click="vm.chooseOption(o)"
+                    ng-class="{ja: vm.g.language === 'JA'}"><span ruby-text="o" furigana="vm.furigana"></span></button>
+          </div>
+        </div>
+
+        <!-- Nhận xét của máy -->
+        <div class="feedback" ng-if="vm.step.answered && vm.step.result" ng-class="vm.levelClass(vm.step.result.level)" aria-live="polite">
+          <div class="verdict">
+            <span icon="check" ng-if="vm.step.result.level === 'ok'"></span><span icon="x" ng-if="vm.step.result.level === 'wrong'"></span>
+            {{vm.verdict(vm.step)}}
+          </div>
+          <p class="small" ng-if="vm.step.result.note && !vm.step.accepted">{{vm.step.result.note}}</p>
+
+          <div class="answer-line" ng-if="vm.step.type === 'produce'">
+            <span class="term" ng-class="{ja: vm.w.language === 'JA'}" lang="{{vm.w.language === 'JA' ? 'ja' : 'en'}}">{{vm.w.term}}</span>
+            <span lang="ja" ng-if="vm.w.reading && vm.w.language === 'JA'">{{vm.w.reading}}</span>
+            <span class="muted" ng-if="vm.romaji(vm.w)">{{vm.romaji(vm.w)}}</span>
+          </div>
+          <div class="answer-line" ng-if="vm.step.type === 'recall' || vm.step.type === 'gmeaning'">
+            <b>{{vm.w ? vm.w.meaning : vm.g.meaning}}</b>
+          </div>
+          <div class="answer-line" ng-if="vm.step.type === 'kmeaning'">
+            <b>{{vm.k.hanViet}}</b> <span>{{vm.k.meaning}}</span>
+          </div>
+          <div ng-if="vm.step.type === 'cloze' || vm.step.type === 'order'">
+            <p class="ex-text" ng-class="{ja: vm.g.language === 'JA'}"><span ruby-text="vm.step.ex.before" furigana="vm.furigana"></span><mark class="key" ng-if="vm.step.ex.key" ruby-text="vm.step.ex.key" furigana="vm.furigana"></mark><span ruby-text="vm.step.ex.after" furigana="vm.furigana"></span></p>
+          </div>
+          <ul class="check-issues" ng-if="vm.step.type === 'write' && vm.step.check && !vm.step.check.pass && !vm.step.accepted">
+            <li ng-repeat="t in vm.step.check.issues">{{t}}</li>
+          </ul>
+          <div class="answer-line" ng-if="vm.step.type === 'compound'">
+            <span class="term ja" lang="ja">{{vm.step.ex.word}}</span>
+            <span lang="ja">{{vm.step.ex.reading}}</span>
+            <span class="muted">{{vm.step.ex.meaning}}</span>
+          </div>
+          <ul class="check-issues" ng-if="vm.step.type === 'compound' && vm.step.result.level !== 'ok' && !vm.step.accepted">
+            <li ng-repeat="c in vm.step.chars" ng-if="c.result === 'wrong'"><b lang="ja">{{c.ch}}</b>: {{c.check ? c.check.issues.join(' ') : 'chưa nhớ ra chữ này'}}</li>
+          </ul>
+          <p class="small muted" ng-if="vm.step.result.level !== 'ok' && vm.step.input && vm.isTyping()">Bạn gõ: <span lang="{{vm.current.language === 'JA' ? 'ja' : 'vi'}}">{{vm.step.input}}</span></p>
+          <div ng-if="vm.step.result.level !== 'ok'">
+            <button type="button" class="btn ghost sm" ng-click="vm.accept()" tip="Đáp án của bạn đúng (VD từ đồng nghĩa) mà máy chấm sai thì bấm để tính là đúng">Máy chấm nhầm? Tính là đúng</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn primary lg block" ng-if="vm.phase === 'quiz' && vm.step.answered && !vm.isTyping()" ng-click="vm.next()" auto-focus>
+          Tiếp <kbd class="key">Enter</kbd>
+        </button>
+      </div>
+
+      <!-- ================= Kết quả cả thẻ ================= -->
+      <div class="rv-done" ng-if="vm.phase === 'done'">
+        <div class="rv-rating" ng-class="'r' + vm.ratingOf()">
+          <b>{{vm.ratingNames[vm.ratingOf()]}}</b>
+          <span>{{vm.ratingOf() === 1 ? 'thẻ này sẽ quay lại trong phiên ôn hôm nay' : 'ôn lại sau ' + (vm.current.intervals[vm.ratingOf()] | interval)}}</span>
+        </div>
+        <ul class="rv-results" ng-if="vm.steps.length > 1">
+          <li ng-repeat="s in vm.steps" ng-class="vm.levelClass(s.result.level)">
+            <span icon="check" ng-if="s.result.level === 'ok'"></span><span icon="x" ng-if="s.result.level === 'wrong'"></span><i ng-if="s.result.level === 'near'">~</i>
+            {{vm.stepName(s)}}
+          </li>
+        </ul>
+        <div ng-include="'views/review-info.html'"></div>
+        <button type="button" class="btn primary lg block" ng-if="!vm.isTyping()" ng-click="vm.next()" ng-disabled="vm.busy" auto-focus>Thẻ tiếp <kbd class="key">Enter</kbd></button>
+      </div>
+    </article>
+  </div>
+
+  <!-- Hết thẻ -->
+  <div class="card empty" ng-if="!vm.loading && !vm.error && !vm.current">
+    <div class="big" aria-hidden="true">{{vm.done ? '🎉' : '🌿'}}</div>
+    <h2 ng-if="vm.done">Xong rồi! Bạn vừa ôn {{vm.done}} thẻ.</h2>
+    <h2 ng-if="!vm.done">Hôm nay không còn thẻ {{vm.filter | langName:true}} nào cần học</h2>
+    <p>Ôn đúng lúc sắp quên mới là bí quyết nhớ lâu, nên mai quay lại nhé. Trong lúc chờ, hãy luyện thêm nghe, nói, đọc, viết.</p>
+    <p ng-if="vm.other()">
+      Bên {{vm.other().code | langName:true}} vẫn còn <b>{{vm.other().n}}</b> thẻ.
+      <a href="" ng-click="$root.setStudyLang(vm.other().code)">Chuyển sang học {{vm.other().code | langName:true}}</a>
+    </p>
+    <div class="row-btns center">
+      <a class="btn" href="#/listening"><span icon="headphones"></span> Luyện nghe</a>
+      <a class="btn" href="#/reading"><span icon="reading"></span> Luyện đọc</a>
+      <a class="btn" href="#/words"><span icon="plus"></span> Thêm từ mới</a>
+      <a class="btn primary" href="#/">Về tổng quan</a>
+    </div>
+  </div>
+</section>

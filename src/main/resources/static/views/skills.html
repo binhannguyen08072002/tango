@@ -1,0 +1,17 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <h1>Luyện kỹ năng</h1>
+      <p class="sub">Từ vựng mới chỉ là một phần: mỗi ngày dành chút thời gian cho cả nghe, nói, đọc, viết và ngữ pháp.</p>
+    </div>
+  </header>
+
+  <div class="hub-grid">
+    <a class="card hub-card" ng-repeat="c in vm.cards" ng-href="{{c.href}}">
+      <span class="hub-icon"><span ng-if="c.icon" icon="{{c.icon}}"></span><span ng-if="c.kana" lang="ja">{{c.kana}}</span></span>
+      <h2>{{c.name}}</h2>
+      <p>{{c.desc}}</p>
+      <span class="hub-stat" ng-if="c.key && vm.stats[c.key]">Hôm nay {{vm.stats[c.key].today}} · 7 ngày qua {{vm.stats[c.key].week}} lượt</span>
+    </a>
+  </div>
+</section>

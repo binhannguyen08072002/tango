@@ -1,0 +1,15 @@
+target/
+data/
+*.log
+
+### Đáp án đề JLPT chính thức: bản quyền Japan Foundation / JEES, chỉ dùng tự học, không đăng công khai ###
+src/main/resources/static/data/jlpt-official.json
+
+### IDE ###
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath

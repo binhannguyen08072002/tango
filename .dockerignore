@@ -1,0 +1,14 @@
+target/
+data/
+deploy/
+desktop/
+docs/
+.git/
+.github/
+.idea/
+.vscode/
+*.iml
+*.log
+README.md
+Dockerfile
+docker-compose.yml

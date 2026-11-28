@@ -1,0 +1,48 @@
+# Bài đọc tiếng Anh mẫu, chỉ được thêm vào lần chạy đầu tiên.
+# content / translation: mỗi đoạn văn một dòng (bản dịch nên khớp từng câu để luyện nghe, dịch).
+# question: câu hỏi | lựa chọn 1 | lựa chọn 2 | ... | số thứ tự đáp án đúng | giải thích
+
+## My Morning Routine
+level: A2
+tags: daily life
+content:
+I usually wake up at six o'clock. First, I drink a glass of water and open the window. Then I go for a short walk around my neighborhood. The air is fresh and the streets are quiet.
+After the walk, I take a shower and get dressed. For breakfast, I often have bread, eggs and a cup of coffee. I leave home at half past seven and take the bus to work.
+On the bus, I listen to English podcasts. It is a great way to practice listening, and the time goes by quickly.
+translation:
+Tôi thường thức dậy lúc sáu giờ. Đầu tiên, tôi uống một cốc nước và mở cửa sổ. Sau đó tôi đi dạo một vòng ngắn quanh khu phố. Không khí trong lành và đường phố yên tĩnh.
+Sau khi đi dạo, tôi tắm và thay quần áo. Bữa sáng tôi thường ăn bánh mì, trứng và uống một tách cà phê. Tôi ra khỏi nhà lúc bảy rưỡi và đi xe buýt đến chỗ làm.
+Trên xe buýt, tôi nghe podcast tiếng Anh. Đó là cách tuyệt vời để luyện nghe, và thời gian trôi qua rất nhanh.
+question: What does the writer do first after waking up? | Takes a shower | Drinks a glass of water | Goes for a walk | Has breakfast | 2 | "First, I drink a glass of water and open the window."
+question: How does the writer go to work? | By car | On foot | By bus | By train | 3 | "I leave home at half past seven and take the bus to work."
+question: Why does the writer listen to podcasts on the bus? | To fall asleep | To practice listening | To check the news | To learn cooking | 2 | "It is a great way to practice listening."
+
+## A Weekend in Da Lat
+level: A2
+tags: travel
+content:
+Last month, my friends and I spent a weekend in Da Lat. We took a night bus from Ho Chi Minh City and arrived early in the morning. The weather was cool, so we wore jackets all day.
+On Saturday, we rented motorbikes and visited a flower garden and a coffee farm. The coffee was so delicious that I bought two bags for my parents. In the evening, we walked around the night market and tried grilled rice paper.
+On Sunday morning, it rained heavily, so we stayed in a small cafe and played card games. Although the trip was short, it was one of the best weekends of the year.
+translation:
+Tháng trước, tôi và các bạn đã có một kỳ nghỉ cuối tuần ở Đà Lạt. Chúng tôi đi xe khách chuyến đêm từ Thành phố Hồ Chí Minh và đến nơi vào sáng sớm. Thời tiết mát mẻ nên cả ngày chúng tôi đều mặc áo khoác.
+Thứ Bảy, chúng tôi thuê xe máy đi thăm một vườn hoa và một trang trại cà phê. Cà phê ngon đến mức tôi mua hai túi về làm quà cho bố mẹ. Buổi tối, chúng tôi dạo chợ đêm và ăn thử bánh tráng nướng.
+Sáng Chủ nhật trời mưa to, nên chúng tôi ngồi trong một quán cà phê nhỏ và chơi bài. Tuy chuyến đi ngắn nhưng đó là một trong những kỳ nghỉ cuối tuần tuyệt nhất trong năm.
+question: How did they travel to Da Lat? | By plane | By night bus | By motorbike | By train | 2 | "We took a night bus from Ho Chi Minh City."
+question: What did the writer buy for their parents? | Some flowers | Grilled rice paper | Two bags of coffee | A jacket | 3 | "I bought two bags for my parents."
+question: What did they do on Sunday morning? | Visited a coffee farm | Went to the night market | Stayed in a cafe and played cards | Rented motorbikes | 3 | "It rained heavily, so we stayed in a small cafe and played card games."
+
+## Why Learn a Second Language?
+level: B1
+tags: study
+content:
+Learning a second language is not only useful for work or travel. Scientists say that it can also keep our brains healthy. When we switch between two languages, our brain practices focusing and solving problems.
+A new language also opens the door to a new culture. You can enjoy films, songs and books in their original form, and you can make friends from different countries.
+Of course, it takes time and patience. The secret is to practice a little every day instead of studying for many hours once a week. Small daily habits lead to big results.
+translation:
+Học một ngoại ngữ không chỉ có ích cho công việc hay du lịch. Các nhà khoa học cho rằng nó còn giúp não bộ của chúng ta khỏe mạnh. Khi chuyển qua lại giữa hai ngôn ngữ, não bộ được rèn luyện khả năng tập trung và giải quyết vấn đề.
+Một ngôn ngữ mới cũng mở ra cánh cửa đến một nền văn hóa mới. Bạn có thể thưởng thức phim, bài hát và sách ở dạng nguyên bản, và có thể kết bạn với người từ nhiều quốc gia.
+Tất nhiên, việc này cần thời gian và sự kiên nhẫn. Bí quyết là luyện tập một chút mỗi ngày thay vì học liền nhiều giờ mỗi tuần một lần. Những thói quen nhỏ hằng ngày sẽ mang lại kết quả lớn.
+question: According to scientists, what can a second language do? | Make us rich | Keep our brains healthy | Help us sleep better | Replace our first language | 2 | "Scientists say that it can also keep our brains healthy."
+question: What is "the secret" in the last paragraph? | Studying many hours once a week | Practicing a little every day | Watching only films | Travelling abroad | 2 | "The secret is to practice a little every day."
+question: Which benefit is NOT mentioned? | Enjoying books in their original form | Making friends from other countries | Getting a higher salary right away | Practicing focus | 3 | The text does not talk about salary.

@@ -1,0 +1,67 @@
+<!-- Nội dung đầy đủ của một thẻ ôn tập: hiện khi xem thẻ mới và sau khi làm xong thẻ (dùng trong review.html) -->
+
+<!-- Từ vựng -->
+<div class="rv-info" ng-if="vm.w">
+  <div class="fc-term" ng-class="{ja: vm.w.language === 'JA'}" lang="{{vm.w.language === 'JA' ? 'ja' : 'en'}}">{{vm.w.term}}</div>
+  <div class="fc-reading" ng-if="vm.w.reading" lang="{{vm.w.language === 'JA' ? 'ja' : 'en'}}">{{vm.w.reading}}</div>
+  <div class="fc-romaji" ng-if="vm.romaji(vm.w)">{{vm.romaji(vm.w)}}</div>
+  <div class="fc-meaning">{{vm.w.meaning}}</div>
+  <div class="hv-chips" ng-if="vm.wKanji.length" aria-label="Âm Hán Việt">
+    <span class="hv-chip" ng-repeat="k in vm.wKanji" tip="{{k.meaning}}{{k.onyomi ? ' · ' + k.onyomi : ''}}"><span lang="ja">{{k.character}}</span>{{k.hanViet}}</span>
+  </div>
+  <div class="fc-example" ng-if="vm.w.example">
+    <button type="button" class="icon-btn sm" ng-click="vm.sayText($event, vm.w.example)" aria-label="Nghe câu ví dụ"><span icon="sound"></span></button>
+    <div>
+      <p lang="{{vm.w.language === 'JA' ? 'ja' : 'en'}}">{{vm.w.example}}</p>
+      <p class="muted small" ng-if="vm.w.exampleMeaning">{{vm.w.exampleMeaning}}</p>
+    </div>
+  </div>
+  <p class="muted small" ng-if="vm.w.notes">{{vm.w.notes}}</p>
+  <div class="fc-tags" ng-if="vm.w.tags"><span class="tag" ng-repeat="t in vm.tagList(vm.w) track by $index">{{t}}</span></div>
+</div>
+
+<!-- Ngữ pháp -->
+<div class="rv-info" ng-if="vm.g">
+  <div class="fc-term" ng-class="{ja: vm.g.language === 'JA'}" ruby-text="vm.g.title" furigana="vm.furigana"></div>
+  <div class="fc-meaning">{{vm.g.meaning}}</div>
+  <p ng-if="vm.g.structure"><code class="g-code" ng-class="{ja: vm.g.language === 'JA'}" ruby-text="vm.g.structure" furigana="vm.furigana"></code></p>
+  <ul class="ex-list" ng-if="vm.gEx.length">
+    <li ng-repeat="ex in vm.gEx">
+      <button type="button" class="icon-btn sm" ng-click="vm.sayText($event, ex.plain)" aria-label="Nghe câu ví dụ"><span icon="sound"></span></button>
+      <div>
+        <p class="ex-text" ng-class="{ja: vm.g.language === 'JA'}"><span ruby-text="ex.before" furigana="vm.furigana"></span><mark class="key" ng-if="ex.key" ruby-text="ex.key" furigana="vm.furigana"></mark><span ruby-text="ex.after" furigana="vm.furigana"></span></p>
+        <p class="muted small" ng-if="ex.translation">{{ex.translation}}</p>
+      </div>
+    </li>
+  </ul>
+  <p class="muted small rv-left" ng-if="vm.g.explanation">{{vm.g.explanation}}</p>
+</div>
+
+<!-- Kanji -->
+<div class="rv-info" ng-if="vm.k">
+  <div class="fc-kanji-body">
+    <div class="k-stage" ng-click="vm.replay($event)" tip="Bấm để vẽ lại">
+      <div kanji-strokes="vm.k.character" play="vm.kPlay" numbers="true"></div>
+    </div>
+    <div class="k-right">
+      <div>
+        <div class="fc-hv">{{vm.k.hanViet}}</div>
+        <div class="fc-meaning">{{vm.k.meaning}}</div>
+      </div>
+      <dl class="k-info" ng-if="vm.k.onyomi || vm.k.kunyomi">
+        <div ng-if="vm.k.onyomi"><dt>Âm On</dt><dd lang="ja">{{vm.k.onyomi}}</dd></div>
+        <div ng-if="vm.k.kunyomi"><dt>Âm Kun</dt><dd lang="ja">{{vm.k.kunyomi}}</dd></div>
+      </dl>
+      <ul class="ex-list" ng-if="vm.kEx.length">
+        <li ng-repeat="e in vm.kEx">
+          <button type="button" class="icon-btn sm" ng-click="vm.sayExample($event, e)" aria-label="Nghe {{e.word}}"><span icon="sound"></span></button>
+          <div>
+            <p><span class="k-ex-word" lang="ja"><span ng-repeat="p in e.parts" ng-class="{hl: p.on}">{{p.t}}</span></span> <span class="muted" lang="ja">{{e.reading}}</span></p>
+            <p class="muted small">{{e.meaning}}</p>
+          </div>
+        </li>
+      </ul>
+      <a class="small" ng-href="#/kanji?c={{vm.k.character}}">Xem chi tiết và tập viết <span icon="arrow"></span></a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+services:
+  tango:
+    build: .
+    image: tango:latest
+    ports:
+      - "8080:8080"
+    volumes:
+      - tango-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  tango-data:

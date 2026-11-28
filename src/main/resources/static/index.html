@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi" ng-app="tangoApp" ng-strict-di>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tango 単語 · Học tiếng Anh & tiếng Nhật</title>
+  <meta name="description" content="Học tiếng Anh và tiếng Nhật: từ vựng, ngữ pháp, Kanji và luyện 4 kỹ năng nghe, nói, đọc, viết.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23eb6834'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E5%8D%98%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Klee+One:wght@600&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/app.css">
+  <script>
+    // Áp dụng giao diện sáng/tối đã chọn trước khi trang hiện ra (tránh nháy màu)
+    (function () {
+      try {
+        var t = JSON.parse(localStorage.getItem('tango.theme') || '""');
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { /* bỏ qua */ }
+    })();
+  </script>
+</head>
+<body ng-cloak>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#/">
+        <span class="brand-mark" lang="ja">単</span>
+        <span><strong>Tango</strong><small>単語 · Anh – Nhật</small></span>
+      </a>
+
+      <!-- Chọn ngôn ngữ đang học: cả ứng dụng chỉ hiện nội dung của ngôn ngữ này -->
+      <div study-switch class="desk-only"></div>
+
+      <nav class="nav" aria-label="Điều hướng chính">
+        <a href="#/" ng-class="{active: $root.section === ''}"><span icon="home"></span><span>Tổng quan</span></a>
+        <a href="#/review" ng-class="{active: $root.section === 'review'}">
+          <span icon="cards"></span><span>Ôn tập</span>
+          <b class="badge" ng-if="$root.dueTotal > 0">{{$root.dueTotal > 99 ? '99+' : $root.dueTotal}}</b>
+        </a>
+        <a href="#/skills" class="mob-only" ng-class="{active: $root.isSkillSection()}"><span icon="grid"></span><span>Kỹ năng</span></a>
+
+        <div class="nav-label desk-only">Học</div>
+        <a href="#/words" ng-class="{active: $root.section === 'words'}"><span icon="book"></span><span>Từ vựng</span></a>
+        <a href="#/grammar" class="desk-only" ng-class="{active: $root.section === 'grammar'}"><span icon="grammar"></span><span>Ngữ pháp</span></a>
+        <a href="#/kana" class="desk-only" ng-if="$root.studyLang === 'JA'" ng-class="{active: $root.section === 'kana'}"><span class="kana-ic" lang="ja" aria-hidden="true">あ</span><span>Bảng Kana</span></a>
+        <a href="#/kanji" class="desk-only" ng-if="$root.studyLang === 'JA'" ng-class="{active: $root.section === 'kanji'}"><span class="kana-ic" lang="ja" aria-hidden="true">字</span><span>Kanji</span></a>
+
+        <div class="nav-label desk-only">Luyện 4 kỹ năng</div>
+        <a href="#/listening" class="desk-only" ng-class="{active: $root.section === 'listening'}"><span icon="headphones"></span><span>Nghe</span></a>
+        <a href="#/speaking" class="desk-only" ng-class="{active: $root.section === 'speaking'}"><span icon="mic"></span><span>Nói</span></a>
+        <a href="#/reading" class="desk-only" ng-class="{active: $root.section === 'reading'}"><span icon="reading"></span><span>Đọc</span></a>
+        <a href="#/writing" class="desk-only" ng-class="{active: $root.section === 'writing'}"><span icon="pen"></span><span>Viết</span></a>
+
+        <div class="nav-label desk-only">Khác</div>
+        <a href="#/exam" class="desk-only" ng-if="$root.studyLang === 'JA'" ng-class="{active: $root.section === 'exam'}"><span class="kana-ic" lang="ja" aria-hidden="true">試</span><span>Thi thử JLPT N5</span></a>
+        <a href="#/official" class="desk-only" ng-if="$root.studyLang === 'JA'" ng-class="{active: $root.section === 'official'}"><span class="kana-ic" lang="ja" aria-hidden="true">公</span><span>Đề chính thức</span></a>
+        <a href="#/quiz" class="desk-only" ng-class="{active: $root.section === 'quiz'}"><span icon="quiz"></span><span>Kiểm tra từ vựng</span></a>
+        <a href="#/settings" ng-class="{active: $root.section === 'settings'}"><span icon="settings"></span><span>Cài đặt</span></a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button class="btn ghost block" type="button" ng-click="$root.toggleTheme()">
+          <span icon="moon" ng-if="!$root.isDark()"></span>
+          <span icon="sun" ng-if="$root.isDark()"></span>
+          {{$root.isDark() ? 'Giao diện sáng' : 'Giao diện tối'}}
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div study-switch class="mob-only"></div>
+      <div ng-view></div>
+    </main>
+  </div>
+
+  <div class="toasts" aria-live="polite">
+    <div class="toast" ng-repeat="t in $root.toasts" ng-class="t.type">{{t.text}}</div>
+  </div>
+
+  <!-- AngularJS lấy từ WebJar (Maven), không cần CDN -->
+  <script src="webjars/angular/1.8.3/angular.min.js"></script>
+  <script src="webjars/angular-route/1.8.3/angular-route.min.js"></script>
+
+  <script src="js/app.js"></script>
+  <script src="js/services/prefs.js"></script>
+  <script src="js/services/study.js"></script>
+  <script src="js/services/api.js"></script>
+  <script src="js/services/tts.js"></script>
+  <script src="js/services/stt.js"></script>
+  <script src="js/services/japanese.js"></script>
+  <script src="js/services/text.js"></script>
+  <script src="js/services/kanji.js"></script>
+  <script src="js/services/stroke-check.js"></script>
+  <script src="js/services/answer-check.js"></script>
+  <script src="js/directives.js"></script>
+  <script src="js/controllers/dashboard.js"></script>
+  <script src="js/controllers/review.js"></script>
+  <script src="js/controllers/words.js"></script>
+  <script src="js/controllers/grammar.js"></script>
+  <script src="js/controllers/grammar-practice.js"></script>
+  <script src="js/controllers/reading.js"></script>
+  <script src="js/controllers/reader.js"></script>
+  <script src="js/controllers/listening.js"></script>
+  <script src="js/controllers/speaking.js"></script>
+  <script src="js/controllers/writing.js"></script>
+  <script src="js/controllers/skills.js"></script>
+  <script src="js/controllers/quiz.js"></script>
+  <script src="js/controllers/exam.js"></script>
+  <script src="js/controllers/official.js"></script>
+  <script src="js/controllers/kana.js"></script>
+  <script src="js/controllers/kanji.js"></script>
+  <script src="js/controllers/kanji-practice.js"></script>
+  <script src="js/controllers/settings.js"></script>
+</body>
+</html>

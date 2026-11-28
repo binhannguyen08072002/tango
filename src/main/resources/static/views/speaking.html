@@ -1,0 +1,116 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <h1>Luyện nói</h1>
+      <p class="sub">Bấm micro rồi nói, trình duyệt sẽ nghe và chấm xem bạn phát âm đúng bao nhiêu phần trăm so với câu mẫu.</p>
+    </div>
+  </header>
+
+  <div class="notice" ng-if="!vm.sttOk">
+    Trình duyệt này chưa hỗ trợ nhận dạng giọng nói, bạn vẫn luyện được bằng cách nghe mẫu, nói theo rồi <b>tự chấm</b>.
+    Muốn được máy chấm điểm, hãy mở ứng dụng bằng <b>Google Chrome</b> hoặc <b>Microsoft Edge</b> (cần có mạng và micro).
+  </div>
+
+  <!-- ===================== 1. Chọn bài ===================== -->
+  <div class="card" ng-if="vm.state === 'setup'">
+    <div class="setup-block">
+      <h2>Dạng bài</h2>
+      <div class="mode-grid three">
+        <button type="button" class="mode" ng-repeat="m in vm.modes" ng-class="{on: vm.cfg.mode === m.id}" ng-click="vm.cfg.mode = m.id">
+          <span icon="{{m.icon}}"></span><b>{{m.name}}</b><span>{{m.desc}}</span>
+        </button>
+      </div>
+    </div>
+    <div class="setup-block">
+      <div class="setup-row">
+        <div class="field">
+          <label for="s-source">Lấy câu từ</label>
+          <select id="s-source" class="select" ng-model="vm.cfg.source" ng-options="s.id as s.name for s in vm.sources"></select>
+        </div>
+        <div class="field">
+          <label>Số câu</label>
+          <div class="seg"><button type="button" ng-repeat="n in vm.counts" ng-class="{on: vm.cfg.count === n}" ng-click="vm.cfg.count = n">{{n}}</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="setup-block">
+      <div class="error-box" ng-if="vm.error">{{vm.error}}</div>
+      <div><button type="button" class="btn primary lg" ng-click="vm.start()">Bắt đầu <span icon="arrow"></span></button></div>
+    </div>
+  </div>
+
+  <!-- ===================== 2. Đang luyện ===================== -->
+  <div class="practice-wrap" ng-if="vm.state === 'playing' && vm.it">
+    <div class="quiz-top">
+      <span>Câu <b>{{vm.i + 1}}</b>/{{vm.items.length}}</span>
+      <div class="progress"><span ng-style="{width: (100 * (vm.i + (vm.it.attempts ? 1 : 0)) / vm.items.length) + '%'}"></span></div>
+      <button type="button" class="btn ghost sm" ng-click="vm.quit()">Thoát</button>
+    </div>
+
+    <div class="card q-card">
+      <div class="q-prompt">
+        <span class="q-label">{{vm.mode === 'translate' ? 'Nói câu này bằng ' + (vm.lang | langName:true) : (vm.mode === 'shadow' ? 'Nghe rồi nhắc lại' : 'Đọc to câu sau')}}</span>
+        <p class="sentence-big" ng-if="vm.mode === 'translate'">“{{vm.it.s.translation}}”</p>
+        <p class="sentence-big" ng-if="vm.mode !== 'translate'" ng-class="{ja: vm.lang === 'JA', 'hidden-text': !vm.it.revealed}"
+           ng-click="vm.reveal()" tip="{{vm.it.revealed ? '' : 'Bấm để hiện câu'}}" lang="{{vm.lang === 'JA' ? 'ja' : 'en'}}">{{vm.it.s.text}}</p>
+        <p class="muted small" ng-if="vm.mode === 'read' && vm.it.s.translation">{{vm.it.s.translation}}</p>
+      </div>
+
+      <div class="result-row">
+        <button type="button" class="btn" ng-click="vm.listenSample()" ng-disabled="!vm.ttsOk"><span icon="sound"></span> Nghe mẫu</button>
+        <button type="button" class="btn ghost" ng-click="vm.listenSample(true)" ng-disabled="!vm.ttsOk">Nghe chậm</button>
+      </div>
+
+      <div class="big-play" ng-if="vm.sttOk">
+        <button type="button" class="mic-btn" ng-class="{on: vm.listening}" ng-click="vm.record()"
+                aria-label="{{vm.listening ? 'Dừng nghe' : 'Bấm để nói'}}"><span icon="mic"></span></button>
+        <span class="small muted">{{vm.listening ? 'Đang nghe… nói xong sẽ tự dừng' : 'Bấm micro rồi nói'}}</span>
+        <p class="transcript" ng-if="vm.listening && vm.interim">{{vm.interim}}</p>
+      </div>
+      <div class="error-box" ng-if="vm.micError">{{vm.micError}}</div>
+
+      <div class="row-btns center" ng-if="!vm.sttOk">
+        <button type="button" class="btn" ng-click="vm.selfRate(100)"><span icon="check"></span> Mình nói tốt</button>
+        <button type="button" class="btn" ng-click="vm.selfRate(50)">Chưa tốt lắm</button>
+      </div>
+
+      <div class="feedback" ng-if="vm.it.result" ng-class="vm.it.result.score >= 70 ? 'right' : 'wrong'">
+        <div class="verdict">
+          <span class="score-badge" ng-class="vm.badge(vm.it.result.score)">{{vm.it.result.score}}%</span>
+          {{vm.feedback(vm.it.result.score)}}
+        </div>
+        <p class="small muted">Máy nghe được: “{{vm.it.transcript}}”</p>
+        <p class="diff" ng-class="{ja: vm.lang === 'JA'}"><span ng-repeat="op in vm.it.result.ops track by $index" ng-class="op.type">{{op.text}}{{vm.it.result.sep}}</span></p>
+        <div class="diff-legend"><span class="good-text">Xanh: nói đúng</span><span class="bad-text">Đỏ: chưa nghe rõ / thiếu</span><span>Gạch ngang: thừa</span></div>
+        <p class="small faint" ng-if="vm.it.attempts > 1">Đã thử {{vm.it.attempts}} lần · điểm cao nhất {{vm.it.best}}%</p>
+      </div>
+
+      <button type="button" class="btn primary lg block" ng-click="vm.next()" ng-disabled="!vm.it.attempts && vm.sttOk && !vm.micError">
+        {{vm.i < vm.items.length - 1 ? 'Câu tiếp' : 'Xem kết quả'}}
+      </button>
+      <button type="button" class="btn ghost sm" ng-if="!vm.it.attempts" ng-click="vm.next()">Bỏ qua câu này</button>
+    </div>
+  </div>
+
+  <!-- ===================== 3. Kết quả ===================== -->
+  <div class="card" ng-if="vm.state === 'result'">
+    <div class="result-head">
+      <div class="result-score" ng-class="{'good-text': vm.avg >= 80}">{{vm.avg}}%</div>
+      <div>
+        <h2>{{vm.avg >= 80 ? 'Phát âm rất tốt!' : (vm.avg >= 50 ? 'Khá ổn, luyện thêm mỗi ngày nhé!' : 'Cứ nói to và chậm, rồi sẽ tiến bộ!')}}</h2>
+        <p class="muted">{{vm.items.length}} câu · {{vm.lang | langName}}</p>
+      </div>
+    </div>
+    <ul class="wrong-list" style="margin-top: 18px;">
+      <li ng-repeat="it in vm.items">
+        <span class="score-badge" ng-class="vm.badge(it.best || 0)">{{it.best === null ? '–' : it.best + '%'}}</span>
+        <span class="term" ng-class="{ja: vm.lang === 'JA'}" style="font-size: 16px;">{{it.s.text}}</span>
+        <span class="muted small">{{it.s.translation}}</span>
+      </li>
+    </ul>
+    <div class="row-btns" style="margin-top: 18px;">
+      <button type="button" class="btn" ng-click="vm.state = 'setup'">Đổi bài</button>
+      <button type="button" class="btn primary" ng-click="vm.start()">Luyện bài mới</button>
+    </div>
+  </div>
+</section>

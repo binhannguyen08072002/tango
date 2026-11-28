@@ -1,0 +1,113 @@
+# Ngữ pháp tiếng Nhật mẫu (N5–N4), chỉ được thêm vào lần chạy đầu tiên.
+# Furigana viết dạng 漢字{かんじ}. Dấu cách giữa các cụm dùng cho bài sắp xếp câu (được ẩn khi hiển thị).
+# Trong câu: [đáp án đúng/phương án sai/phương án sai] dùng cho bài tập điền chỗ trống.
+
+## 〜は〜です
+level: N5
+meaning: A là B (câu khẳng định lịch sự)
+structure: N1 は N2 です · Phủ định: N1 は N2 じゃありません · Hỏi: N1 は N2 ですか
+explanation: は (đọc là "wa") đánh dấu chủ đề của câu, です làm câu lịch sự. Thêm か ở cuối để thành câu hỏi.
+example: 私{わたし}は ベトナム人{じん}[です/ます/が]。 | Tôi là người Việt Nam.
+example: 田中{たなか}さんは 先生{せんせい}[じゃありません/ではありました/です]。 | Anh Tanaka không phải là giáo viên.
+example: あの 人{ひと}は だれ[ですか/ますか/でか]。 | Người kia là ai vậy?
+tags: câu cơ bản
+
+## 〜ます・〜ません・〜ました
+level: N5
+meaning: Động từ thể lịch sự: hiện tại / tương lai, phủ định, quá khứ
+structure: V-ます · V-ません · V-ました · V-ませんでした
+explanation: Thể ます dùng khi nói chuyện lịch sự. Đổi đuôi để chia thì: 食べます (ăn) → 食べません (không ăn) → 食べました (đã ăn) → 食べませんでした (đã không ăn).
+example: 毎朝{まいあさ} 七時{しちじ}に [起{お}きます/起{お}きません/起{お}きた]。 | Mỗi sáng tôi dậy lúc 7 giờ.
+example: 昨日{きのう} 映画{えいが}を [見{み}ました/見{み}ます/見{み}ません]。 | Hôm qua tôi đã xem phim.
+example: 私{わたし}は お酒{さけ}を [飲{の}みません/飲{の}みました/飲{の}む]。 | Tôi không uống rượu.
+tags: động từ
+
+## 〜たいです
+level: N5
+meaning: Muốn làm gì (mong muốn của người nói)
+structure: V-ます (bỏ ます) + たいです · Phủ định: 〜たくないです
+explanation: Dùng để nói mong muốn của chính mình. Không dùng để nói trực tiếp mong muốn của người khác.
+example: 夏休{なつやす}みに 日本{にほん}へ [行{い}きたい/行{い}くたい/行{い}きたく]です。 | Kỳ nghỉ hè tôi muốn đi Nhật Bản.
+example: 冷{つめ}たい 水{みず}が [飲{の}みたい/飲{の}むたい/飲{の}みます]です。 | Tôi muốn uống nước lạnh.
+example: 今日{きょう}は どこにも [行{い}きたくない/行{い}きたいない/行{い}かないたい]です。 | Hôm nay tôi chẳng muốn đi đâu cả.
+tags: mong muốn
+
+## 〜てください
+level: N5
+meaning: Hãy (làm gì): nhờ vả, yêu cầu một cách lịch sự
+structure: V-て + ください · Đừng làm: V-ない + でください
+explanation: Dùng để nhờ hoặc hướng dẫn người khác làm gì. Muốn bảo đừng làm gì thì dùng 〜ないでください.
+example: ここに 名前{なまえ}を [書{か}いてください/書{か}きてください/書{か}くください]。 | Hãy viết tên vào đây.
+example: もう 少{すこ}し ゆっくり [話{はな}してください/話{はな}しください/話{はな}すてください]。 | Hãy nói chậm hơn một chút.
+example: 教室{きょうしつ}で 写真{しゃしん}を [撮{と}らないでください/撮{と}らなくてください/撮{と}ってないください]。 | Đừng chụp ảnh trong lớp học.
+tags: nhờ vả
+
+## 〜てもいいです
+level: N5
+meaning: Làm … cũng được (xin phép / cho phép)
+structure: V-て + もいいです · Xin phép: V-て + もいいですか
+explanation: Thêm か để xin phép: 〜てもいいですか (Tôi … có được không?). Đồng ý: はい、いいですよ。Từ chối nhẹ nhàng: すみません、ちょっと…。
+example: ここで 写真{しゃしん}を [撮{と}ってもいいですか/撮{と}ってもいけませんか/撮{と}るもいいですか]。 | Tôi chụp ảnh ở đây có được không?
+example: この ペンを [使{つか}ってもいいです/使{つか}うもいいです/使{つか}いてもいいです]よ。 | Bạn dùng cái bút này cũng được đấy.
+example: 窓{まど}を [開{あ}けてもいいですか/開{あ}けるもいいですか/開{あ}けたもいいですか]。 | Tôi mở cửa sổ có được không?
+tags: xin phép
+
+## 〜てはいけません
+level: N5
+meaning: Không được làm … (cấm đoán)
+structure: V-て + はいけません
+explanation: Dùng để nói quy định hoặc điều cấm, thường gặp trong nội quy, biển báo.
+example: 図書館{としょかん}で 大{おお}きい 声{こえ}で [話{はな}してはいけません/話{はな}してもいいです/話{はな}すはいけません]。 | Không được nói to trong thư viện.
+example: ここに 車{くるま}を [止{と}めてはいけません/止{と}めるはいけません/止{と}めてはいけます]。 | Không được đỗ xe ở đây.
+example: テストの 時{とき}、 辞書{じしょ}を [使{つか}ってはいけません/使{つか}ってはいいです/使{つか}うはいけません]。 | Khi làm bài kiểm tra không được dùng từ điển.
+tags: cấm đoán
+
+## 〜たことがあります
+level: N4
+meaning: Đã từng làm gì (kinh nghiệm)
+structure: V-た + ことがあります · Chưa từng: V-た + ことがありません
+explanation: Nói về trải nghiệm trong quá khứ. Không dùng cho việc vừa mới làm gần đây như hôm qua, hôm nay.
+example: 私{わたし}は 富士山{ふじさん}に [登{のぼ}ったことがあります/登{のぼ}ることがあります/登{のぼ}ったがあります]。 | Tôi đã từng leo núi Phú Sĩ.
+example: すしを [食{た}べたことがありますか/食{た}べることがありますか/食{た}べたのがありますか]。 | Bạn đã từng ăn sushi chưa?
+example: まだ 日本{にほん}へ [行{い}ったことがありません/行{い}ったことがあります/行{い}くことがないです]。 | Tôi chưa từng đến Nhật Bản.
+tags: kinh nghiệm
+
+## 〜ています
+level: N5
+meaning: Đang làm gì (hành động đang diễn ra) hoặc trạng thái kéo dài
+structure: V-て + います
+explanation: Diễn tả hành động đang tiếp diễn, thói quen lặp lại hoặc kết quả còn lưu lại, ví dụ 結婚しています (đã kết hôn), 住んでいます (đang sống).
+example: 今{いま}、 雨{あめ}が [降{ふ}っています/降{ふ}ります/降{ふ}るています]。 | Bây giờ trời đang mưa.
+example: 兄{あに}は 東京{とうきょう}に [住{す}んでいます/住{す}みています/住{す}むています]。 | Anh trai tôi đang sống ở Tokyo.
+example: 子{こ}どもたちは 公園{こうえん}で [遊{あそ}んでいます/遊{あそ}びています/遊{あそ}ぶています]。 | Bọn trẻ đang chơi ở công viên.
+tags: tiếp diễn
+
+## 〜から (lý do)
+level: N5
+meaning: Vì … nên … (nêu lý do)
+structure: Câu chỉ lý do + から、câu chỉ kết quả
+explanation: Vế đứng trước から là lý do. Trước から có thể dùng thể lịch sự hoặc thể thường.
+example: 時間{じかん}が ない[から/けど/まで]、 タクシーで 行{い}きます。 | Vì không có thời gian nên tôi đi taxi.
+example: 頭{あたま}が 痛{いた}い[から/のに/でも]、 今日{きょう}は 休{やす}みます。 | Vì đau đầu nên hôm nay tôi nghỉ.
+example: とても おいしかった[から/のに/まで]、 たくさん 食{た}べました。 | Vì rất ngon nên tôi đã ăn rất nhiều.
+tags: lý do
+
+## 〜より〜のほうが
+level: N5
+meaning: B … hơn A (so sánh hai thứ)
+structure: A より B のほうが + tính từ · Hỏi: A と B と、どちらが … ですか
+explanation: より đứng sau thứ đem ra so sánh. Khi hỏi chọn một trong hai thứ thì dùng どちら.
+example: 電車{でんしゃ}[より/から/まで] バスの ほうが 安{やす}いです。 | Xe buýt rẻ hơn tàu điện.
+example: 犬{いぬ}より 猫{ねこ}[のほうが/のほうに/がほう] 好{す}きです。 | Tôi thích mèo hơn chó.
+example: 夏{なつ}と 冬{ふゆ}と、 [どちらが/どれが/なにが] 好{す}きですか。 | Mùa hè và mùa đông, bạn thích mùa nào hơn?
+tags: so sánh
+
+## 〜なければなりません
+level: N4
+meaning: Phải làm gì (nghĩa vụ, bắt buộc)
+structure: V-ない (bỏ い) + ければなりません
+explanation: Diễn tả việc bắt buộc phải làm. Trong văn nói thân mật thường rút gọn thành 〜なきゃ.
+example: 明日{あした}は 早{はや}く [起{お}きなければなりません/起{お}きなくてもいいです/起{お}きるなければなりません]。 | Ngày mai tôi phải dậy sớm.
+example: 毎日{まいにち} 薬{くすり}を [飲{の}まなければなりません/飲{の}みなければなりません/飲{の}まないければなりません]。 | Ngày nào tôi cũng phải uống thuốc.
+example: 金曜日{きんようび}までに レポートを [出{だ}さなければなりません/出{だ}しなければなりません/出{だ}すなければなりません]。 | Tôi phải nộp báo cáo trước thứ Sáu.
+tags: nghĩa vụ

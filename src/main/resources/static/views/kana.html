@@ -1,0 +1,100 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <h1>Bảng chữ Kana</h1>
+      <p class="sub">Bấm vào chữ để nghe phát âm. Học xong hàng nào thì luyện ngay hàng đó ở khung bên cạnh.</p>
+    </div>
+    <div class="seg" role="radiogroup" aria-label="Bảng chữ">
+      <button type="button" ng-class="{on: vm.script === 'hira'}" ng-click="vm.setScript('hira')">Hiragana <span lang="ja">ひらがな</span></button>
+      <button type="button" ng-class="{on: vm.script === 'kata'}" ng-click="vm.setScript('kata')">Katakana <span lang="ja">カタカナ</span></button>
+    </div>
+  </header>
+
+  <div class="kana-layout">
+    <!-- Bảng chữ -->
+    <div class="card">
+      <div class="kana-group" ng-repeat="g in vm.groups">
+        <h2>{{g.title}}</h2>
+        <p class="muted small">{{g.desc}}</p>
+        <div class="kana-grid" ng-class="'cols-' + g.cols">
+          <button type="button" class="kana-cell" ng-repeat="c in g.cells track by $index"
+                  ng-class="{blank: !c, active: c && vm.active === c}" ng-click="vm.play(c)" ng-disabled="!c"
+                  aria-label="{{c ? vm.display(c[0]) + ' ' + c[1] : ''}}">
+            <span class="k" lang="ja">{{c ? vm.display(c[0]) : ''}}</span>
+            <span class="r">{{c[1]}}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Luyện tập -->
+    <div class="card practice">
+      <h2>Luyện nhận mặt chữ</h2>
+
+      <!-- Chọn hàng -->
+      <div ng-if="!vm.p" class="practice" style="position: static; gap: 14px;">
+        <p class="muted small">Chọn các hàng muốn luyện:</p>
+        <div class="row-chips">
+          <button type="button" class="chip-toggle" ng-repeat="r in vm.allRows" ng-class="{on: vm.selected[r.id]}"
+                  ng-click="vm.toggleRow(r.id)" lang="ja" aria-pressed="{{!!vm.selected[r.id]}}">{{vm.display(r.name)}}</button>
+        </div>
+        <div class="row-btns">
+          <button type="button" class="btn ghost sm" ng-click="vm.selectRows('basic')">Âm cơ bản</button>
+          <button type="button" class="btn ghost sm" ng-click="vm.selectRows('all')">Chọn tất cả</button>
+          <button type="button" class="btn ghost sm" ng-click="vm.selectRows('none')">Bỏ chọn</button>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Cách luyện">
+          <button type="button" ng-class="{on: vm.mode === 'type'}" ng-click="vm.setMode('type')">Nhìn chữ, gõ romaji</button>
+          <button type="button" ng-class="{on: vm.mode === 'choose'}" ng-click="vm.setMode('choose')">Nhìn romaji, chọn chữ</button>
+        </div>
+        <button type="button" class="btn primary lg block" ng-click="vm.start()" ng-disabled="!vm.pool().length">
+          Bắt đầu luyện {{vm.pool().length}} chữ
+        </button>
+      </div>
+
+      <!-- Đang luyện -->
+      <div ng-if="vm.p">
+        <div class="practice-stats">
+          <span>Đúng <b>{{vm.p.correct}}</b>/{{vm.p.total}}</span>
+          <span>Chuỗi <b>{{vm.p.streak}}</b></span>
+          <span ng-if="vm.p.best > 2">Kỷ lục <b>{{vm.p.best}}</b></span>
+          <button type="button" class="btn ghost sm" ng-click="vm.stop()">Dừng</button>
+        </div>
+
+        <!-- Nhìn chữ, gõ romaji -->
+        <div ng-if="vm.mode === 'type'">
+          <div class="big-kana" lang="ja" ng-class="{'good-text': vm.p.cur.answered && vm.p.cur.correct, 'bad-text': vm.p.cur.answered && !vm.p.cur.correct}">
+            {{vm.display(vm.p.cur.cell[0])}}
+          </div>
+          <form class="type-row" ng-submit="vm.answerType()" autocomplete="off">
+            <input class="input" ng-model="vm.p.cur.input" ng-readonly="vm.p.cur.answered" auto-focus aria-label="Romaji"
+                   autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Gõ romaji, vd: ka"
+                   ng-class="{right: vm.p.cur.answered && vm.p.cur.correct, wrong: vm.p.cur.answered && !vm.p.cur.correct}">
+            <button type="submit" class="btn primary lg">{{vm.p.cur.answered ? 'Tiếp' : 'Kiểm tra'}}</button>
+          </form>
+        </div>
+
+        <!-- Nhìn romaji, chọn chữ -->
+        <div ng-if="vm.mode === 'choose'">
+          <div class="big-romaji">{{vm.p.cur.cell[1]}}</div>
+          <div class="options kana-options">
+            <button type="button" class="option" ng-repeat="o in vm.p.cur.options track by $index"
+                    ng-class="vm.optionClass(o)" ng-click="vm.answerChoose(o)" ng-disabled="vm.p.cur.answered" lang="ja">
+              {{vm.display(o[0])}}
+            </button>
+          </div>
+          <button type="button" class="btn block" style="margin-top: 10px;" ng-if="vm.p.cur.answered && !vm.p.cur.correct" ng-click="vm.next()">Tiếp</button>
+        </div>
+
+        <div class="feedback wrong" style="margin-top: 12px;" ng-if="vm.p.cur.answered && !vm.p.cur.correct">
+          <div class="verdict"><span icon="x"></span> Chưa đúng: <span lang="ja">{{vm.display(vm.p.cur.cell[0])}}</span> đọc là “{{vm.p.cur.cell[1]}}”</div>
+        </div>
+
+        <div class="mistakes" style="margin-top: 16px;" ng-if="vm.p.mistakeList.length">
+          <span class="small muted">Hay nhầm:</span>
+          <span class="tag" ng-repeat="m in vm.p.mistakeList"><span lang="ja">{{vm.display(m.kana)}}</span>&nbsp;= {{m.romaji}} ×{{m.count}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

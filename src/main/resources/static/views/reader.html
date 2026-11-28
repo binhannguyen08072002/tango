@@ -1,0 +1,122 @@
+<section class="page reader">
+  <header class="page-head">
+    <div>
+      <a class="small" href="#/reading"><span icon="back"></span> Thư viện bài đọc</a>
+      <h1 ng-class="{ja: vm.lang === 'JA'}" ruby-text="vm.p.title" furigana="vm.furigana" ng-if="vm.p"></h1>
+      <div class="passage-meta" ng-if="vm.p" style="margin-top: 6px;">
+        <span class="lang-chip sm" ng-class="vm.lang | lowercase">{{vm.lang | langName}}</span>
+        <span class="tag" ng-if="vm.p.level">{{vm.p.level}}</span>
+        <span ng-if="vm.p.timesRead">Đã đọc {{vm.p.timesRead}} lần</span>
+        <span ng-if="vm.p.bestScore !== null">· điểm cao nhất {{vm.p.bestScore}}%</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="error-box" ng-if="vm.error">{{vm.error}}</div>
+  <div class="loading" ng-if="!vm.p && !vm.error"><span class="spinner"></span></div>
+
+  <div ng-if="vm.p" class="reader-layout">
+    <div class="reader-toolbar">
+      <button type="button" class="btn" ng-class="{primary: !vm.playing}" ng-click="vm.togglePlay()">
+        <span icon="play" ng-if="!vm.playing"></span><span icon="pause" ng-if="vm.playing"></span>
+        {{vm.playing ? 'Dừng đọc' : (vm.current >= 0 ? 'Đọc tiếp' : 'Nghe cả bài')}}
+      </button>
+      <label class="check small">Tốc độ
+        <select class="select" style="width: auto; height: 34px;" ng-model="vm.rate" ng-change="vm.saveRate()"
+                ng-options="r as (r + 'x') for r in [0.6, 0.75, 0.9, 1, 1.15]"></select>
+      </label>
+      <div class="seg" aria-label="Cỡ chữ">
+        <button type="button" ng-click="vm.bigger(-2)" aria-label="Chữ nhỏ hơn">A−</button>
+        <button type="button" ng-click="vm.bigger(2)" aria-label="Chữ to hơn">A+</button>
+      </div>
+      <label class="check" ng-if="vm.lang === 'JA'"><input type="checkbox" ng-model="vm.furigana" ng-change="vm.saveFurigana()"> Furigana</label>
+      <label class="check" ng-if="vm.transParas.length"><input type="checkbox" ng-model="vm.showTrans"> Bản dịch</label>
+    </div>
+
+    <article class="card">
+      <div class="reader-text" ng-class="{ja: vm.lang === 'JA'}" lang="{{vm.lang === 'JA' ? 'ja' : 'en'}}"
+           ng-style="{'font-size': vm.fontSize + 'px'}">
+        <div ng-repeat="para in vm.paras track by $index" class="reader-para">
+          <p><span ng-repeat="s in para track by s.i"><span class="sent" ng-class="{now: vm.current === s.i}"
+                ng-click="vm.playSentence(s)" ruby-text="s.text" furigana="vm.furigana"></span>{{vm.lang === 'JA' ? '' : ' '}}</span></p>
+          <p class="trans-box" ng-if="vm.showTrans && vm.transParas[$index]">{{vm.transParas[$index]}}</p>
+        </div>
+      </div>
+      <p class="hint" style="margin-top: 8px;">Bấm vào một câu để nghe câu đó · bôi đen một từ để thêm vào sổ từ vựng.</p>
+    </article>
+
+    <!-- Câu hỏi đọc hiểu -->
+    <div class="card" ng-if="vm.p.questions.length">
+      <div class="card-head">
+        <h2>Câu hỏi đọc hiểu</h2>
+        <span class="score-badge" ng-if="vm.result" ng-class="vm.result.score >= 80 ? 'good' : (vm.result.score >= 50 ? 'mid' : 'low')">{{vm.result.score}}%</span>
+      </div>
+      <div class="q-block" ng-repeat="q in vm.p.questions" ng-init="qi = $index">
+        <p><b>{{qi + 1}}.</b> <span ng-class="{ja: vm.lang === 'JA'}" ruby-text="q.question" furigana="vm.furigana"></span></p>
+        <div class="q-options">
+          <button type="button" class="option" ng-repeat="o in q.options track by $index"
+                  ng-class="vm.optionClass(q, qi, $index)" ng-click="vm.choose(qi, $index)" ng-disabled="vm.result">
+            <span ng-class="{ja: vm.lang === 'JA'}" ruby-text="o" furigana="vm.furigana"></span>
+          </button>
+        </div>
+        <p class="small muted" ng-if="vm.result && q.explanation"><span icon="sparkle"></span> {{q.explanation}}</p>
+      </div>
+      <div class="row-btns">
+        <button type="button" class="btn primary" ng-if="!vm.result" ng-click="vm.submit()" ng-disabled="!vm.allAnswered()">Nộp bài</button>
+        <button type="button" class="btn" ng-if="vm.result" ng-click="vm.retry()"><span icon="refresh"></span> Làm lại</button>
+        <a class="btn" href="#/reading">Bài khác</a>
+      </div>
+    </div>
+    <div class="card" ng-if="!vm.p.questions.length">
+      <div class="row-btns">
+        <button type="button" class="btn primary" ng-if="!vm.result" ng-click="vm.submit()"><span icon="check"></span> Đánh dấu đã đọc xong</button>
+        <span class="good-text" ng-if="vm.result"><span icon="check"></span> Đã ghi nhận</span>
+        <a class="btn" href="#/reading">Bài khác</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nút nổi khi bôi đen chữ -->
+  <button type="button" class="btn primary sm sel-pop" ng-if="vm.selPop" ng-mousedown="$event.preventDefault()"
+          ng-click="vm.openQuickAdd()" ng-style="{top: vm.selPop.top + 'px', left: vm.selPop.left + 'px'}">
+    <span icon="plus"></span> Thêm “{{vm.selPop.text}}” vào sổ từ
+  </button>
+
+  <!-- Thêm nhanh vào sổ từ -->
+  <div class="modal-backdrop" ng-if="vm.quick" backdrop-close="vm.quick = null">
+    <form class="modal" role="dialog" aria-modal="true" aria-labelledby="quick-title" novalidate ng-submit="vm.saveQuick()">
+      <div class="modal-head">
+        <h2 id="quick-title">Thêm vào sổ từ vựng</h2>
+        <button type="button" class="icon-btn" ng-click="vm.quick = null" aria-label="Đóng"><span icon="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="grid-2">
+          <div class="field">
+            <label for="q-term">Từ</label>
+            <div class="input-wrap">
+              <input id="q-term" class="input" ng-model="vm.quick.term" maxlength="200" ng-class="{ja: vm.lang === 'JA'}">
+              <button type="button" class="icon-btn sm" ng-click="vm.sayQuick()" aria-label="Nghe thử"><span icon="sound"></span></button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="q-reading">{{vm.lang === 'JA' ? 'Cách đọc' : 'Phiên âm'}}</label>
+            <input id="q-reading" class="input" ng-model="vm.quick.reading" maxlength="200">
+          </div>
+        </div>
+        <div class="field" ng-class="{err: vm.quickError}">
+          <label for="q-meaning">Nghĩa tiếng Việt *</label>
+          <input id="q-meaning" class="input" ng-model="vm.quick.meaning" maxlength="500" auto-focus autocomplete="off">
+          <span class="err-msg" ng-if="vm.quickError">{{vm.quickError}}</span>
+        </div>
+        <div class="field">
+          <label for="q-example">Câu ví dụ (lấy từ bài đọc)</label>
+          <textarea id="q-example" class="textarea" rows="2" ng-model="vm.quick.example" maxlength="1000"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn ghost" ng-click="vm.quick = null">Huỷ</button>
+        <button type="submit" class="btn primary">Thêm vào sổ</button>
+      </div>
+    </form>
+  </div>
+</section>

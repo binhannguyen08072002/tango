@@ -1,0 +1,122 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <a class="small" href="#/grammar"><span icon="back"></span> Sổ tay ngữ pháp</a>
+      <h1>Luyện ngữ pháp</h1>
+      <p class="sub">Bài tập tạo tự động từ câu ví dụ trong sổ tay: điền vào chỗ trống và sắp xếp câu.</p>
+    </div>
+  </header>
+
+  <!-- ===================== 1. Chọn bài ===================== -->
+  <div class="card" ng-if="vm.state === 'setup'">
+    <div class="setup-block">
+      <div class="setup-row">
+        <div class="field">
+          <label>Số câu</label>
+          <div class="seg" role="radiogroup" aria-label="Số câu">
+            <button type="button" ng-repeat="n in vm.counts" ng-class="{on: vm.cfg.count === n}" ng-click="vm.cfg.count = n">{{n}}</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="gp-level">Trình độ</label>
+          <select id="gp-level" class="select" ng-model="vm.cfg.level" ng-options="l as l for l in vm.levels">
+            <option value="">Tất cả</option>
+          </select>
+        </div>
+        <label class="check" ng-if="vm.cfg.lang === 'JA'"><input type="checkbox" ng-model="vm.furigana"> Hiện furigana</label>
+      </div>
+    </div>
+    <div class="setup-block">
+      <div class="error-box" ng-if="vm.error">{{vm.error}}</div>
+      <div><button type="button" class="btn primary lg" ng-click="vm.start()">Bắt đầu <span icon="arrow"></span></button></div>
+    </div>
+  </div>
+
+  <!-- ===================== 2. Làm bài ===================== -->
+  <div class="quiz-wrap" ng-if="vm.state === 'playing' && vm.q">
+    <div class="quiz-top">
+      <span>Câu <b>{{vm.i + 1}}</b>/{{vm.questions.length}}</span>
+      <div class="progress"><span ng-style="{width: (100 * (vm.i + (vm.q.answered ? 1 : 0)) / vm.questions.length) + '%'}"></span></div>
+      <span>Đúng <b>{{vm.score}}</b></span>
+      <button type="button" class="btn ghost sm" ng-click="vm.quit()">Thoát</button>
+    </div>
+
+    <div class="card q-card">
+      <!-- Điền chỗ trống -->
+      <div ng-if="vm.q.type === 'cloze'" class="q-prompt">
+        <span class="q-label">Chọn từ thích hợp điền vào chỗ trống</span>
+        <p class="sentence-big" ng-class="{ja: vm.lang === 'JA'}" lang="{{vm.lang === 'JA' ? 'ja' : 'en'}}"><span ruby-text="vm.q.ex.before" furigana="vm.furigana"></span><mark class="key" ng-if="vm.q.answered" ruby-text="vm.q.ex.key" furigana="vm.furigana"></mark><span class="blank" ng-if="!vm.q.answered"></span><span ruby-text="vm.q.ex.after" furigana="vm.furigana"></span></p>
+        <p class="muted" ng-if="vm.q.ex.translation">{{vm.q.ex.translation}}</p>
+      </div>
+      <div class="options" ng-if="vm.q.type === 'cloze'">
+        <button type="button" class="option" ng-repeat="o in vm.q.options track by $index"
+                ng-class="vm.optionClass(vm.q, $index)" ng-click="vm.choose($index)" ng-disabled="vm.q.answered">
+          <kbd class="key">{{$index + 1}}</kbd>
+          <span ng-class="{ja: vm.lang === 'JA'}" ruby-text="o" furigana="vm.furigana"></span>
+        </button>
+      </div>
+
+      <!-- Sắp xếp câu -->
+      <div ng-if="vm.q.type === 'order'" class="q-prompt">
+        <span class="q-label">Sắp xếp các cụm từ thành câu đúng</span>
+        <p class="sentence-big" style="font-size: 20px;" ng-if="vm.q.ex.translation">“{{vm.q.ex.translation}}”</p>
+      </div>
+      <div ng-if="vm.q.type === 'order'" class="practice-wrap" style="gap: 12px;">
+        <div class="order-answer" ng-class="{right: vm.q.answered && vm.q.correct, wrong: vm.q.answered && !vm.q.correct}">
+          <span class="faint small" ng-if="!vm.q.picked.length">Bấm vào các cụm từ bên dưới theo thứ tự…</span>
+          <button type="button" class="token" ng-repeat="t in vm.q.picked track by t.id" ng-click="vm.unpick(t)" ng-disabled="vm.q.answered"
+                  ng-class="{ja: vm.lang === 'JA'}" ruby-text="t.text" furigana="vm.furigana"></button>
+          <span class="faint" ng-if="vm.q.picked.length && vm.q.ex.tail">{{vm.q.ex.tail}}</span>
+        </div>
+        <div class="order-bank">
+          <button type="button" class="token" ng-repeat="t in vm.q.bank track by t.id" ng-click="vm.pick(t)"
+                  ng-class="{ja: vm.lang === 'JA'}" ruby-text="t.text" furigana="vm.furigana"></button>
+        </div>
+        <button type="button" class="btn primary lg block" ng-if="!vm.q.answered" ng-disabled="vm.q.bank.length" ng-click="vm.checkOrder()">Kiểm tra</button>
+      </div>
+
+      <!-- Nhận xét -->
+      <div class="feedback" ng-if="vm.q.answered" ng-class="vm.q.correct ? 'right' : 'wrong'" aria-live="polite">
+        <div class="verdict">
+          <span icon="check" ng-if="vm.q.correct"></span><span icon="x" ng-if="!vm.q.correct"></span>
+          {{vm.q.correct ? 'Chính xác!' : 'Chưa đúng, câu đúng là:'}}
+        </div>
+        <div class="answer-line">
+          <span class="ex-text" ng-class="{ja: vm.lang === 'JA'}" ruby-text="vm.q.ex.display" furigana="vm.furigana"></span>
+          <button type="button" class="icon-btn sm" ng-click="vm.say(vm.q)" aria-label="Nghe câu"><span icon="sound"></span></button>
+        </div>
+        <p class="small muted">
+          Mẫu: <b ruby-text="vm.q.g.title" furigana="vm.furigana"></b> · {{vm.q.g.meaning}}
+        </p>
+      </div>
+      <button type="button" class="btn primary lg block" ng-if="vm.q.answered" ng-click="vm.next()">
+        {{vm.i < vm.questions.length - 1 ? 'Câu tiếp' : 'Xem kết quả'}} <kbd class="key">Enter</kbd>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== 3. Kết quả ===================== -->
+  <div class="card" ng-if="vm.state === 'result'">
+    <div class="result-head">
+      <div class="result-score" ng-class="{'good-text': vm.pct >= 80}">{{vm.pct}}%</div>
+      <div>
+        <h2>{{vm.pct >= 80 ? 'Rất tốt!' : (vm.pct >= 50 ? 'Khá ổn, luyện thêm chút nữa nhé!' : 'Xem lại các mẫu bên dưới rồi thử lại nhé!')}}</h2>
+        <p class="muted">Đúng {{vm.score}}/{{vm.questions.length}} câu · {{vm.lang | langName}}</p>
+      </div>
+    </div>
+    <div ng-if="vm.wrong.length" style="margin-top: 22px;">
+      <h3>Các câu cần xem lại</h3>
+      <ul class="wrong-list" style="margin-top: 8px;">
+        <li ng-repeat="q in vm.wrong">
+          <span class="term" ng-class="{ja: vm.lang === 'JA'}" ruby-text="q.ex.display" furigana="vm.furigana"></span>
+          <span class="muted small">{{q.ex.translation}}</span>
+          <span class="small faint" ruby-text="q.g.title"></span>
+        </li>
+      </ul>
+    </div>
+    <div class="row-btns" style="margin-top: 22px;">
+      <a class="btn" href="#/grammar">Xem sổ tay ngữ pháp</a>
+      <button type="button" class="btn primary" ng-click="vm.start()">Làm bài mới</button>
+    </div>
+  </div>
+</section>

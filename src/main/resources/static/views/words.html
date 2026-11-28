@@ -1,0 +1,208 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <h1>Sổ từ vựng</h1>
+      <p class="sub">{{vm.result.totalElements || 0}} từ {{vm.lang | langName:true}}{{vm.isFiltered() ? ' khớp bộ lọc' : ''}}</p>
+    </div>
+    <div class="head-actions">
+      <a class="btn" ng-href="{{vm.exportUrl()}}" download tip="Tải file CSV, mở được bằng Excel"><span icon="download"></span> Xuất CSV</a>
+      <button type="button" class="btn" ng-click="vm.openImport()"><span icon="upload"></span> Nhập nhiều từ</button>
+      <button type="button" class="btn primary" ng-click="vm.openNew()" tip="Phím tắt: N"><span icon="plus"></span> Thêm từ</button>
+    </div>
+  </header>
+
+  <div class="card">
+    <div class="toolbar">
+      <div class="search">
+        <span icon="search"></span>
+        <input class="input" type="search" placeholder="Tìm theo từ, cách đọc hoặc nghĩa…" aria-label="Tìm kiếm"
+               ng-model="vm.f.q" ng-change="vm.onSearch()">
+      </div>
+      <select class="select" aria-label="Trạng thái" ng-model="vm.f.status" ng-change="vm.onFilter()">
+        <option value="">Mọi trạng thái</option>
+        <option value="NEW">Chưa học</option>
+        <option value="LEARNING">Đang học</option>
+        <option value="MASTERED">Đã thuộc</option>
+        <option value="DUE">Đến hạn ôn</option>
+      </select>
+      <select class="select" aria-label="Nhãn" ng-model="vm.f.tag" ng-change="vm.onFilter()"
+              ng-options="t as t for t in vm.tags">
+        <option value="">Mọi nhãn</option>
+      </select>
+      <select class="select" aria-label="Sắp xếp" ng-model="vm.f.sort" ng-change="vm.onFilter()">
+        <option value="newest">Mới thêm gần đây</option>
+        <option value="az">Theo bảng chữ cái</option>
+        <option value="due">Sắp đến hạn ôn</option>
+        <option value="hard">Hay quên nhất</option>
+      </select>
+    </div>
+
+    <div class="loading" ng-if="vm.loading && !vm.result"><span class="spinner"></span></div>
+
+    <div class="word-list" ng-if="vm.result.content.length">
+      <div class="word-row" ng-repeat="w in vm.result.content track by w.id">
+        <div class="w-main">
+          <div class="w-term">
+            <span ng-class="{ja: w.language === 'JA'}" lang="{{w.language === 'JA' ? 'ja' : 'en'}}">{{w.term}}</span>
+            <button type="button" class="icon-btn sm" ng-click="vm.say(w)" aria-label="Nghe phát âm {{w.term}}"><span icon="sound"></span></button>
+          </div>
+          <div class="w-reading" ng-if="w.reading || vm.romaji(w)">
+            <span lang="{{w.language === 'JA' ? 'ja' : 'en'}}">{{w.reading}}</span><span class="faint" ng-if="vm.romaji(w)">{{w.reading ? ' · ' : ''}}{{vm.romaji(w)}}</span>
+          </div>
+          <div class="w-hv" ng-if="vm.hv[w.id]" tip="Âm Hán Việt (theo sổ Kanji)">{{vm.hv[w.id]}}</div>
+        </div>
+        <div class="w-body">
+          <div class="w-meaning">{{w.meaning}}</div>
+          <div class="w-tags">
+            <span class="tag" ng-repeat="t in vm.tagList(w) track by $index">{{t}}</span>
+          </div>
+        </div>
+        <div class="w-status">
+          <span class="pill" ng-class="w.status">{{w.status | statusName}}</span>
+          <span ng-if="w.status !== 'NEW'">{{w.dueDate | dueText}}</span>
+        </div>
+        <div class="w-actions">
+          <button type="button" class="icon-btn sm" ng-click="vm.openEdit(w)" tip="Sửa" aria-label="Sửa"><span icon="edit"></span></button>
+          <button type="button" class="icon-btn sm" ng-if="w.status !== 'NEW'" ng-click="vm.reset(w)" tip="Học lại từ đầu" aria-label="Học lại từ đầu"><span icon="refresh"></span></button>
+          <button type="button" class="icon-btn sm danger" ng-click="vm.remove(w)" tip="Xoá" aria-label="Xoá"><span icon="trash"></span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty" ng-if="vm.result && !vm.result.content.length">
+      <div class="big" aria-hidden="true">📭</div>
+      <h2 ng-if="vm.isFiltered()">Không có từ nào khớp bộ lọc</h2>
+      <h2 ng-if="!vm.isFiltered()">Sổ từ vựng đang trống</h2>
+      <p ng-if="!vm.isFiltered()">Thêm từng từ, hoặc dán cả danh sách từ Excel / Google Sheets bằng nút “Nhập nhiều từ”.</p>
+      <div class="row-btns center">
+        <button type="button" class="btn" ng-if="vm.isFiltered()" ng-click="vm.clearFilters()">Xoá bộ lọc</button>
+        <button type="button" class="btn primary" ng-click="vm.openNew()"><span icon="plus"></span> Thêm từ</button>
+      </div>
+    </div>
+
+    <div class="pager" ng-if="vm.result.totalPages > 1">
+      <button type="button" class="btn sm" ng-disabled="vm.page === 0" ng-click="vm.go(vm.page - 1)">← Trước</button>
+      <span class="muted small">Trang {{vm.page + 1}} / {{vm.result.totalPages}}</span>
+      <button type="button" class="btn sm" ng-disabled="vm.page >= vm.result.totalPages - 1" ng-click="vm.go(vm.page + 1)">Sau →</button>
+    </div>
+  </div>
+
+  <!-- ===================== Hộp thoại thêm / sửa ===================== -->
+  <div class="modal-backdrop" ng-if="vm.showForm" backdrop-close="vm.showForm = false">
+    <form class="modal" role="dialog" aria-modal="true" aria-labelledby="form-title" novalidate ng-submit="vm.save(false)">
+      <div class="modal-head">
+        <h2 id="form-title">{{vm.editing ? 'Sửa từ' : 'Thêm từ ' + (vm.form.language | langName:true)}}</h2>
+        <button type="button" class="icon-btn" ng-click="vm.showForm = false" aria-label="Đóng"><span icon="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="grid-2">
+          <div class="field" ng-class="{err: vm.errors.term}">
+            <label for="f-term">Từ vựng *</label>
+            <div class="input-wrap">
+              <input id="f-term" class="input" ng-model="vm.form.term" ng-change="vm.onTermChange()" maxlength="200" auto-focus autocomplete="off"
+                     lang="{{vm.form.language === 'JA' ? 'ja' : 'en'}}"
+                     placeholder="{{vm.form.language === 'JA' ? 'VD: 食べる' : 'VD: achieve'}}">
+              <button type="button" class="icon-btn sm" ng-click="vm.sayForm()" tip="Nghe thử" aria-label="Nghe thử"><span icon="sound"></span></button>
+            </div>
+            <span class="err-msg" ng-if="vm.errors.term">{{vm.errors.term}}</span>
+            <span class="hint" ng-if="!vm.errors.term && vm.form.language === 'JA' && vm.formHv">Hán Việt: <b>{{vm.formHv}}</b></span>
+          </div>
+          <div class="field">
+            <label for="f-reading">{{vm.form.language === 'JA' ? 'Cách đọc (hiragana)' : 'Phiên âm'}}</label>
+            <input id="f-reading" class="input" ng-model="vm.form.reading" maxlength="200" autocomplete="off"
+                   placeholder="{{vm.form.language === 'JA' ? 'VD: たべる' : 'VD: /əˈtʃiːv/'}}">
+            <span class="hint" ng-if="vm.formRomaji()">Romaji: {{vm.formRomaji()}}</span>
+          </div>
+        </div>
+
+        <div class="field" ng-class="{err: vm.errors.meaning}">
+          <label for="f-meaning">Nghĩa tiếng Việt *</label>
+          <input id="f-meaning" class="input" ng-model="vm.form.meaning" maxlength="500" autocomplete="off" placeholder="VD: ăn">
+          <span class="err-msg" ng-if="vm.errors.meaning">{{vm.errors.meaning}}</span>
+        </div>
+
+        <div class="field">
+          <label for="f-example">Câu ví dụ</label>
+          <textarea id="f-example" class="textarea" rows="2" ng-model="vm.form.example" maxlength="1000"
+                    placeholder="{{vm.form.language === 'JA' ? 'VD: 毎朝パンを食べます。' : 'VD: She worked hard to achieve her goals.'}}"></textarea>
+        </div>
+        <div class="field">
+          <label for="f-example-vi">Nghĩa câu ví dụ</label>
+          <input id="f-example-vi" class="input" ng-model="vm.form.exampleMeaning" maxlength="1000" autocomplete="off">
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="f-tags">Nhãn</label>
+            <input id="f-tags" class="input" ng-model="vm.form.tags" list="tag-options" maxlength="300" autocomplete="off"
+                   placeholder="{{vm.form.language === 'JA' ? 'VD: N5, động từ' : 'VD: TOEIC, work'}}">
+            <datalist id="tag-options"><option ng-repeat="t in vm.tags" value="{{t}}"></option></datalist>
+            <span class="hint">Cách nhau bằng dấu phẩy</span>
+          </div>
+          <div class="field">
+            <label for="f-notes">Ghi chú</label>
+            <input id="f-notes" class="input" ng-model="vm.form.notes" maxlength="2000" autocomplete="off"
+                   placeholder="Mẹo nhớ, từ đồng nghĩa…">
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn ghost" ng-click="vm.showForm = false">Huỷ</button>
+        <button type="button" class="btn" ng-if="!vm.editing" ng-click="vm.save(true)" ng-disabled="vm.saving">Lưu & thêm tiếp</button>
+        <button type="submit" class="btn primary" ng-disabled="vm.saving">{{vm.editing ? 'Lưu thay đổi' : 'Thêm từ'}}</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ===================== Hộp thoại nhập nhiều từ ===================== -->
+  <div class="modal-backdrop" ng-if="vm.showImport" backdrop-close="vm.showImport = false">
+    <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="import-title">
+      <div class="modal-head">
+        <h2 id="import-title">Nhập nhiều từ {{vm.imp.language | langName:true}}</h2>
+        <button type="button" class="icon-btn" ng-click="vm.showImport = false" aria-label="Đóng"><span icon="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="import-help">
+          <div>
+            <p class="muted small">Mỗi dòng một từ. Copy thẳng từ Excel / Google Sheets, hoặc ngăn cột bằng dấu <code>|</code>.
+              Thứ tự cột: <b>từ | cách đọc | nghĩa | câu ví dụ | nghĩa câu ví dụ | nhãn</b>. Chỉ có 2 cột thì hiểu là <b>từ | nghĩa</b>.</p>
+            <pre class="code-sample" lang="{{vm.imp.language === 'JA' ? 'ja' : 'en'}}">{{vm.samples[vm.imp.language]}}</pre>
+          </div>
+          <label class="btn sm file-btn"><span icon="file"></span> Chọn file .csv / .txt
+            <input type="file" accept=".csv,.tsv,.txt" file-text="vm.loadFile($text, $name)">
+          </label>
+        </div>
+
+        <textarea class="textarea mono" rows="8" ng-model="vm.imp.text" ng-change="vm.parseImport()" auto-focus
+                  aria-label="Danh sách từ" placeholder="Dán danh sách từ vào đây…"></textarea>
+
+        <div ng-if="vm.imp.rows.length">
+          <div class="preview-summary">
+            <span class="good-text"><b>{{vm.imp.valid}}</b> dòng hợp lệ</span>
+            <span class="bad-text" ng-if="vm.imp.rows.length - vm.imp.valid"><b>{{vm.imp.rows.length - vm.imp.valid}}</b> dòng lỗi (sẽ bỏ qua)</span>
+            <span class="faint" ng-if="vm.imp.rows.length > 100">Xem trước 100 dòng đầu</span>
+          </div>
+          <div class="preview">
+            <table>
+              <thead><tr><th>Từ</th><th>Cách đọc</th><th>Nghĩa</th><th>Ví dụ</th><th>Nhãn</th><th></th></tr></thead>
+              <tbody>
+                <tr ng-repeat="r in vm.imp.rows | limitTo: 100" ng-class="{bad: r.error}">
+                  <td>{{r.term}}</td><td>{{r.reading}}</td><td>{{r.meaning}}</td><td>{{r.example}}</td><td>{{r.tags}}</td>
+                  <td>{{r.error || (r.language !== vm.imp.language ? r.language : '')}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <label class="check"><input type="checkbox" ng-model="vm.imp.skipDuplicates"> Bỏ qua những từ đã có trong sổ</label>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn ghost" ng-click="vm.showImport = false">Huỷ</button>
+        <button type="button" class="btn primary" ng-disabled="!vm.imp.valid || vm.importing" ng-click="vm.doImport()">
+          Nhập {{vm.imp.valid}} từ
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,145 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <h1>Kiểm tra</h1>
+      <p class="sub">Tự kiểm tra trí nhớ với 4 dạng bài. Những từ làm sai sẽ được đưa vào danh sách ôn tập hôm nay.</p>
+    </div>
+  </header>
+
+  <!-- ===================== 1. Chọn dạng bài ===================== -->
+  <div class="card" ng-if="vm.state === 'setup'">
+    <div class="setup-block">
+      <h2>Dạng bài</h2>
+      <div class="mode-grid">
+        <button type="button" class="mode" ng-repeat="m in vm.modes" ng-class="{on: vm.cfg.mode === m.id}"
+                ng-click="vm.cfg.mode = m.id" ng-disabled="m.id === 'LISTENING' && !vm.ttsOk">
+          <span icon="{{m.icon}}"></span>
+          <b>{{m.name}}</b>
+          <span>{{m.desc}}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="setup-block">
+      <div class="setup-row">
+        <div class="field">
+          <label>Số câu</label>
+          <div class="seg" role="radiogroup" aria-label="Số câu">
+            <button type="button" ng-repeat="n in vm.counts" ng-class="{on: vm.cfg.count === n}" ng-click="vm.cfg.count = n">{{n}}</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="quiz-tag">Chỉ lấy từ có nhãn</label>
+          <select id="quiz-tag" class="select" ng-model="vm.cfg.tag" ng-options="t as t for t in vm.tags">
+            <option value="">Tất cả các từ</option>
+          </select>
+        </div>
+        <label class="check"><input type="checkbox" ng-model="vm.cfg.weakFirst"> Ưu tiên từ hay quên</label>
+      </div>
+    </div>
+
+    <div class="setup-block">
+      <div class="error-box" ng-if="vm.error">{{vm.error}}</div>
+      <div><button type="button" class="btn primary lg" ng-click="vm.start()" ng-disabled="vm.starting">Bắt đầu <span icon="arrow"></span></button></div>
+    </div>
+  </div>
+
+  <!-- ===================== 2. Làm bài ===================== -->
+  <div class="quiz-wrap" ng-if="vm.state === 'playing' && vm.q">
+    <div class="quiz-top">
+      <span>Câu <b>{{vm.i + 1}}</b>/{{vm.questions.length}}</span>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="{{vm.questions.length}}" aria-valuenow="{{vm.i + 1}}">
+        <span ng-style="{width: (100 * (vm.i + (vm.q.answered ? 1 : 0)) / vm.questions.length) + '%'}"></span>
+      </div>
+      <span>Đúng <b>{{vm.score}}</b></span>
+      <button type="button" class="btn ghost sm" ng-click="vm.quit()">Thoát</button>
+    </div>
+
+    <div class="card q-card">
+      <div class="q-prompt">
+        <span class="q-label">{{vm.promptLabel()}}</span>
+        <div class="q-text" ng-if="vm.mode === 'MEANING'" ng-class="{ja: vm.lang === 'JA'}" lang="{{vm.lang === 'JA' ? 'ja' : 'en'}}">{{vm.q.prompt}}</div>
+        <div class="muted" ng-if="vm.mode === 'MEANING' && vm.q.answered && vm.q.word.reading">{{vm.q.word.reading}}</div>
+        <div class="q-text meaning" ng-if="vm.mode === 'TERM' || vm.mode === 'TYPING'">“{{vm.q.prompt}}”</div>
+        <div ng-if="vm.mode === 'LISTENING'" class="row-btns center" style="flex-direction: column; align-items: center;">
+          <button type="button" class="listen-btn" ng-click="vm.listen(false)" aria-label="Nghe lại"><span icon="sound"></span></button>
+          <button type="button" class="btn ghost sm" ng-click="vm.listen(true)">Nghe chậm</button>
+        </div>
+      </div>
+
+      <!-- Trắc nghiệm -->
+      <div class="options" ng-if="vm.isMC()">
+        <button type="button" class="option" ng-repeat="o in vm.q.options track by $index"
+                ng-class="vm.optionClass(vm.q, $index)" ng-click="vm.choose($index)" ng-disabled="vm.q.answered">
+          <kbd class="key">{{$index + 1}}</kbd>
+          <span ng-class="{ja: vm.mode === 'TERM' && vm.lang === 'JA'}">{{o}}</span>
+        </button>
+      </div>
+
+      <!-- Gõ từ -->
+      <form class="type-row" ng-if="!vm.isMC()" ng-submit="vm.submit()" autocomplete="off">
+        <input class="input" ng-model="vm.typed" ng-readonly="vm.q.answered" auto-focus aria-label="Câu trả lời"
+               autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+               ng-class="{right: vm.q.answered && vm.q.correct, wrong: vm.q.answered && !vm.q.correct}"
+               placeholder="{{vm.placeholder()}}">
+        <button type="submit" class="btn primary lg">{{vm.q.answered ? 'Câu tiếp' : 'Kiểm tra'}}</button>
+      </form>
+
+      <!-- Nhận xét -->
+      <div class="feedback" ng-if="vm.q.answered" ng-class="vm.q.correct ? 'right' : 'wrong'" aria-live="polite">
+        <div class="verdict">
+          <span icon="check" ng-if="vm.q.correct"></span><span icon="x" ng-if="!vm.q.correct"></span>
+          {{vm.q.correct ? (vm.q.overridden ? 'Đã tính là đúng' : 'Chính xác!') : 'Chưa đúng'}}
+        </div>
+        <div class="answer-line">
+          <span class="term" ng-class="{ja: vm.lang === 'JA'}" lang="{{vm.lang === 'JA' ? 'ja' : 'en'}}">{{vm.q.word.term}}</span>
+          <span class="muted" ng-if="vm.q.word.reading">{{vm.q.word.reading}}</span>
+          <span class="faint" ng-if="vm.romaji(vm.q.word)">{{vm.romaji(vm.q.word)}}</span>
+          <button type="button" class="icon-btn sm" ng-click="vm.sayWord(vm.q.word)" aria-label="Nghe phát âm"><span icon="sound"></span></button>
+          <span>{{vm.q.word.meaning}}</span>
+        </div>
+        <p class="small muted" ng-if="vm.q.word.example">
+          <span lang="{{vm.lang === 'JA' ? 'ja' : 'en'}}">{{vm.q.word.example}}</span>
+          <span ng-if="vm.q.word.exampleMeaning"> · {{vm.q.word.exampleMeaning}}</span>
+        </p>
+        <div ng-if="!vm.q.correct && !vm.isMC()">
+          <button type="button" class="btn ghost sm" ng-click="vm.override()">Mình gõ đúng mà, tính là đúng</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn primary lg block" ng-if="vm.q.answered && vm.isMC()" ng-click="vm.next()">
+        {{vm.i < vm.questions.length - 1 ? 'Câu tiếp' : 'Xem kết quả'}} <kbd class="key">Enter</kbd>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== 3. Kết quả ===================== -->
+  <div class="card" ng-if="vm.state === 'result'">
+    <div class="result-head">
+      <div class="result-score" ng-class="{'good-text': vm.pct >= 80}">{{vm.pct}}%</div>
+      <div>
+        <h2>{{vm.resultTitle()}}</h2>
+        <p class="muted">Đúng {{vm.score}}/{{vm.questions.length}} câu · {{vm.modeName(vm.mode)}} · {{vm.lang | langName}}</p>
+        <p class="small muted" ng-if="vm.rescheduled">Đã đưa {{vm.rescheduled}} từ làm sai vào danh sách ôn tập hôm nay.</p>
+      </div>
+    </div>
+
+    <div ng-if="vm.wrong.length" style="margin-top: 22px;">
+      <h3>Những từ cần xem lại</h3>
+      <ul class="wrong-list" style="margin-top: 8px;">
+        <li ng-repeat="q in vm.wrong">
+          <span class="term" ng-class="{ja: vm.lang === 'JA'}" lang="{{vm.lang === 'JA' ? 'ja' : 'en'}}">{{q.word.term}}</span>
+          <span class="muted" ng-if="q.word.reading">{{q.word.reading}}</span>
+          <span>{{q.word.meaning}}</span>
+          <span class="small bad-text" ng-if="q.input">Bạn trả lời: {{q.input}}</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="row-btns" style="margin-top: 22px;">
+      <button type="button" class="btn" ng-if="vm.wrong.length" ng-click="vm.retryWrong()"><span icon="refresh"></span> Làm lại câu sai</button>
+      <button type="button" class="btn" ng-click="vm.state = 'setup'">Đổi dạng bài</button>
+      <button type="button" class="btn primary" ng-click="vm.start()">Làm bài mới</button>
+    </div>
+  </div>
+</section>

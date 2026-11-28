@@ -1,0 +1,140 @@
+# Tango 単語 — web học tiếng Anh & tiếng Nhật
+
+Ứng dụng web cá nhân để học **từ vựng, ngữ pháp, Kanji** và luyện **nghe, nói, đọc, viết** cho tiếng Anh và tiếng Nhật.
+Backend **Java 21 + Spring Boot 4.1** (REST API), giao diện **AngularJS 1.8**, dữ liệu **H2**.
+Có thuật toán ôn tập ngắt quãng **SM-2** (giống Anki), máy chấm chữ Hán viết tay theo thứ tự nét và bộ dữ liệu JLPT N5.
+
+| Ôn tập (SM-2) | Luyện viết Kanji, máy chấm theo thứ tự nét |
+|---|---|
+| ![Màn Ôn tập](docs/screenshot-review.png) | ![Luyện viết Kanji](docs/screenshot-kanji-write.png) |
+
+| | |
+|---|---|
+| **Backend** | Java 21, Spring Boot 4.1 (Web MVC, Data JPA, Validation), H2 |
+| **Frontend** | AngularJS 1.8 (SPA), Web Speech API (đọc và nhận dạng giọng nói) |
+| **Hạ tầng** | Docker (multi-stage, chạy non-root), GitHub Actions, Nginx + systemd trên Ubuntu |
+| **Quy mô** | khoảng 4.700 dòng Java, 10 nhóm REST API, 10 entity, **43 test** (unit + integration) |
+
+## Kiến trúc
+
+```mermaid
+flowchart LR
+    B["Trình duyệt<br/>AngularJS SPA"] -- "REST /api/*" --> C["Controller<br/>@Valid · DTO record"]
+    C --> S["Service<br/>@Transactional · SM-2"]
+    S --> R["Repository<br/>Spring Data JPA"]
+    R --> H[("H2<br/>data/tango.mv.db")]
+    S -- "lần đầu mở chữ" --> K["KanjiVG<br/>(GitHub raw)"]
+    S -- "lần sau" --> D[("cache<br/>data/kanjivg/")]
+```
+
+Tách lớp rõ ràng: **controller** chỉ nhận request và validate, **service** giữ nghiệp vụ và transaction,
+**repository** làm việc với database. Dữ liệu vào và ra API là `record` (19 DTO), không trả thẳng entity.
+
+## Điểm kỹ thuật đáng chú ý
+
+**1. Thuật toán ôn tập SM-2** · [`SrsScheduler`](src/main/java/vn/tango/service/SrsScheduler.java)
+Sau mỗi lần ôn, người học chấm *Quên / Khó / Nhớ / Dễ*. Thuật toán tính khoảng cách tới lần ôn sau và hệ số dễ của thẻ:
+từ khó gặp lại thường xuyên, từ dễ thưa dần. Viết thành hàm thuần (không phụ thuộc Spring) nên test độc lập được (8 test:
+khoảng cách tăng đúng thứ tự, hệ số dễ không xuống dưới 1,3, khoảng cách có trần 10 năm…).
+Từ vựng, ngữ pháp và Kanji dùng chung lớp cha `SrsItem` (`@MappedSuperclass`), nên một màn ôn tập xử lý được cả ba loại.
+
+**2. Xử lý lỗi thống nhất** · [`ApiExceptionHandler`](src/main/java/vn/tango/exception/ApiExceptionHandler.java)
+`@RestControllerAdvice` đổi mọi lỗi thành JSON cùng một dạng với đúng mã HTTP: 404 không tìm thấy, 400 dữ liệu sai
+(kèm thông báo validate dễ đọc), 503 khi dịch vụ ngoài không truy cập được.
+
+**3. Gọi dịch vụ ngoài có cache và dự phòng** · [`KanjiStrokeService`](src/main/java/vn/tango/service/KanjiStrokeService.java)
+Thứ tự nét chữ Hán lấy từ KanjiVG. Lần đầu tải về từ GitHub (có nguồn dự phòng), lưu cache ra đĩa bằng **file tạm + `ATOMIC_MOVE`**
+nên không bao giờ để lại file cache hỏng giữa chừng. Lần sau dùng được khi mất mạng. Không tải được thì trả 503 và giao diện
+quay về cách tự chấm, các phần khác của app vẫn chạy. Dữ liệu SVG được lọc trước khi trả cho trình duyệt (có test bỏ path không an toàn).
+
+**4. Nâng cấp dữ liệu mẫu không làm mất dữ liệu người dùng** · [`DataSeeder`](src/main/java/vn/tango/config/DataSeeder.java)
+Khi bản mới có dữ liệu mẫu tốt hơn, app so từng mục với bản mẫu cũ (`seed/legacy/`): mục người dùng **chưa sửa** thì cập nhật,
+mục **đã sửa** thì giữ nguyên, mục còn thiếu thì thêm; tiến độ ôn tập giữ nguyên. Có integration test riêng cho trường hợp này.
+
+**5. Truy vấn và nhập dữ liệu**
+17 truy vấn `@Query`, lọc và phân trang danh sách. Nhập nhiều từ một lúc (dán từ Excel hoặc CSV): bỏ qua dòng trùng và dòng sai,
+trả về số từ đã thêm, số từ trùng và số dòng không hợp lệ. Xuất CSV.
+
+**6. Đóng gói và triển khai theo nhiều cách**
+- File jar chạy độc lập (`java -jar`).
+- Docker image 2 bước (build bằng Maven, chạy bằng JRE), user không phải root, dữ liệu nằm trong volume.
+- Chạy sau **Nginx (reverse proxy) + systemd** trên Ubuntu: [hướng dẫn](deploy/HUONG-DAN-DEPLOY-MAY-AO.md).
+- Ứng dụng desktop cho Windows đóng gói bằng `jpackage`, chạy ở khay hệ thống ([`desktop/`](desktop/)).
+
+## Chạy thử
+
+**Bằng Docker** (chỉ cần Docker):
+
+```bash
+docker compose up --build
+```
+
+Mở <http://localhost:8080>. Dữ liệu lưu trong volume `tango-data`, xoá container không mất dữ liệu.
+
+**Bằng Maven** (cần JDK 21, Maven 3.9+):
+
+```bash
+mvn spring-boot:run     # chạy dev
+mvn test                # chạy 43 test
+mvn package && java -jar target/tango-1.0.0.jar
+```
+
+Dùng Chrome hoặc Edge để có giọng đọc và nhận dạng giọng nói.
+
+## Kiểm thử
+
+| Test | Kiểm tra gì |
+|---|---|
+| [`TangoApplicationTests`](src/test/java/vn/tango/TangoApplicationTests.java) (18) | Integration test với MockMvc và H2 in-memory: luồng ôn thẻ và đếm tiến độ, nhập từ bỏ qua dòng trùng, validate trả thông báo dễ đọc, JSON trả ngày theo ISO, thống kê theo ngôn ngữ, Kanji khi mất mạng |
+| [`SrsSchedulerTest`](src/test/java/vn/tango/service/SrsSchedulerTest.java) (8) | Thuật toán SM-2 |
+| [`DataSeederTest`](src/test/java/vn/tango/config/DataSeederTest.java), [`DataSeederUpgradeTest`](src/test/java/vn/tango/config/DataSeederUpgradeTest.java) (5) | Đọc file dữ liệu mẫu, nâng cấp giữ nguyên phần người dùng đã sửa |
+| [`KanjiStrokeServiceTest`](src/test/java/vn/tango/service/KanjiStrokeServiceTest.java), [`TextUtilsTest`](src/test/java/vn/tango/service/TextUtilsTest.java), [`DesktopAppTest`](src/test/java/vn/tango/desktop/DesktopAppTest.java) (12) | Đọc SVG nét chữ, tìm kiếm không dấu, tham số bản desktop |
+
+## CI/CD
+
+[GitHub Actions](.github/workflows/ci.yml) chạy mỗi lần push lên `main` và mỗi pull request:
+
+1. `mvn verify`: chạy toàn bộ test rồi đóng gói jar, lưu jar thành artifact.
+2. Test qua thì build Docker image, để chắc Dockerfile luôn build được.
+
+## Cấu trúc thư mục
+
+```
+src/main/java/vn/tango/
+├── controller/   REST API /api/... (10 controller)
+├── service/      nghiệp vụ: SrsScheduler (SM-2), Review, Word, Grammar, Kanji, KanjiStroke, Reading, Writing, Quiz, Stats
+├── repository/   Spring Data JPA
+├── model/        entity (Word, GrammarPoint, Kanji kế thừa SrsItem; ReviewLog, PracticeLog, DailyStat…)
+├── dto/          dữ liệu vào / ra của API (record)
+├── exception/    lỗi trả về dạng JSON
+├── config/       DataSeeder: nạp và nâng cấp dữ liệu mẫu
+└── desktop/      chạy như ứng dụng Windows (khay hệ thống)
+src/main/resources/
+├── seed/         dữ liệu mẫu dạng text: từ vựng, ngữ pháp, bài đọc, Kanji N5
+└── static/       giao diện AngularJS (mỗi trang một controller + view)
+deploy/           hướng dẫn deploy lên Ubuntu (Nginx + systemd + UFW)
+docs/             hướng dẫn chi tiết tính năng
+```
+
+Danh sách API và hướng dẫn dùng từng tính năng: [docs/HUONG-DAN-CHI-TIET.md](docs/HUONG-DAN-CHI-TIET.md).
+
+## Dùng AI trong dự án
+
+Dự án được viết cùng **Claude Code**. Cách tôi làm việc với AI:
+
+- **Tôi quyết định:** tính năng nào, dữ liệu lưu thế nào, chia lớp ra sao, chọn H2 vì app chạy trên một máy.
+- **AI viết code theo yêu cầu, tôi đọc lại và chạy thử** từng tính năng trước khi giữ lại.
+- **Test là lưới an toàn:** những phần dễ sai (SM-2, nhập dữ liệu, nâng cấp dữ liệu mẫu) đều có test, sửa code xong chạy lại `mvn test`.
+
+## Giới hạn hiện tại và hướng phát triển
+
+- App dành cho **một người dùng**, chưa có đăng nhập. Muốn nhiều người dùng: Spring Security + JWT và gắn dữ liệu theo user.
+- H2 lưu file, hợp cho một máy. Lên server thật thì chuyển sang **PostgreSQL** (chỉ đổi driver và `spring.datasource.*`).
+- Schema đang để Hibernate tự cập nhật (`ddl-auto=update`). Bản production nên quản lý migration bằng **Flyway**.
+
+## Nguồn dữ liệu
+
+- Thứ tự nét chữ Hán: [KanjiVG](https://kanjivg.tagaini.net) © Ulrich Apel, giấy phép [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- Câu hỏi thi thử N5 là câu soạn theo dạng đề, không phải đề thi thật.
+- Trang "Đề JLPT chính thức" chỉ mở link tới [jlpt.jp](https://www.jlpt.jp/samples/sampleindex.html). File đáp án dùng để tự học
+  **không có trong repo** vì bản quyền thuộc Japan Foundation và JEES.

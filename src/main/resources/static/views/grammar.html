@@ -1,0 +1,147 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <h1>Ngữ pháp</h1>
+      <p class="sub">Sổ tay mẫu ngữ pháp kèm câu ví dụ. Mẫu mới tự vào trang Ôn tập; làm bài điền chỗ trống và sắp xếp câu ở phần Luyện tập.</p>
+    </div>
+    <div class="head-actions">
+      <a class="btn" href="#/grammar/practice"><span icon="quiz"></span> Luyện tập</a>
+      <button type="button" class="btn primary" ng-click="vm.openNew()"><span icon="plus"></span> Thêm mẫu</button>
+    </div>
+  </header>
+
+  <div class="card">
+    <div class="toolbar">
+      <div class="search">
+        <span icon="search"></span>
+        <input class="input" type="search" placeholder="Tìm mẫu, ý nghĩa hoặc câu ví dụ…" aria-label="Tìm kiếm"
+               ng-model="vm.f.q" ng-change="vm.onSearch()">
+      </div>
+      <select class="select" aria-label="Trình độ" ng-model="vm.f.level" ng-change="vm.load()"
+              ng-options="l as l for l in vm.levels">
+        <option value="">Mọi trình độ</option>
+      </select>
+      <label class="check" ng-if="vm.f.lang === 'JA'"><input type="checkbox" ng-model="vm.furigana" ng-change="vm.saveFurigana()"> Furigana</label>
+    </div>
+
+    <div class="loading" ng-if="vm.loading && !vm.items"><span class="spinner"></span></div>
+
+    <ul class="g-list" ng-if="vm.items.length">
+      <li class="g-item" ng-repeat="g in vm.items track by g.id" ng-class="{open: vm.open[g.id]}">
+        <div class="g-head" ng-click="vm.toggle(g)" role="button" tabindex="0" aria-expanded="{{!!vm.open[g.id]}}">
+          <div>
+            <div class="g-title" ng-class="{ja: g.language === 'JA'}" ruby-text="g.title" furigana="vm.furigana"></div>
+            <div class="g-meaning">{{g.meaning}}</div>
+          </div>
+          <div class="g-meta">
+            <span class="tag" ng-if="g.level">{{g.level}}</span>
+            <span class="pill" ng-class="g.status">{{g.status | statusName}}</span>
+          </div>
+          <span class="g-caret" icon="chevron"></span>
+        </div>
+
+        <div class="g-body" ng-if="vm.open[g.id]">
+          <p class="g-structure" ng-if="g.structure">
+            <span class="faint small">Cấu trúc</span>
+            <code ruby-text="g.structure" furigana="vm.furigana" ng-class="{ja: g.language === 'JA'}"></code>
+          </p>
+          <p class="g-expl" ng-if="g.explanation">{{g.explanation}}</p>
+          <ul class="ex-list" ng-if="g.ex.length">
+            <li ng-repeat="ex in g.ex">
+              <button type="button" class="icon-btn sm" ng-click="vm.say(ex, g)" aria-label="Nghe câu ví dụ"><span icon="sound"></span></button>
+              <div>
+                <p class="ex-text" ng-class="{ja: g.language === 'JA'}" lang="{{g.language === 'JA' ? 'ja' : 'en'}}"><span ruby-text="ex.before" furigana="vm.furigana"></span><mark class="key" ng-if="ex.key" ruby-text="ex.key" furigana="vm.furigana"></mark><span ruby-text="ex.after" furigana="vm.furigana"></span></p>
+                <p class="muted small" ng-if="ex.translation">{{ex.translation}}</p>
+              </div>
+            </li>
+          </ul>
+          <div class="row-btns">
+            <button type="button" class="btn sm" ng-click="vm.openEdit(g)"><span icon="edit"></span> Sửa</button>
+            <button type="button" class="btn sm" ng-if="g.status !== 'NEW'" ng-click="vm.reset(g)"><span icon="refresh"></span> Học lại từ đầu</button>
+            <button type="button" class="btn sm ghost" ng-click="vm.remove(g)"><span icon="trash"></span> Xoá</button>
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <div class="empty" ng-if="vm.items && !vm.items.length">
+      <div class="big" aria-hidden="true">📘</div>
+      <h2>Chưa có mẫu ngữ pháp nào{{vm.f.q || vm.f.level ? ' khớp bộ lọc' : ''}}</h2>
+      <p>Ghi lại mẫu ngữ pháp vừa học trên lớp kèm 2–3 câu ví dụ để ôn và luyện tập.</p>
+      <button type="button" class="btn primary" ng-click="vm.openNew()"><span icon="plus"></span> Thêm mẫu ngữ pháp</button>
+    </div>
+  </div>
+
+  <!-- ===================== Hộp thoại thêm / sửa ===================== -->
+  <div class="modal-backdrop" ng-if="vm.showForm" backdrop-close="vm.showForm = false">
+    <form class="modal wide" role="dialog" aria-modal="true" aria-labelledby="g-form-title" novalidate ng-submit="vm.save()">
+      <div class="modal-head">
+        <h2 id="g-form-title">{{vm.editing ? 'Sửa mẫu ngữ pháp' : 'Thêm mẫu ngữ pháp ' + (vm.form.language | langName:true)}}</h2>
+        <button type="button" class="icon-btn" ng-click="vm.showForm = false" aria-label="Đóng"><span icon="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="grid-2">
+          <div class="field" ng-class="{err: vm.errors.title}">
+            <label for="g-title">Mẫu ngữ pháp *</label>
+            <input id="g-title" class="input" ng-model="vm.form.title" maxlength="200" auto-focus autocomplete="off"
+                   placeholder="{{vm.form.language === 'JA' ? 'VD: 〜てもいいです' : 'VD: Present Perfect'}}">
+            <span class="err-msg" ng-if="vm.errors.title">{{vm.errors.title}}</span>
+          </div>
+          <div class="field">
+            <label for="g-level">Trình độ</label>
+            <input id="g-level" class="input" ng-model="vm.form.level" maxlength="20" list="g-levels" autocomplete="off"
+                   placeholder="{{vm.form.language === 'JA' ? 'VD: N5' : 'VD: B1'}}">
+            <datalist id="g-levels"><option ng-repeat="l in vm.levelOptions[vm.form.language]" value="{{l}}"></option></datalist>
+          </div>
+        </div>
+
+        <div class="field" ng-class="{err: vm.errors.meaning}">
+          <label for="g-meaning">Ý nghĩa *</label>
+          <input id="g-meaning" class="input" ng-model="vm.form.meaning" maxlength="500" autocomplete="off"
+                 placeholder="VD: Làm … cũng được (xin phép)">
+          <span class="err-msg" ng-if="vm.errors.meaning">{{vm.errors.meaning}}</span>
+        </div>
+        <div class="field">
+          <label for="g-structure">Cấu trúc</label>
+          <input id="g-structure" class="input" ng-model="vm.form.structure" maxlength="500" autocomplete="off"
+                 placeholder="{{vm.form.language === 'JA' ? 'VD: V-て + もいいです' : 'VD: S + have/has + V3'}}">
+        </div>
+        <div class="field">
+          <label for="g-expl">Giải thích, lưu ý</label>
+          <textarea id="g-expl" class="textarea" rows="3" ng-model="vm.form.explanation" maxlength="4000"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="g-examples">Câu ví dụ (mỗi dòng một câu)</label>
+          <textarea id="g-examples" class="textarea mono" rows="5" ng-model="vm.form.examples" ng-change="vm.preview()" maxlength="4000"
+                    placeholder="{{vm.form.language === 'JA' ? 'ここで 写真{しゃしん}を [撮{と}ってもいいですか/撮{と}るもいいですか]。 | Tôi chụp ảnh ở đây được không?' : 'I [have lived/live/am living] here since 2015. | Tôi đã sống ở đây từ năm 2015.'}}"></textarea>
+          <span class="hint">
+            Dạng <code>câu | nghĩa</code>. Đánh dấu phần ngữ pháp bằng <code>[ ]</code> để làm bài điền chỗ trống,
+            thêm phương án sai sau dấu <code>/</code>.
+            <span ng-if="vm.form.language === 'JA'">Furigana viết <code>漢字{かんじ}</code>; cách các cụm bằng dấu cách để làm bài sắp xếp câu.</span>
+          </span>
+        </div>
+        <ul class="ex-list" ng-if="vm.formEx.length">
+          <li ng-repeat="ex in vm.formEx">
+            <div>
+              <p class="ex-text" ng-class="{ja: vm.form.language === 'JA'}"><span ruby-text="ex.before"></span><mark class="key" ng-if="ex.key" ruby-text="ex.key"></mark><span ruby-text="ex.after"></span></p>
+              <p class="muted small">
+                {{ex.translation || '(chưa có nghĩa)'}}
+                <span class="faint" ng-if="ex.distractors.length"> · phương án sai: {{ex.distractors.join(', ')}}</span>
+              </p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="field">
+          <label for="g-tags">Nhãn</label>
+          <input id="g-tags" class="input" ng-model="vm.form.tags" maxlength="300" autocomplete="off" placeholder="VD: xin phép, Bài 17">
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn ghost" ng-click="vm.showForm = false">Huỷ</button>
+        <button type="submit" class="btn primary" ng-disabled="vm.saving">{{vm.editing ? 'Lưu thay đổi' : 'Thêm mẫu'}}</button>
+      </div>
+    </form>
+  </div>
+</section>
